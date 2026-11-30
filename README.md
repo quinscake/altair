@@ -50,9 +50,11 @@ Repeat step 4 on each phone or laptop. Every device then reads and writes the sa
 If copying is blocked there, use the Pages copy from the start. Nothing has been logged yet beyond today.
 
 ## How sync works
-- Changes are batched and committed about 2.5 seconds after your last tap. Commit messages look like `altair: update 2026-11-22 18:40`.
-- The app pulls the latest file when it opens and whenever you switch back to the tab.
-- If another device committed first, Altair refreshes and retries, so nothing is overwritten blindly.
+- Every tap is saved on the device first, then sent to GitHub about 4 seconds later, or right away when you switch apps. Commit messages look like `altair: 2026-11-29 18:40`.
+- No signal at the gym? Logs stay on the phone, marked as not synced yet, even if you close the app. They go up by themselves once you're back online.
+- If another device saved first, Altair combines both copies instead of overwriting, so neither device loses logs.
+- Open devices check GitHub every minute, so a laptop left open catches up on its own.
+- A day runs from 3am to 3am, so a late session or meal counts for the day you started it.
 - The token is stored only in that browser's local storage. **Disconnect** removes it. The data stays in the repo.
 - Your full history is the commit log of `altair-data`. To undo a bad day, restore an older `data.json` from there.
 
@@ -62,4 +64,5 @@ If copying is blocked there, use the Pages copy from the start. Nothing has been
 | Token rejected | The token expired or was mistyped. Make a new one. |
 | No access | The token is missing **Contents: Read and write**, or `altair-data` wasn't selected. |
 | Repository, branch or file path not found | Check the spelling of `owner/name`, and confirm the repo has a `main` branch (step 1.2). |
-| Can't reach GitHub from here | You're in the Claude-hosted copy, which can't call GitHub. Use your Pages URL. |
+| Offline · saved here, will sync | Nothing to do. It retries on its own. (In the Claude-hosted copy it never can, so use your Pages URL.) |
+| Sync paused (red banner) | Tap it and fix the token, repo or branch. Logs made meanwhile are kept and sent once it's fixed. |

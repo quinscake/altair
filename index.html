@@ -57,16 +57,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand svg{width:30px;height:30px;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(255,200,64,.55)) drop-shadow(0 0 14px rgba(255,190,40,.25))}
 .wordmark{font-family:"Outfit","Public Sans",system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:-.01em;margin:0}
-.tagline{font-family:var(--f-display);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.tagline{font-family:var(--f-display);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:9px;white-space:nowrap}   /* one line; on narrow phones it runs on under the settings button */
 .topnav{display:none}
 .pbtn{flex-shrink:0;display:flex;align-items:center;gap:7px;height:38px;padding:0 11px;border-radius:var(--r);border:1px solid var(--line);background:var(--hull);font-family:var(--f-mono);font-size:12.5px;font-weight:600;position:relative}
 .pbtn svg{width:17px;height:17px;color:var(--blue-hi)}
 .pbtn[aria-expanded="true"]{border-color:var(--blue-hi)}
 .pbtn .dot{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--faint);border:2px solid var(--space)}
-.pbtn .dot.cloud{background:var(--go)}.pbtn .dot.syncing{background:var(--blue-hi)}.pbtn .dot.error{background:var(--hold)}
+.pbtn .dot.k-ok{background:var(--go)}.pbtn .dot.k-busy{background:var(--blue-hi)}.pbtn .dot.k-wait{background:var(--hold)}.pbtn .dot.k-fix{background:var(--red)}
 
 /* parameters */
-.params{margin-top:12px;border:1px solid var(--line);border-top:2px solid var(--blue-hi);border-radius:var(--r);background:var(--hull);padding:14px;display:grid;gap:14px;animation:drop .2s ease-out}
+/* settings: a sheet over the page. Close with X, Done, a tap outside, or Esc */
+.scrim{position:fixed;inset:0;z-index:25;background:rgba(2,4,10,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.scrim[hidden]{display:none}
+.params{position:fixed;z-index:26;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);max-width:500px;margin:0 auto;max-height:calc(100vh - env(safe-area-inset-top) - 20px);max-height:calc(100dvh - env(safe-area-inset-top) - 20px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-top:2px solid var(--blue-hi);border-radius:var(--r);background:var(--hull);padding:12px 14px 14px;display:grid;gap:14px;animation:drop .2s ease-out;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.params-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:-4px}
+.params-h b{font-family:var(--f-display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:400}
+.xbtn{flex-shrink:0;width:42px;height:42px;margin:-6px -8px -6px 0;display:grid;place-items:center;border-radius:var(--r);color:var(--dim)}
+.xbtn svg{width:20px;height:20px}
+.xbtn:active{background:var(--hull-2);color:var(--ink)}
+.banner{display:flex;align-items:center;gap:9px;width:100%;margin-top:12px;padding:10px 12px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--red) 55%,var(--line));background:color-mix(in srgb,var(--red) 9%,var(--hull));font-size:13px;font-weight:600;text-align:left}
+.banner[hidden]{display:none}
+.banner i{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0}
 .params[hidden]{display:none}
 @keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .prm{display:grid;gap:8px}
@@ -81,21 +92,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .num input{width:58px;border:0;background:transparent;color:var(--ink);text-align:right;font-family:var(--f-mono);font-size:16px;font-weight:600}
 .num span{font-family:var(--f-mono);font-size:11.5px;color:var(--dim)}
 .sync{display:flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:11px;color:var(--dim)}
-.sync i{width:7px;height:7px;border-radius:50%;background:var(--faint);display:inline-block}
-.sync.cloud i{background:var(--go)}
-.sync.syncing i{background:var(--blue-hi);animation:blink 1s infinite}
-.sync.error i{background:var(--hold)}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--faint);display:inline-block;flex-shrink:0}
+.sync.k-ok{color:var(--go)}.sync.k-ok i{background:var(--go)}
+.sync.k-busy i{background:var(--blue-hi);animation:blink 1s infinite}
+.sync.k-wait{color:var(--hold)}.sync.k-wait i{background:var(--hold)}
+.sync.k-fix{color:var(--red)}.sync.k-fix i{background:var(--red)}
 @keyframes blink{50%{opacity:.25}}
 .gh-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.gh-state{display:flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:11px;color:var(--dim)}
-.gh-state i{width:7px;height:7px;border-radius:50%;background:var(--faint);display:inline-block;flex-shrink:0}
-.gh-state.ok{color:var(--go)}.gh-state.ok i{background:var(--go)}
-.gh-state.busy i{background:var(--blue-hi);animation:blink 1s infinite}
-.gh-state.err{color:var(--hold)}.gh-state.err i{background:var(--hold)}
 .modal{position:fixed;inset:0;z-index:40;background:rgba(2,4,10,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .modal[hidden]{display:none}
 .sheet{width:100%;max-width:520px;background:var(--hull);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:12px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
 .sheet h2{margin:0;font-family:"Outfit","Public Sans",sans-serif;font-weight:700;font-size:22px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sheet p{margin:0;font-size:13.5px;line-height:1.5}
 .sheet a{color:var(--blue-hi)}
 .fld{display:grid;gap:5px;font-size:12.5px;color:var(--dim)}
@@ -355,7 +363,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
   .topnav .tab[aria-selected="true"]{background:var(--hull-2)}
   .topnav .tab:hover{color:var(--ink)}
   .tabs{display:none}
-  .params{position:absolute;right:32px;top:80px;width:380px;z-index:20;margin-top:0;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+  .params{left:auto;right:max(32px, calc((100vw - 1200px) / 2 + 32px));top:84px;width:390px;margin:0;max-height:calc(100vh - 104px)}
+  .scrim{background:rgba(2,4,10,.38);-webkit-backdrop-filter:none;backdrop-filter:none}
   .view{margin-top:22px;gap:20px}
   #v-today.on{grid-template-columns:minmax(380px,440px) 1fr;align-items:start}
   .scan{aspect-ratio:1.05}
@@ -394,36 +403,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
     </button>
   </header>
 
-  <div class="params" id="params" hidden>
-    <div class="prm">
-      <div class="gh-row"><b style="font-size:14px">GitHub sync</b><button class="sq" data-act="ghopen" style="min-width:auto;padding:0 12px">Configure</button></div>
-      <div class="gh-state" id="ghState"><i></i><span>Not connected</span></div>
-    </div>
-    <div class="prm">
-      <div class="prm-h"><b>Body weight</b><span id="bwSub"></span></div>
-      <div class="ctl">
-        <button class="sq" data-act="bw" data-n="-0.5" aria-label="Minus 0.5 kilograms">−0.5</button>
-        <button class="sq" data-act="bw" data-n="-0.1" aria-label="Minus 0.1 kilograms">−0.1</button>
-        <label class="num"><input id="bwIn" inputmode="decimal" autocomplete="off" aria-label="Body weight in kilograms"><span>kg</span></label>
-        <button class="sq" data-act="bw" data-n="0.1" aria-label="Plus 0.1 kilograms">+0.1</button>
-        <button class="sq" data-act="bw" data-n="0.5" aria-label="Plus 0.5 kilograms">+0.5</button>
-      </div>
-    </div>
-    <div class="prm">
-      <div class="prm-h"><b>Protein</b><span id="pfSub"></span></div>
-      <div class="ctl">
-        <button class="sq" data-act="pf" data-n="-0.1" aria-label="Lower protein per kilogram">−</button>
-        <div class="num" style="min-width:92px;justify-content:center"><span class="mono" id="pfVal" style="font-size:16px;font-weight:600;color:var(--ink)">1.5</span><span>g/kg</span></div>
-        <button class="sq" data-act="pf" data-n="0.1" aria-label="Raise protein per kilogram">+</button>
-      </div>
-    </div>
-    <div class="prm">
-      <div class="prm-h"><b>Gym days / week</b></div>
-      <div class="seg" id="targetSeg"></div>
-    </div>
-    <div class="prm"><div class="sync" id="sync"><i></i><span>Saved on device</span></div></div>
-    <button class="done-btn" data-act="params">DONE</button>
-  </div>
+  <button class="banner" id="banner" data-act="ghopen" hidden><i></i><span></span></button>
 
   <!-- TODAY -->
   <section class="view on" id="v-today" aria-label="Today">
@@ -487,9 +467,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
   <section class="view" id="v-program" aria-label="Program and lift levels">
     <div class="panel">
       <div class="ph"><span class="k">Flight plan</span><span class="aside">2–3 days / week</span></div>
-      <p class="prose">NEXT = the group most behind that has had 2 full rest days (Tue → Fri). 7+ days behind becomes DUE and is locked in. Groups in cooldown can't be checked.</p>
-      <p class="prose">Two sessions in one day? Finish the first, then NEXT shows what's still open. Both groups then cool down.</p>
-      <p class="prose muted"><span class="pri"></span> in Short. Rest ~2 min between sets. Stop 1–2 reps before failure. TOP = every set hit the top of the rep range → weight goes up next time.</p>
+      <p class="prose"><b>NEXT</b> is the group most behind that has rested 2 full days. 7+ days behind turns it <b>DUE</b>. Two groups in one day is fine; both then cool down.</p>
+      <p class="prose muted"><span class="pri"></span> in Short · rest ~2 min · stop 1–2 reps before failure · <b>TOP</b> = every set hit the top reps, so it goes heavier next time.</p>
     </div>
     <div id="programList"></div>
   </section>
@@ -545,9 +524,41 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
   </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim" data-act="params-close" hidden></div>
+<div class="params" id="params" hidden role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="params-h"><b>Settings</b><button class="xbtn" data-act="params-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="prm">
+    <div class="gh-row"><b style="font-size:14px">GitHub sync</b><button class="sq" data-act="ghopen" style="min-width:auto;padding:0 12px">Configure</button></div>
+    <div class="sync" id="syncLine"><i></i><span>Saved on this device only</span></div>
+  </div>
+  <div class="prm">
+    <div class="prm-h"><b>Body weight</b><span id="bwSub"></span></div>
+    <div class="ctl">
+      <button class="sq" data-act="bw" data-n="-0.5" aria-label="Minus 0.5 kilograms">−0.5</button>
+      <button class="sq" data-act="bw" data-n="-0.1" aria-label="Minus 0.1 kilograms">−0.1</button>
+      <label class="num"><input id="bwIn" inputmode="decimal" autocomplete="off" aria-label="Body weight in kilograms"><span>kg</span></label>
+      <button class="sq" data-act="bw" data-n="0.1" aria-label="Plus 0.1 kilograms">+0.1</button>
+      <button class="sq" data-act="bw" data-n="0.5" aria-label="Plus 0.5 kilograms">+0.5</button>
+    </div>
+  </div>
+  <div class="prm">
+    <div class="prm-h"><b>Protein</b><span id="pfSub"></span></div>
+    <div class="ctl">
+      <button class="sq" data-act="pf" data-n="-0.1" aria-label="Lower protein per kilogram">−</button>
+      <div class="num" style="min-width:92px;justify-content:center"><span class="mono" id="pfVal" style="font-size:16px;font-weight:600;color:var(--ink)">1.5</span><span>g/kg</span></div>
+      <button class="sq" data-act="pf" data-n="0.1" aria-label="Raise protein per kilogram">+</button>
+    </div>
+  </div>
+  <div class="prm">
+    <div class="prm-h"><b>Gym days / week</b></div>
+    <div class="seg" id="targetSeg"></div>
+  </div>
+  <button class="done-btn" data-act="params-close">DONE</button>
+</div>
+
 <div class="modal" id="ghModal" hidden role="dialog" aria-modal="true" aria-labelledby="ghTitle">
   <div class="sheet">
-    <h2 id="ghTitle">GitHub sync</h2>
+    <div class="sheet-h"><h2 id="ghTitle">GitHub sync</h2><button class="xbtn" data-act="ghcancel" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <p>Save your data as a file in your own private GitHub repository. Every change becomes a commit, so you keep the full history, and every device you connect sees the same data.</p>
     <p class="small muted" id="ghConn">Not connected</p>
     <label class="fld">Data repository<input id="ghRepo" placeholder="you/altair-data" autocomplete="off" spellcheck="false"></label>
@@ -618,7 +629,7 @@ const GLABEL = {push:'Push',pull:'Pull',legs:'Legs',core:'Core'};
 const TARGET_SHARE = (()=>{const g={push:0,pull:0,legs:0,core:0};let t=0;for(const m of MISSIONS)for(const sl of m.slots){const e=EX[sl.id];if(g[e.g]!==undefined){g[e.g]+=sl.s;t+=sl.s;}}for(const k in g)g[k]/=t;return g;})();
 const GROUP_MISSION = {push:'push',pull:'pull',legs:'legs',core:'legs'};
 const RANKS = [[0,'Astronaut Candidate'],[6,'Basic Training Graduate'],[16,'Mission Specialist'],[32,'Flight Engineer'],[56,'Pilot'],[90,'Mission Commander']];
-const VITS = [{k:'c',nm:'Vit C',hint:'Any time'},{k:'dha',nm:'DHA',hint:'With a meal'},{k:'zn',nm:'Zinc',hint:'With food'}];
+const VITS = [{k:'c',nm:'Vit C',hint:'Any time'},{k:'dha',nm:'DHA',hint:'With meal'},{k:'zn',nm:'Zinc',hint:'With food'}];
 const FOODS = [
   {k:'thigh',nm:'Thigh',n:13,c:1},{k:'drum',nm:'Drumstick',n:12,c:1},{k:'breast',nm:'Breast',n:26,c:1},{k:'wing',nm:'Wing',n:6,c:1},
   {k:'palm',nm:'Palm',n:25,c:2},{k:'mcup',nm:'1 cup',n:35,c:2},{k:'mhalf',nm:'½ cup',n:18,c:2},
@@ -646,7 +657,8 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2,'0');
 const dstr = dt => `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
 const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
-const today = () => dstr(new Date());
+const DAY_START_H = 3;   /* a day runs 3am → 3am, so a late session or meal stays on the day you started it */
+const today = () => dstr(new Date(Date.now() - DAY_START_H*3600000));
 const dayDiff = (a,b) => Math.round((parseD(b)-parseD(a))/86400000);
 const addDays = (s,n) => { const d = parseD(s); d.setDate(d.getDate()+n); return dstr(d); };
 const mondayOf = s => { const d = parseD(s); d.setDate(d.getDate()-((d.getDay()+6)%7)); return dstr(d); };
@@ -677,7 +689,7 @@ function defaults(){
     state:{v:3, profile:{kg:60, pf:1.5, target:2, len:3, started:t, split:{}}, today:freshToday(t,'push',3)},
     history:{v:1, days:{}},
     lifts:{v:1, x},
-    body:{v:1, w:[{d:t, kg:60}]},
+    body:{v:1, w:[]},
   };
 }
 function normalize(s){
@@ -878,19 +890,20 @@ function syncLift(id){
   const t = T(); let a = S.lifts.x[id] || [];
   a = a.filter(e=>e.d!==t.d);
   const e = t.ex[id];
-  if (e && e.done && e.w>0) a.push({d:t.d, w:e.w, u:e.u, h:e.h?1:0, s:slotSpec(t.m,id).s});
+  if (e && e.done && e.w>0) a.push({d:t.d, w:e.w, u:e.u, h:e.h?1:0, s:slotSpec(t.m,id).s, at:e.at||0});
   const base = a.filter(x=>x.d==='base'), rest = a.filter(x=>x.d!=='base').sort((x,y)=>x.d<y.d?-1:1).slice(-80);
   S.lifts.x[id] = [...base, ...rest];
 }
 
 /* day rollover: yesterday goes into the locked record */
-function compile(t){
+function recordOf(t){
   const n = liftsDone(t);
   const any = n>0 || t.p>0 || vitCount(t)>0 || Object.values(t.ex).some(e=>e&&e.done);
-  if (!any) return;
+  if (!any) return null;
   const g = groupSets(t), ms = missionsDone(t);
-  S.history.days[t.d] = {m:ms[0]||t.m, ms, ml:ms.map(x=>lenOf(t,x)), n, len:ms.length ? lenOf(t,ms[0]) : t.len, c:ms.length?1:0, full:isFull(t)?1:0, p:t.p, pt:proteinTarget(), v:vitCount(t), g:GROUPS.map(k=>g[k])};
+  return {m:ms[0]||t.m, ms, ml:ms.map(x=>lenOf(t,x)), n, len:ms.length ? lenOf(t,ms[0]) : t.len, c:ms.length?1:0, full:isFull(t)?1:0, p:t.p, pt:proteinTarget(), v:vitCount(t), g:GROUPS.map(k=>g[k])};
 }
+function compile(t){ const r = recordOf(t); if (r) S.history.days[t.d] = r; }
 function rollover(){
   const t = today();
   if (T().d === t) return false;
@@ -902,74 +915,165 @@ function rollover(){
   return true;
 }
 
-/* ---------- GitHub sync: data.json in your own (private) repo, one commit per batch of changes ---------- */
-const GH_KEY = 'altair-github';
+/* ---------- merging two copies (this device + GitHub) so neither side's logs are lost ----------
+   Each part carries the time it was last edited (at / vat / pat / mat); the newer edit of each part wins.
+   Past days and lift entries are combined; for the same day the fuller record wins. */
+const stampOf = o => (o && o.at) || 0;
+const richness = r => !r ? -1 : (r.c ? 1000 : 0) + (r.n||0)*10 + (r.v||0) + Math.min(r.p||0, 999)/1000;
+const stable = o => JSON.stringify(o, (k, v) => (v && typeof v==='object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
+const docsOf = s => ({state:s.state, history:s.history, lifts:s.lifts, body:s.body});
+function mergeToday(a, b){   /* a = GitHub's copy, b = this device's */
+  const t = clone(a); t.ex = {};
+  for (const id of new Set([...Object.keys(a.ex), ...Object.keys(b.ex)])){
+    const x = a.ex[id], y = b.ex[id];
+    t.ex[id] = clone(!x ? y : !y ? x : (stampOf(y) > stampOf(x) ? y : x));
+  }
+  if ((b.vat||0) > (a.vat||0)){ t.vit = clone(b.vit); t.vat = b.vat; }
+  if ((b.pat||0) > (a.pat||0)){ t.p = b.p; t.pl = clone(b.pl); t.fc = clone(b.fc); t.pat = b.pat; }
+  if ((b.mat||0) > (a.mat||0)){ t.m = b.m; t.len = b.len; t.lm = clone(b.lm); t.mat = b.mat; }
+  return t;
+}
+function mergeStates(remote, local){
+  const R = normalize(clone(docsOf(remote))), L = normalize(clone(docsOf(local))), out = R;
+  if (stampOf(L.state.profile) > stampOf(R.state.profile)) out.state.profile = L.state.profile;
+  for (const [d, r] of Object.entries(L.history.days)) if (richness(r) > richness(out.history.days[d])) out.history.days[d] = r;
+  const bw = new Map(R.body.w.map(e => [e.d, e]));
+  for (const e of L.body.w){ const o = bw.get(e.d); if (!o || stampOf(e) > stampOf(o)) bw.set(e.d, e); }
+  out.body.w = [...bw.values()].sort((x, y) => x.d < y.d ? -1 : 1);
+  for (const [id, arr] of Object.entries(L.lifts.x)){
+    const m = new Map((out.lifts.x[id] || []).map(e => [e.d, e]));
+    for (const e of arr){ const o = m.get(e.d); if (!o || stampOf(e) > stampOf(o)) m.set(e.d, e); }
+    const all = [...m.values()];
+    out.lifts.x[id] = [...all.filter(e => e.d==='base'), ...all.filter(e => e.d!=='base').sort((x, y) => x.d < y.d ? -1 : 1)];
+  }
+  const tR = R.state.today, tL = L.state.today;
+  let older = null;
+  if (tR.d === tL.d) out.state.today = mergeToday(tR, tL);
+  else if (tL.d > tR.d){ out.state.today = tL; older = tR; }
+  else older = tL;
+  S = out;
+  if (older){ const r = recordOf(older); if (r && richness(r) > richness(S.history.days[older.d])) S.history.days[older.d] = r; }
+  for (const id of Object.keys(EX)) if (S.lifts.x[id] || T().ex[id]) syncLift(id);
+  rollover();
+  return S;
+}
+
+/* ---------- GitHub sync: data.json in your own private repo ----------
+   Every change is saved on this device first and flagged "not synced yet" (the flag survives closing the app).
+   A sync reads GitHub's copy; if another device changed it, the two are merged; then it writes. Offline = retry later. */
+const GH_KEY = 'altair-github', GH_META = 'altair-sync';
 const Gh = (() => {
-  let cfg = null, sha = null, timer = null, busy = false, again = false, lastState = 'off', ready = false;
-  try { cfg = JSON.parse(localStorage.getItem(GH_KEY) || 'null'); } catch(e){}
+  let cfg = null, meta = {sha:null, dirty:false}, timer = null, busy = false, again = false, state = 'off', reason = '', fails = 0, rev = 0;
+  const load = () => {
+    try { cfg = JSON.parse(localStorage.getItem(GH_KEY) || 'null'); } catch(e){ cfg = null; }
+    try { meta = Object.assign({sha:null, dirty:false}, JSON.parse(localStorage.getItem(GH_META) || '{}')); } catch(e){}
+  };
+  load();
   const on = () => !!(cfg && cfg.repo && cfg.token);
+  const saveMeta = () => { try { localStorage.setItem(GH_META, JSON.stringify(meta)); } catch(e){} };
   const b64enc = str => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i=0;i<bytes.length;i+=0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000)); return btoa(bin); };
   const b64dec = b64 => { const bin = atob(b64.replace(/\s/g,'')); const u = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); };
   const url = () => `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
   const headers = () => ({'Authorization':'Bearer '+cfg.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'});
-  function status(k, text){
-    lastState = k;
-    const el = $('ghState'); if (!el) return;
-    el.className = 'gh-state ' + ({ok:'ok', busy:'busy', err:'err'}[k] || '');
-    el.querySelector('span').textContent = text;
-    if (on()) $('pdot').className = 'dot ' + ({ok:'cloud', busy:'syncing', err:'error'}[k] || '');
-  }
+  function set(k, text){ state = k; reason = text || ''; paintSync(); }
   function why(e){
-    if (e && e.status===401) return 'Token rejected. Check or renew it.';
-    if (e && e.status===403) return 'No access. The token needs Contents: Read and write on this repo.';
-    if (e && e.status===404) return 'Repository, branch or file path not found for this token.';
-    if (e && e.status) return 'GitHub error ' + e.status + '.';
-    return "Can't reach GitHub from here. Use your GitHub Pages copy of Altair.";
+    if (e && e.status===401) return 'Token expired or wrong';
+    if (e && e.status===403) return "Token can't write to this repo";
+    if (e && e.status===404) return 'Repo or branch not found';
+    if (e && e.status===422) return 'GitHub refused the save (check the branch)';
+    if (e && e.status && e.status < 500) return 'GitHub said no (' + e.status + ')';
+    return '';   /* network trouble or GitHub hiccup: just retry */
+  }
+  async function call(method, body, keepalive){
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    try {
+      return await fetch(method==='GET' ? `${url()}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}` : url(), {
+        method, cache:'no-store', signal:ctl.signal, keepalive:!!keepalive,
+        headers:Object.assign(body ? {'Content-Type':'application/json'} : {}, headers()),
+        body:body ? JSON.stringify(body) : undefined});
+    } finally { clearTimeout(to); }
   }
   async function get(){
-    const r = await fetch(url() + '?ref=' + encodeURIComponent(cfg.branch) + '&t=' + Date.now(), {headers:headers(), cache:'no-store'});
+    const r = await call('GET');
     if (r.status===404) return null;
     if (!r.ok) throw {status:r.status};
     const j = await r.json();
-    return {sha:j.sha, data:JSON.parse(b64dec(j.content))};
+    let data = null;
+    try { data = JSON.parse(b64dec(j.content || '')); } catch(e){}
+    if (!data || typeof data!=='object' || !data.state) return {sha:j.sha, data:null};   /* damaged or emptied: this device's copy repairs it */
+    return {sha:j.sha, data};
   }
-  const payload = () => ({app:'altair', v:1, saved:new Date().toISOString(), state:S.state, history:S.history, lifts:S.lifts, body:S.body});
-  async function put(retry){
-    const stamp = new Date(), hm = `${pad(stamp.getHours())}:${pad(stamp.getMinutes())}`;
-    const body = {message:`altair: update ${today()} ${hm}`, content:b64enc(JSON.stringify(payload(), null, 1)), branch:cfg.branch};
-    if (sha) body.sha = sha;
-    const r = await fetch(url(), {method:'PUT', headers:Object.assign({'Content-Type':'application/json'}, headers()), body:JSON.stringify(body)});
-    if ((r.status===409 || r.status===422) && !retry){ const cur = await get(); sha = cur ? cur.sha : null; return put(true); }
+  function putBody(docs, sha){
+    const n = new Date();
+    const b = {message:`altair: ${today()} ${pad(n.getHours())}:${pad(n.getMinutes())}`, branch:cfg.branch,
+               content:b64enc(JSON.stringify(Object.assign({app:'altair', v:1, saved:n.toISOString()}, docs), null, 1))};
+    if (sha) b.sha = sha;
+    return b;
+  }
+  async function put(docs, sha){
+    const r = await call('PUT', putBody(docs, sha));
+    if (r.status===409 || r.status===422) throw {conflict:true, status:r.status};
     if (!r.ok) throw {status:r.status};
-    const j = await r.json(); sha = j.content.sha;
+    return (await r.json()).content.sha;
   }
+  const typing = () => { const a = document.activeElement; return !!(a && a.matches && a.matches('.w-in, #bwIn')); };   /* a weight field is being edited */
   function adopt(data){
-    S = normalize({state:data.state, history:data.history, lifts:data.lifts, body:data.body});
-    rollover(); saveLocal(); lastCounted = null; lastFull = null; render();
+    S = normalize(clone(docsOf(data)));
+    if (rollover()) touched();
+    saveLocal(); lastCounted = null; lastFull = null; render();
   }
-  async function pull(initial){
-    if (!on()) return;
-    if (initial){ clearTimeout(timer); timer = null; }
-    else if (busy || timer || !ready) return;
-    try {
-      status('busy', 'Syncing…');
-      const cur = await get();
-      if (cur){ const changed = cur.sha !== sha; sha = cur.sha; if (changed) adopt(cur.data); status('ok', 'Saved to GitHub'); }
-      else if (initial){ await put(); status('ok', 'Saved to GitHub'); }
-    } catch(e){ status('err', why(e)); }
-    if (initial){ ready = true; if (again){ again = false; schedule(); } }
-  }
-  async function push(){
-    timer = null;
+  async function sync(force){
     if (!on()) return;
     if (busy){ again = true; return; }
-    busy = true; status('busy', 'Saving…');
-    try { await put(); status('ok', 'Saved to GitHub'); }
-    catch(e){ status('err', why(e)); }
+    if (!force && typing()){ schedule(2500); return; }   /* wait until you finish typing a weight */
+    busy = true; clearTimeout(timer); timer = null;
+    if (state!=='ok' || meta.dirty) set('busy');
+    try {
+      let last = null;
+      for (let attempt = 0; ; attempt++){
+        if (attempt >= 4) throw last || {status:0};         /* keeps failing: back off instead of hammering GitHub */
+        const r0 = rev, cur = await get();
+        if (!meta.dirty){                                   /* nothing new here: take GitHub's copy if it moved */
+          if (!cur || !cur.data){ meta.dirty = true; continue; }   /* file missing or damaged: write it */
+          if (cur.sha !== meta.sha){
+            if (typing() || rev !== r0) break;               /* don't swap data under your fingers; next round */
+            adopt(cur.data); meta.sha = cur.sha; saveMeta();
+          }
+          if (!meta.dirty) break;
+          continue;
+        }
+        if (cur && cur.data && cur.sha !== meta.sha){ mergeStates(cur.data, S); saveLocal(); lastCounted = null; render(); }
+        const docs = docsOf(S);
+        if (cur && cur.data && stable(docsOf(normalize(clone(cur.data)))) === stable(docs)) meta.sha = cur.sha;
+        else {
+          try { meta.sha = await put(docs, cur ? cur.sha : null); }
+          catch(e){ if (e.conflict){ last = e; continue; } throw e; }
+        }
+        if (rev === r0) meta.dirty = false;      /* if you tapped during the save, another round follows */
+        saveMeta();
+        break;
+      }
+      fails = 0; set(meta.dirty ? 'busy' : 'ok');
+    } catch(e){
+      fails++;
+      const w = why(e);
+      set(w ? 'fix' : 'wait', w);
+      clearTimeout(timer); timer = setTimeout(sync, w ? 300000 : Math.min(300000, 15000 * 2 ** Math.min(fails - 1, 4)));
+    }
     busy = false;
-    if (again){ again = false; schedule(); }
+    if (state!=='fix' && state!=='wait' && (again || meta.dirty)){ again = false; schedule(meta.dirty ? 1500 : 50); }
   }
-  function schedule(){ if (!on()) return; if (!ready){ again = true; return; } clearTimeout(timer); timer = setTimeout(push, 2500); status('busy', 'Saving…'); }
+  function schedule(ms){ if (!on()) return; clearTimeout(timer); timer = setTimeout(sync, ms===undefined ? 4000 : ms); }
+  function touched(){ rev++; if (!on()) return; if (!meta.dirty){ meta.dirty = true; saveMeta(); } schedule(); }
+  function flush(){   /* app going to the background: send now (survives the app closing) */
+    if (!on() || !meta.dirty || busy || !meta.sha) return;
+    const body = putBody(docsOf(S), meta.sha), r0 = rev;
+    clearTimeout(timer); timer = null; busy = true;
+    call('PUT', body, JSON.stringify(body).length < 60000)
+      .then(async r => { if (r.ok){ meta.sha = (await r.json()).content.sha; if (rev === r0) meta.dirty = false; saveMeta(); set('ok'); } })
+      .catch(() => {})
+      .finally(() => { busy = false; if (meta.dirty) schedule(1500); });
+  }
   function fill(){
     const c = cfg || {};
     $('ghRepo').value = c.repo || ''; $('ghBranch').value = c.branch || 'main'; $('ghPath').value = c.path || 'data.json'; $('ghToken').value = c.token || '';
@@ -983,21 +1087,21 @@ const Gh = (() => {
     const next = {repo, branch:$('ghBranch').value.trim() || 'main', path:$('ghPath').value.trim().replace(/^\//,'') || 'data.json', token:$('ghToken').value.trim()};
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return msg('Repository must look like owner/name.', 'err');
     if (!next.token) return msg('Add an access token.', 'err');
-    cfg = next; sha = null; ready = true;
+    const same = cfg && cfg.repo===next.repo && cfg.branch===next.branch && cfg.path===next.path;
+    cfg = next;
     try { localStorage.setItem(GH_KEY, JSON.stringify(cfg)); } catch(e){}
-    msg('Connecting…');
-    try {
-      const cur = await get();
-      let note;
-      if (cur){ sha = cur.sha; adopt(cur.data); note = 'Loaded your data from GitHub.'; }
-      else { await put(); note = `Created ${cfg.path} in ${cfg.repo}.`; }
-      status('ok', 'Saved to GitHub'); fill(); msg(note, 'ok');
-    } catch(e){ status('err', why(e)); msg(why(e), 'err'); }
+    if (!same) meta.sha = null;
+    meta.dirty = true; saveMeta();            /* merge what's on this device with GitHub's copy */
+    msg('Connecting…'); fails = 0;
+    while (busy) await new Promise(r => setTimeout(r, 150));
+    await sync(true);
+    if (state==='ok'){ fill(); msg('Connected. This device and GitHub now match.', 'ok'); }
+    else msg(reason ? reason + '.' : "Can't reach GitHub right now. Your logs are safe here and will sync later.", 'err');
   }
   function disconnect(){
-    cfg = null; sha = null; clearTimeout(timer); timer = null;
-    try { localStorage.removeItem(GH_KEY); } catch(e){}
-    fill(); status('off', 'Not connected'); setSync(db ? 'cloud' : 'local');
+    cfg = null; meta = {sha:null, dirty:false}; clearTimeout(timer); timer = null;
+    try { localStorage.removeItem(GH_KEY); localStorage.removeItem(GH_META); } catch(e){}
+    fill(); set('off');
     msg('Disconnected. Your data stays in the repo and on this device.', 'ok');
   }
   function importText(txt){
@@ -1005,27 +1109,40 @@ const Gh = (() => {
     if (!d || !d.state || !d.lifts) return msg("That isn't valid Altair data.", 'err');
     adopt(d); markDirty(...DOCS); msg('Imported. Syncing it now.', 'ok');
   }
-  function copyText(){ return JSON.stringify(payload()); }
-  function init(){ if (on()){ status('busy', 'Connecting…'); pull(true); } else status('off', 'Not connected'); }
-  return {on, init, schedule, pull, fill, save, disconnect, importText, copyText, msg};
+  const copyText = () => JSON.stringify(Object.assign({app:'altair', v:1, saved:new Date().toISOString()}, docsOf(S)));
+  function init(){ set(on() ? 'busy' : 'off'); if (on()) sync(); }
+  function reload(){ load(); paintSync(); }
+  return {on, init, sync, schedule, touched, flush, fill, save, disconnect, importText, copyText, msg, reload, status:() => [state, reason]};
 })();
 
 /* ---------- persistence: private per-person docs, device cache as fallback ---------- */
 let db = null, uid = null, pending = 0, touchedBeforeSync = false, connected = false;
 const dirty = new Set(); let saveTimer = null; const chains = {};
 const pathOf = k => `data/users/${uid}/${k}`;
-function setSync(m){
-  const el = $('sync');
-  el.className = 'sync ' + m;
-  el.querySelector('span').textContent = {local:'Saved on this device', syncing:'Syncing…', cloud:'Synced to your account', error:'Offline · saved on device'}[m];
-  if (!Gh.on()) $('pdot').className = 'dot ' + m;
+let cloud = 'local';   /* sync with your Claude account (only inside the Claude app) */
+function setSync(m){ cloud = m; paintSync(); }
+/* one status line in Settings + the dot on the settings button + a banner only when you need to act */
+function paintSync(){
+  let k, txt;
+  if (Gh.on()){
+    const [st, why] = Gh.status();
+    k = st;
+    txt = {ok:'Synced to GitHub', busy:'Syncing…', wait:'Offline · saved here, will sync', fix:`Sync paused · ${why}`}[st] || 'Syncing…';
+  } else {
+    k = {cloud:'ok', syncing:'busy', error:'wait'}[cloud] || 'local';
+    txt = {cloud:'Synced to your Claude account', syncing:'Syncing…', error:'Offline · saved on this device'}[cloud] || 'Saved on this device only';
+  }
+  const el = $('syncLine'); if (el){ el.className = 'sync k-' + k; el.querySelector('span').textContent = txt; }
+  const d = $('pdot'); if (d) d.className = 'dot k-' + k;
+  const bn = $('banner');
+  if (bn){ const show = Gh.on() && k==='fix'; bn.hidden = !show; if (show) bn.querySelector('span').textContent = `Sync paused: ${Gh.status()[1].toLowerCase()}. Tap to fix.`; }
 }
 function markDirty(...keys){
   if (!connected) touchedBeforeSync = true;
   keys.forEach(k=>dirty.add(k));
   saveLocal();
   clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700);
-  Gh.schedule();
+  Gh.touched();
 }
 async function flush(){
   if (!db || !uid) return;
@@ -1265,6 +1382,12 @@ const Tree = (() => {
 
 /* ---------- rendering ---------- */
 let tab = 'today', selectedCell = null, lastFull = null, lastCounted = null, paramsOpen = false;
+function setParams(open){
+  paramsOpen = open;
+  $('params').hidden = !open; $('scrim').hidden = !open; $('pbtn').setAttribute('aria-expanded', open);
+  if (open){ renderParams(); paintSync(); $('params').scrollTop = 0; }
+  else if (document.activeElement && $('params').contains(document.activeElement)) document.activeElement.blur();
+}
 let recView = 'month', recMonth = null, recYear = null, hudBuilt = false;
 
 function renderTree(r, st){
@@ -1298,7 +1421,7 @@ function renderHero(){
   const nxt = RANKS[ri+1];
   if (nxt){
     $('rankBar').style.width = `${Math.round((total-RANKS[ri][0])/(nxt[0]-RANKS[ri][0])*100)}%`;
-    $('rankSub').textContent = `${nxt[0]-total} more → ${nxt[1]}`;
+    $('rankSub').textContent = `${nxt[0]-total} to ${nxt[1]}`;
   } else { $('rankBar').style.width = '100%'; $('rankSub').textContent = `${total} sessions · top rank`; }
   const ms = missionsDone(), counted = ms.length>0, full = counted && isFull(), tag = $('scanTag');
   tag.textContent = ms.length>1 ? `${ms.length} SESSIONS TODAY` : full ? 'SESSION COMPLETE' : 'SESSION LOGGED';
@@ -1550,7 +1673,9 @@ function renderParams(skipInput){
   $('bwSub').textContent = (logged ? 'Logged today' : 'Not logged today') + (tr!==null ? ` · ${tr>0?'+':''}${tr} kg/30d` : '');
   $('pfVal').textContent = p.pf.toFixed(1);
   $('pfSub').textContent = `= ${proteinTarget()} g/day`;
-  $('targetSeg').innerHTML = [2,3].map(n=>`<button data-act="target" data-n="${n}" aria-pressed="${p.target===n}">${n} days</button>`).join('');
+  const seg = $('targetSeg');
+  if (!seg.children.length) seg.innerHTML = [2,3].map(n=>`<button data-act="target" data-n="${n}">${n} days</button>`).join('');
+  for (const x of seg.children) x.setAttribute('aria-pressed', p.target===Number(x.dataset.n));
 }
 
 function spark(vals, w=80, h=22){
@@ -1736,12 +1861,12 @@ document.addEventListener('click', ev=>{
   const act = b.dataset.act, id = b.dataset.id, t = T();
   switch (act){
     case 'tab': {
-      tab = b.dataset.tab;
+      tab = b.dataset.tab; if (paramsOpen) setParams(false);
       document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x.dataset.tab===tab));
       document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id==='v-'+tab));
       render(); window.scrollTo({top:0}); return;
     }
-    case 'ghopen': Gh.fill(); $('ghModal').hidden = false; setTimeout(()=>$('ghRepo').focus(), 30); return;
+    case 'ghopen': Gh.fill(); $('ghModal').hidden = false; return;
     case 'ghcancel': $('ghModal').hidden = true; return;
     case 'ghsave': Gh.save(); return;
     case 'ghdisconnect': Gh.disconnect(); return;
@@ -1753,20 +1878,16 @@ document.addEventListener('click', ev=>{
     }
     case 'ghpaste': $('ghPasteWrap').hidden = false; $('ghPasteTxt').focus(); return;
     case 'ghimport': Gh.importText($('ghPasteTxt').value); return;
-    case 'params': {
-      paramsOpen = !paramsOpen;
-      $('params').hidden = !paramsOpen; $('pbtn').setAttribute('aria-expanded', paramsOpen);
-      if (paramsOpen) renderParams();
-      return;
-    }
+    case 'params': setParams(!paramsOpen); return;
+    case 'params-close': setParams(false); return;
     case 'mission': {
       if (b.getAttribute('aria-disabled')==='true'){ toast(b.dataset.why); return; }
       t.m = id; const L = (t.lm||{})[id] || doneLen(t, id); if (L) t.len = L;
-      markDirty('state'); break;
+      t.mat = Date.now(); markDirty('state'); break;
     }
     case 'len': {
-      t.len = Number(b.dataset.v); t.lm = Object.assign({}, t.lm, {[t.m]: t.len});
-      if (!missionsDone().some(x=>x!==t.m)) S.state.profile.len = t.len;   /* a short second session doesn't change your default */
+      t.len = Number(b.dataset.v); t.lm = Object.assign({}, t.lm, {[t.m]: t.len}); t.mat = Date.now();
+      if (!missionsDone().some(x=>x!==t.m)){ S.state.profile.len = t.len; S.state.profile.at = Date.now(); }   /* a short second session doesn't change your default */
       markDirty('state'); break;
     }
     case 'check': {
@@ -1774,7 +1895,7 @@ document.addEventListener('click', ev=>{
       if (why){ toast(whyLong(t.m, P)); return; }
       const r = ensureRow(id);
       if (!r.done && !EX[id].nw && !(r.w>0)){ toast('Enter the weight first.'); const inp = $('w-'+id); if (inp) inp.focus(); return; }
-      r.done = !r.done; syncLift(id); markDirty('state','lifts');
+      r.done = !r.done; r.at = Date.now(); syncLift(id); markDirty('state','lifts');
       if (r.done && !EX[id].nw) Tree.pulseGroup(EX[id].g==='core' ? t.m : EX[id].g);
       break;
     }
@@ -1782,30 +1903,34 @@ document.addEventListener('click', ev=>{
       const r = ensureRow(id), st = stepOf(id, r.u);
       r.w = Math.max(0, Math.round(((r.w>0 ? r.w : 0) + st*Number(b.dataset.dir))*100)/100);
       if (r.w===0) r.w = null;
-      syncLift(id); markDirty('state','lifts'); break;
+      r.at = Date.now(); syncLift(id); markDirty('state','lifts'); break;
     }
     case 'unit': {
       const r = ensureRow(id), o = r.u==='kg' ? 'lb' : 'kg';
       if (r.w>0) r.w = roundTo(fromKg(toKg(r.w,r.u),o), 0.5);
-      r.u = o; syncLift(id); markDirty('state','lifts'); break;
+      r.u = o; r.at = Date.now(); syncLift(id); markDirty('state','lifts'); break;
     }
-    case 'split': { const p = S.state.profile; p.split = Object.assign({}, p.split||{}); p.split[id] = !isInd(id); markDirty('state'); break; }
-    case 'hit': { const r = ensureRow(id); r.h = !r.h; syncLift(id); markDirty('state','lifts'); break; }
-    case 'try': { const r = ensureRow(id), sg = suggest(id); if (sg){ r.w = sg.w; r.u = sg.u; } syncLift(id); markDirty('state','lifts'); break; }
-    case 'p': { const n = Number(b.dataset.n); t.p += n; t.pl.push({n}); if (t.pl.length>60) t.pl.shift(); markDirty('state'); break; }
-    case 'food': { const f = FOODS.find(x=>x.k===b.dataset.k); if (!f) return; t.p += f.n; t.fc[f.k] = (t.fc[f.k]||0)+1; t.pl.push({n:f.n,k:f.k}); if (t.pl.length>60) t.pl.shift(); markDirty('state'); break; }
+    case 'split': { const p = S.state.profile; p.split = Object.assign({}, p.split||{}); p.split[id] = !isInd(id); p.at = Date.now(); markDirty('state'); break; }
+    case 'hit': { const r = ensureRow(id); r.h = !r.h; r.at = Date.now(); syncLift(id); markDirty('state','lifts'); break; }
+    case 'try': { const r = ensureRow(id), sg = suggest(id); if (sg){ r.w = sg.w; r.u = sg.u; } r.at = Date.now(); syncLift(id); markDirty('state','lifts'); break; }
+    case 'p': { const n = Number(b.dataset.n); t.p += n; t.pl.push({n}); if (t.pl.length>60) t.pl.shift(); t.pat = Date.now(); markDirty('state'); break; }
+    case 'food': { const f = FOODS.find(x=>x.k===b.dataset.k); if (!f) return; t.p += f.n; t.fc[f.k] = (t.fc[f.k]||0)+1; t.pl.push({n:f.n,k:f.k}); if (t.pl.length>60) t.pl.shift(); t.pat = Date.now(); markDirty('state'); break; }
     case 'pundo': {
       const e = t.pl.pop(); if (e===undefined){ toast('Nothing to undo.'); return; }
       const n = typeof e==='number' ? e : e.n;
       t.p = Math.max(0, t.p-n);
       if (e && e.k && t.fc[e.k]) { t.fc[e.k]--; if (!t.fc[e.k]) delete t.fc[e.k]; }
-      markDirty('state'); break;
+      t.pat = Date.now(); markDirty('state'); break;
     }
-    case 'vit': { const k = b.dataset.k; t.vit[k] = !t.vit[k]; markDirty('state'); break; }
+    case 'vit': { const k = b.dataset.k; t.vit[k] = !t.vit[k]; t.vat = Date.now(); markDirty('state'); break; }
     case 'bw': setBody(S.state.profile.kg + Number(b.dataset.n)); break;
-    case 'pf': { const p = S.state.profile; p.pf = Math.min(2.2, Math.max(1.0, Math.round((p.pf + Number(b.dataset.n))*10)/10)); markDirty('state'); break; }
-    case 'target': S.state.profile.target = Number(b.dataset.n); markDirty('state'); break;
-    case 'cell': selectedCell = b.dataset.d; break;
+    case 'pf': { const p = S.state.profile; p.pf = Math.min(2.2, Math.max(1.0, Math.round((p.pf + Number(b.dataset.n))*10)/10)); p.at = Date.now(); markDirty('state'); break; }
+    case 'target': S.state.profile.target = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
+    case 'cell': {
+      selectedCell = b.dataset.d;
+      if (recView==='year'){ recView = 'month'; recMonth = [+selectedCell.slice(0,4), +selectedCell.slice(5,7)-1]; }   /* year squares are tiny: open the month */
+      break;
+    }
     case 'recview': recView = b.dataset.v; break;
     case 'recnav': {
       const n = Number(b.dataset.n);
@@ -1814,10 +1939,10 @@ document.addEventListener('click', ev=>{
       break;
     }
     case 'reset': {
-      if (!resetArmed){ b.classList.add('armed'); b.textContent = 'Tap again'; resetArmed = setTimeout(()=>{ b.classList.remove('armed'); b.textContent = 'Reset'; resetArmed = null; }, 4000); return; }
+      if (!resetArmed){ b.classList.add('armed'); b.textContent = 'Tap again to erase all'; resetArmed = setTimeout(()=>{ b.classList.remove('armed'); b.textContent = 'Reset'; resetArmed = null; }, 4000); return; }
       clearTimeout(resetArmed); resetArmed = null; b.classList.remove('armed'); b.textContent = 'Reset';
       S = normalize(defaults()); lastCounted = null; lastFull = null; selectedCell = null; recMonth = null; recYear = null;
-      markDirty(...DOCS); toast('Campaign reset.'); break;
+      markDirty(...DOCS); toast(Gh.on() ? 'Campaign reset. Old logs stay in your GitHub history.' : 'Campaign reset.'); break;
     }
   }
   render();
@@ -1827,8 +1952,12 @@ document.addEventListener('input', ev=>{
   if (el.classList.contains('w-in')){
     const id = el.dataset.id, r = ensureRow(id);
     const v = parseFloat(String(el.value).replace(',', '.'));
-    r.w = isFinite(v) && v>0 ? Math.round(v*100)/100 : null;
-    if (r.done && !(r.w>0)) r.done = false;
+    r.w = isFinite(v) && v>0 ? Math.round(v*100)/100 : null; r.at = Date.now();
+    if (r.done && !(r.w>0)){   /* cleared the weight: untick in place (no full redraw, so the next tap still lands) */
+      r.done = false;
+      const li = el.closest('.ex'); if (li){ li.classList.remove('done'); li.querySelector('.chk').setAttribute('aria-pressed', 'false'); }
+      renderHero(); renderPoll(); renderAlert();
+    }
     syncLift(id); markDirty('state','lifts');
     const meta = $('meta-'+id); if (meta) meta.innerHTML = metaHtml(id);
   }
@@ -1836,7 +1965,7 @@ document.addEventListener('input', ev=>{
 document.addEventListener('keydown', ev=>{
   if (ev.key==='Enter' && (ev.target.classList.contains('w-in') || ev.target.id==='bwIn')) ev.target.blur();
   if (ev.key==='Escape' && !$('ghModal').hidden){ $('ghModal').hidden = true; return; }
-  if (ev.key==='Escape' && paramsOpen){ paramsOpen = false; $('params').hidden = true; $('pbtn').setAttribute('aria-expanded', false); }
+  if (ev.key==='Escape' && paramsOpen) setParams(false);
 });
 document.addEventListener('change', ev=>{
   const el = ev.target;
@@ -1844,13 +1973,25 @@ document.addEventListener('change', ev=>{
     const v = parseFloat(String(el.value).replace(',', '.'));
     if (isFinite(v) && v>=30 && v<=200) setBody(v); else toast('Enter kg, like 60.5');
     render();
-  } else if (el.classList.contains('w-in')) render();
+  }
 });
+/* tapping a number field selects it, so typing replaces the old value instead of adding to it */
+let selectOnUp = null;
+document.addEventListener('focusin', ev=>{
+  const el = ev.target;
+  if (!el.matches || !el.matches('.w-in, #bwIn')) return;
+  selectOnUp = el;
+  const v0 = el.value, all = ()=>{ if (document.activeElement===el && el.value===v0) try { el.setSelectionRange(0, el.value.length); } catch(e){} };
+  all(); setTimeout(all, 0); setTimeout(all, 60);   /* again after the tap places the cursor, unless you've started typing */
+});
+document.addEventListener('mouseup', ev=>{ if (selectOnUp && ev.target===selectOnUp) ev.preventDefault(); selectOnUp = null; }, true);
+document.addEventListener('focusout', ()=>{ selectOnUp = null; });
 function setBody(kg){
   kg = Math.min(200, Math.max(30, Math.round(kg*10)/10));
   S.state.profile.kg = kg;
-  const w = S.body.w, i = w.findIndex(e=>e.d===today());
-  if (i>=0) w[i].kg = kg; else w.push({d:today(), kg});
+  const w = S.body.w, i = w.findIndex(e=>e.d===today()), at = Date.now();
+  if (i>=0){ w[i].kg = kg; w[i].at = at; } else w.push({d:today(), kg, at});
+  S.state.profile.at = at;
   if (w.length>800) w.splice(0, w.length-800);
   markDirty('state','body');
 }
@@ -1872,17 +2013,29 @@ function drawStars(){
 
 /* ---------- boot ---------- */
 S = normalize(loadLocal() || defaults());
-rollover(); saveLocal();
+if (rollover()) markDirty('state','history'); else saveLocal();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});   /* ask the phone not to clear Altair's storage */
 drawStars(); Tree.init(); render();
 window.addEventListener('resize', ()=>{ clearTimeout(window.__rs); window.__rs = setTimeout(drawStars, 200); });
 document.addEventListener('visibilitychange', ()=>{
-  if (document.visibilityState!=='visible') return;
+  if (document.visibilityState!=='visible'){ Gh.flush(); return; }
   if (Quote.check()) renderAlert();
   if (rollover()) { markDirty('state','history'); render(); }
   if (db && uid && pending===0 && dirty.size===0) pull(false);
-  Gh.pull(false);
+  Gh.sync();
 });
-setInterval(()=>{ if (rollover()) { markDirty('state','history'); render(); } if (Quote.check()) renderAlert(); }, 60000);
+window.addEventListener('pagehide', ()=>Gh.flush());
+window.addEventListener('online', ()=>Gh.sync());
+/* another tab on this device saved: take its copy so the two tabs never overwrite each other */
+window.addEventListener('storage', e=>{
+  if (e.key===LS_KEY && e.newValue){ try { S = normalize(JSON.parse(e.newValue)); lastCounted = null; lastFull = null; render(); } catch(_){} }
+  else if (e.key===GH_KEY || e.key===GH_META) Gh.reload();
+});
+setInterval(()=>{
+  if (rollover()) { markDirty('state','history'); render(); }
+  if (Quote.check()) renderAlert();
+  if (document.visibilityState==='visible' && Gh.on() && Gh.status()[0]!=='fix') Gh.sync();   /* pick up changes from your other devices */
+}, 60000);
 ['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, {passive:false});
 connect();
