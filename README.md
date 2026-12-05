@@ -1,6 +1,12 @@
 # Altair
 
-Gym, protein and vitamin tracker. *Ready when the call comes.*
+Astronaut-training tracker: gym, runs, skin care, protein and vitamins. *Ready when the call comes.*
+
+**Today** has your gym session and one Daily checks list: skin AM and PM (tonight's product is shown), run, protein (one tap: Hit, Close or Missed) and vitamins. The poll on top shows the week: gym, runs (minimum 2 a week, any days), skin and protein.
+
+**Plan** has lift levels, the weekly skin plan with what each product is for, and the run week.
+
+**Record** has the calendar and totals. Every gym session and every run counts toward rank.
 
 The whole app is one file, `index.html`. Your data does not live in this repo. It lives in a separate **private** repo as `data.json`, and the app commits to it every time you log something.
 
@@ -39,8 +45,8 @@ GitHub Pages on a free account needs this repo to be **public**. That's fine, be
 Repeat step 4 on each phone or laptop. Every device then reads and writes the same `data.json`.
 
 ## Home screen (iPhone)
-1. Open your Pages URL in Safari, tap **Share → Add to Home Screen**. It gets the yellow star icon and opens full screen with no browser bars.
-2. If you added it before the icons existed, delete the old "A" icon first, then add it again. iPhone saves the icon only when you add it.
+1. Open your Pages URL in Safari, tap **Share → Add to Home Screen**. It gets the rocket icon and opens full screen with no browser bars.
+2. If you added it before the rocket icon (Dec 2026), delete the old icon first, then add it again. iPhone saves the icon only when you add it. Your data stays.
 3. Set up **GitHub sync inside the home-screen app**. On iPhone it keeps its own storage, separate from Safari, so a token saved in Safari won't carry over.
 
 ## Moving your data from the Claude version
