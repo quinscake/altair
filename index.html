@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#06141A">
+<meta name="theme-color" content="#0A0E22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,34 +19,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Layout: phone = one column, statue scan on top, bottom tab bar; laptop = statue pinned left, session on the right, tabs in the header */
-  /* Colour: "Dawn over Earth" (Dec 2026). Deep teal night with first light on the horizon:
-     coral = training, mint = health, skin and done, gold = hold, aqua = selection. Habits never turn red.
-     Distinct from Polaris (Mission Blue): Altair is the health side, Polaris the research side.
-     Simpler look (Dec 2026): one typeface, sentence-case labels, borderless rounded cards, no starfield.
+  /* Layout: phone first. One column, two tabs (Today, Skin) in a bottom bar; laptop shows the same column, centred, with the tabs in the header.
+     Less-used parts (Protein, Plan, Record; Skin's Stage, Inventory, Guide, Timeline, Help) are quiet words that open in place, one at a time,
+     like Polaris's Note and Later (Dec 2026). */
+  /* Colour: "Korean space" (Dec 2026). Indigo night (jjok, 쪽빛) under moonlight, with faint static stars:
+     taegeuk red = training, celadon (청자) = done and health, dancheong gold = hold, sky blue (하늘) = selection. Habits never turn red.
+     Hangul accents sit beside a few labels; English stays the main text. Altair is 견우성 in Korean.
      The Skin tab switches to its own light K-beauty theme (body.skin, below). */
-  --space:#06141A;
-  --hull:#0B1E25;
-  --hull-2:#10282F;
-  --line:#1D3B44;
-  --ink:#EEF4F2;
-  --dim:#97ADAD;
-  --faint:#5B7575;
-  --blue:#1A5A66;
-  --blue-hi:#78C6D6;
-  --red:#F2906F;
-  --go:#74D6B0;
-  --hold:#F1C877;
+  --space:#0A0E22;
+  --hull:#121836;
+  --hull-2:#1A2146;
+  --line:#263059;
+  --ink:#EEF1FA;
+  --dim:#9BA4C8;
+  --faint:#5E6894;
+  --blue:#2A3A7A;
+  --blue-hi:#93B5FF;
+  --red:#F27482;
+  --go:#86D9C1;
+  --hold:#F3C86E;
   --nogo:#EC6F63;
   --flame:#FFB37A;
   /* record calendar */
-  --c-short:#9C5A47;
-  --c-run:#2E8C86;
-  --c-part:#4A3128;
-  --c-habit:#4A78A8;
-  --c-log:#163238;
-  --c-empty:#0E2429;
-  --c-pre:#09191E;
+  --c-short:#8E4651;
+  --c-run:#2F8E7E;
+  --c-part:#46304C;
+  --c-habit:#4A63B8;
+  --c-log:#1F2852;
+  --c-empty:#151B3C;
+  --c-pre:#0E1330;
   --f-display:"Public Sans",system-ui,sans-serif;
   --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-mono:"Public Sans",system-ui,sans-serif;
@@ -65,8 +66,15 @@ html,body{height:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
 body{overscroll-behavior:none}
 button,.tabs,.top,.chip,.pick,.lens{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-body{margin:0;background:radial-gradient(1100px 560px at 70% -10%,rgba(26,90,102,.24),transparent 60%),var(--space);font-variant-numeric:tabular-nums;background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.app{position:relative;z-index:1;overflow-x:clip;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(100px + env(safe-area-inset-bottom))}
+body{margin:0;background:radial-gradient(520px 380px at 88% -6%,rgba(147,181,255,.17),transparent 62%),radial-gradient(760px 520px at -10% 112%,rgba(242,116,130,.09),transparent 60%),var(--space);font-variant-numeric:tabular-nums;background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+/* static star dust: two tiled layers, no motion */
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 68% 9%,#cfdcff 50%,transparent 51%),radial-gradient(1px 1px at 41% 63%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 86% 44%,#ffe6c7 50%,transparent 51%),radial-gradient(1px 1px at 23% 87%,#cfdcff 50%,transparent 51%),
+    radial-gradient(1px 1px at 55% 32%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 93% 76%,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1px 1px at 4% 52%,rgba(207,220,255,.7) 50%,transparent 51%);
+  background-size:260px 260px,260px 260px,260px 260px,260px 260px,260px 260px,173px 173px,173px 173px,173px 173px}
+body.skin::after{display:none}
+.ko{font-style:normal;font-size:11.5px;font-weight:500;color:var(--faint);margin-left:7px;letter-spacing:.02em}
+.app{position:relative;z-index:1;overflow-x:clip;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(96px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
@@ -87,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 
 /* parameters */
 /* settings: a sheet over the page. Close with X, Done, a tap outside, or Esc */
-.scrim{position:fixed;inset:0;z-index:25;background:rgba(6,20,26,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.scrim{position:fixed;inset:0;z-index:25;background:rgba(10,14,34,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .scrim[hidden]{display:none}
 .params{position:fixed;z-index:26;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);max-width:500px;margin:0 auto;max-height:calc(100vh - env(safe-area-inset-top) - 20px);max-height:calc(100dvh - env(safe-area-inset-top) - 20px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-top:2px solid var(--blue-hi);border-radius:var(--r);background:var(--hull);padding:12px 14px 14px;display:grid;gap:14px;animation:drop .2s ease-out;box-shadow:0 24px 60px rgba(0,0,0,.7)}
 .params-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:-4px}
@@ -119,7 +127,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .sync.k-fix{color:var(--red)}.sync.k-fix i{background:var(--red)}
 @keyframes blink{50%{opacity:.25}}
 .gh-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.modal{position:fixed;inset:0;z-index:40;background:rgba(6,20,26,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,34,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}
 .modal[hidden]{display:none}
 .sheet{width:100%;max-width:520px;background:var(--hull);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:12px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
 .sheet h2{margin:0;font-family:"Outfit","Public Sans",sans-serif;font-weight:700;font-size:22px}
@@ -164,11 +172,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .hero-r{display:flex;align-items:center;gap:8px;min-width:0}
 .stat-chip{font-family:var(--f-display);font-size:11px;padding:6px 9px 5px;border-radius:3px;border:1px solid var(--stat);color:var(--stat);background:color-mix(in srgb,var(--stat) 10%,transparent);white-space:nowrap}
 .rank{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;flex-shrink:0}
-.scan{position:relative;aspect-ratio:1.1;border-radius:18px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,rgba(26,90,102,.22),transparent 70%),linear-gradient(180deg,#0A1E24,#06141A)}
+.scan{position:relative;aspect-ratio:1.1;border-radius:18px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,rgba(42,58,122,.30),transparent 70%),linear-gradient(180deg,#111737,#0A0E22)}
 .scan canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scan-cap{position:absolute;left:10px;top:10px;font-family:var(--f-mono);font-size:10px;color:var(--dim)}
 .scan-cap b{color:var(--ink);font-weight:600}
-.scan-tag{position:absolute;right:10px;top:9px;font-family:var(--f-display);font-size:11px;color:var(--red);border:1px solid var(--red);padding:4px 6px 3px;border-radius:3px;background:rgba(6,20,26,.7);display:none}
+.scan-tag{position:absolute;right:10px;top:9px;font-family:var(--f-display);font-size:11px;color:var(--red);border:1px solid var(--red);padding:4px 6px 3px;border-radius:3px;background:rgba(10,14,34,.7);display:none}
 .scan-tag.show{display:block}
 .readouts{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);padding:0 10px 10px;gap:8px}
 .ro{display:grid;gap:3px}
@@ -202,7 +210,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 
 /* home: week line and the gym card */
 .weekline{margin:-4px 4px 0;font-size:13px;color:var(--dim)}
-.gym-tg{font-size:13px;font-weight:600;color:var(--dim);padding:2px 0}
+.gym-tg{font-size:13px;font-weight:600;color:var(--dim);padding:10px 0 10px 16px;margin:-10px 0}
 .gym-tg[hidden],.gym-go[hidden],#gymBody[hidden]{display:none}
 .gym-go{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:14px 16px;border-radius:14px;background:var(--hull-2);text-align:left}
 .gym-go:active{background:var(--line)}
@@ -213,7 +221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 
 /* session */
 .picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:6px}
-.pick{position:relative;text-align:left;padding:9px 10px 8px;border-radius:var(--r);border:1px solid var(--line);background:var(--hull-2);display:grid;gap:3px}
+.pick{position:relative;text-align:left;min-height:58px;padding:10px 10px 9px;border-radius:var(--r);border:1px solid var(--line);background:var(--hull-2);display:grid;gap:3px}
 .pick:hover{border-color:var(--faint)}
 .pick .L{font-size:14px;font-weight:600}
 .pick .nm{font-size:11px;line-height:1.25;color:var(--dim)}
@@ -231,32 +239,35 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .cool-r{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;padding-top:6px;border-top:1px solid var(--line)}
 .cool-r span:last-child{color:var(--hold)}
 .lens{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.lens button{padding:8px 4px;font-size:12.5px;font-weight:600;color:var(--dim);display:grid;line-height:1.25;border-left:1px solid var(--line)}
+.lens button{padding:10px 4px;font-size:13px;font-weight:600;color:var(--dim);display:grid;line-height:1.25;border-left:1px solid var(--line)}
 .lens button:first-child{border-left:0}
 .lens button small{font-family:var(--f-mono);font-size:10.5px;font-weight:400}
 .lens button[aria-pressed="true"]{background:var(--hull-2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
 .list{list-style:none;margin:8px 0 0;padding:0;display:grid}
-.ex{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.ex{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .ex:first-child{border-top:0}
-.chk{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--faint);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.chk{position:relative;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--faint);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.chk::after{content:"";position:absolute;inset:-8px}   /* 46 px tap area */
 .chk:hover{border-color:var(--ink)}
-.chk svg{width:15px;height:15px;opacity:0;transition:opacity .15s}
+.chk svg{width:17px;height:17px;opacity:0;transition:opacity .15s}
 .ex.done .chk{background:var(--red);border-color:var(--red)}
 .ex.done .chk svg{opacity:1}
 .ex-main{min-width:0}
-.ex-name{font-weight:600;font-size:14px;line-height:1.25;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px}
+.ex-name{font-weight:600;font-size:15px;line-height:1.25;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px}
 .ex.done .ex-name{color:var(--dim)}
 .pri{display:inline-block;width:6px;height:6px;background:var(--red);flex-shrink:0}
-.ex-sub{font-family:var(--f-mono);font-size:11px;color:var(--dim);margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 7px;align-items:center}
-.ex-ctl{display:flex;align-items:center;gap:4px}
-.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--space)}
-.stepper button{width:22px;height:28px;font-size:14px;color:var(--dim)}
+.ex-sub{font-family:var(--f-mono);font-size:12px;color:var(--dim);margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 7px;align-items:center}
+/* a lift: check and name on top, its controls on a line of their own below */
+#list .ex{grid-template-columns:30px 1fr;row-gap:10px}
+.ex-ctl{grid-column:2;display:flex;align-items:center;gap:8px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--space)}
+.stepper button{width:40px;height:40px;font-size:18px;color:var(--dim)}
 .stepper button:hover,.stepper button:active{background:var(--hull-2)}
-.w-in{width:38px;height:28px;border:0;background:transparent;color:var(--ink);text-align:center;font-family:var(--f-mono);font-size:13px;font-weight:600}
-.unit{height:28px;min-width:28px;padding:0 4px;border-radius:4px;border:1px solid var(--line);font-family:var(--f-mono);font-size:10.5px;font-weight:600;color:var(--blue-hi);background:var(--space)}
-.hit{height:28px;padding:0 6px;border-radius:4px;border:1px solid var(--line);font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--faint)}
+.w-in{width:58px;height:40px;border:0;background:transparent;color:var(--ink);text-align:center;font-family:var(--f-mono);font-size:16px;font-weight:600}
+.unit{height:40px;min-width:44px;padding:0 8px;border-radius:10px;border:1px solid var(--line);font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--blue-hi);background:var(--space)}
+.hit{height:40px;margin-left:auto;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--faint)}
 .hit[aria-pressed="true"]{border-color:var(--go);color:var(--go);background:color-mix(in srgb,var(--go) 10%,transparent)}
-.try{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--red);padding:0}
+.try{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--red);padding:4px 0;margin:-4px 0}
 .split{flex-shrink:0;font-family:var(--f-mono);font-size:11px;font-weight:600;line-height:1;padding:3px 4px 2px;border-radius:2px;border:1px solid var(--line);color:var(--faint)}
 .split.ind{background:var(--hold);border-color:var(--hold);color:#1a1300}
 .split.off{opacity:.45}
@@ -286,21 +297,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .day-list{margin:0}
 .dchk{grid-template-columns:28px 1fr auto}
 .dchk .ex-name{font-size:14px}
-.mins{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
-.mins button{height:28px;min-width:42px;padding:0 8px;border-radius:4px;border:1px solid var(--line);background:var(--hull-2);font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:var(--dim)}
+.mins{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mins button{height:36px;min-width:50px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--hull-2);font-family:var(--f-mono);font-size:11.5px;font-weight:600;color:var(--dim)}
 .mins button[aria-pressed="true"]{border-color:var(--go);color:var(--go);background:color-mix(in srgb,var(--go) 10%,transparent)}
 .pq-ic{width:26px;height:26px;border-radius:8px;border:1.5px dashed var(--faint)}
-.pqrow:has([aria-pressed="true"].s-go) .pq-ic{border:0;background:var(--go)}
-.pqrow:has([aria-pressed="true"].s-hold) .pq-ic{border:0;background:var(--hold)}
-.pqrow:has([aria-pressed="true"].s-nogo) .pq-ic{border:0;background:var(--faint)}
 .pqseg{display:grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .pqseg button{padding:7px 9px;font-size:12px;font-weight:600;color:var(--dim);border-left:1px solid var(--line)}
 .pqseg button:first-child{border-left:0}
 .pqseg button.s-go[aria-pressed="true"]{background:color-mix(in srgb,var(--go) 18%,var(--hull-2));color:var(--go)}
 .pqseg button.s-hold[aria-pressed="true"]{background:color-mix(in srgb,var(--hold) 16%,var(--hull-2));color:var(--hold)}
 .pqseg button.s-nogo[aria-pressed="true"]{background:var(--hull-2);color:var(--ink)}
+.pqseg.wide{grid-template-columns:repeat(3,1fr);margin-top:12px}
+.pqseg.wide button{padding:12px 6px;font-size:14px}
 .ex.dchk.done .chk{background:var(--go);border-color:var(--go)}
-.ex.dchk.done .chk svg{stroke:#06141A}
+.ex.dchk.done .chk svg{stroke:var(--space)}
 
 /* plan: skin week, product guide, run week */
 .plan2{display:grid;gap:12px}
@@ -429,8 +439,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 #programList{display:grid;gap:12px}
 
 /* record */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tile{position:relative;padding:14px;border-radius:18px;background:var(--hull)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{position:relative;padding:14px 12px;border-radius:18px;background:var(--hull)}
+.tile .k{font-size:12px}
 .tile .n{font-family:var(--f-mono);font-size:24px;font-weight:600;line-height:1.1}
 .tile .n small{font-size:13px;color:var(--dim);font-weight:500}
 .tile .k{margin-top:4px}
@@ -485,21 +496,35 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 
 /* tab bar (phone) */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--space) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-.tab{display:grid;justify-items:center;gap:4px;padding:9px 0 10px;font-size:11.5px;font-weight:600;color:var(--faint)}
+.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr)}
+.tab{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px 0 14px;font-size:14px;font-weight:600;color:var(--faint)}
 .tab svg{width:20px;height:20px}
+.tab .ko{margin-left:6px;font-size:12px;color:inherit;opacity:.7}
+.tab span{white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--ink)}
 .tab[aria-selected="true"] svg{color:var(--red)}
-.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:30;background:var(--ink);color:var(--space);font-weight:600;font-size:13px;padding:9px 14px;border-radius:var(--r);transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:30;background:var(--ink);color:var(--space);font-weight:600;font-size:13px;padding:9px 14px;border-radius:var(--r);transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* skin: less-used sections fold away; open state survives re-renders (OPEN) */
-.fold > summary{list-style:none;cursor:pointer;margin-bottom:0}
-.fold > summary::-webkit-details-marker{display:none}
-.fold > summary .aside::after{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-3px) rotate(45deg)}
-.fold[open] > summary{margin-bottom:12px}
-.fold .mhead{color:var(--ink)}
-.fold[open] > summary .aside::after{transform:translateY(1px) rotate(-135deg)}
+/* quiet words (Polaris's Note and Later): plain words under the main cards; tap one to open its part in place, tap again or Esc to close */
+.qw{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:-2px 4px 0}
+.qw-b{position:relative;padding:12px 0;font-size:14px;font-weight:600;color:var(--dim);transition:color .15s}
+.qw-b::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;border-radius:1px;background:transparent;transition:background .15s}
+.qw-b:active{color:var(--ink)}
+.qw-b[aria-expanded="true"]{color:var(--ink)}
+.qw-b[aria-expanded="true"]::after{background:var(--red)}
+body.skin .qw-b[aria-expanded="true"]::after{background:var(--blue-hi)}
+.qwp{display:grid;gap:12px;animation:drop .2s ease-out}
+.qwp[hidden]{display:none}
+
+/* plan: weight now -> next */
+.pl-g + .pl-g{margin-top:14px}
+.pl-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding-bottom:4px}
+.pl-r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.pl-h + .pl-r{border-top:0}
+.pl-n{display:flex;align-items:center;gap:7px;min-width:0}
+.pl-w{font-family:var(--f-mono);font-size:13px;color:var(--dim);white-space:nowrap}
+.pl-w b{color:var(--go);font-weight:600}
 
 /* Skin tab theme: light K-beauty — milky porcelain, blush and sage, soft shadows instead of lines */
 body.skin{
@@ -532,35 +557,23 @@ body.skin .ex.dchk.done .chk svg{stroke:#fff}
 body.skin .scrim,body.skin .modal{background:rgba(70,50,55,.22)}
 body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60px rgba(122,84,90,.18)}
 
-/* laptop */
-@media (min-width:960px){
-  .app{max-width:1200px;padding:24px 32px 48px}
+/* laptop: Altair is phone-first, so a laptop shows the same single column, centred, with the tabs in the header */
+@media (min-width:760px){
+  .app{max-width:600px;padding:28px 24px 48px}
   .top{align-items:center}
-  .wordmark{font-size:36px}
-  .brand svg{width:36px;height:36px}
   .topnav{display:flex;gap:2px;margin-left:auto;padding:4px;border-radius:14px;background:var(--hull)}
-  .topnav .tab{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;font-size:13px}
+  .topnav .tab{padding:9px 14px;border-radius:10px;font-size:13px}
   .topnav .tab svg{width:15px;height:15px}
   .topnav .tab[aria-selected="true"]{background:var(--hull-2)}
   .topnav .tab:hover{color:var(--ink)}
   .tabs{display:none}
-  .params{left:auto;right:max(32px, calc((100vw - 1200px) / 2 + 32px));top:84px;width:390px;margin:0;max-height:calc(100vh - 104px)}
-  .scrim{background:rgba(6,20,26,.38);-webkit-backdrop-filter:none;backdrop-filter:none}
-  .view{margin-top:22px;gap:20px}
-  #v-today.on{grid-template-columns:minmax(360px,1fr) 1.25fr;align-items:start}
-  .scan{aspect-ratio:1.05}
-  #v-log.on{grid-template-columns:1fr 1fr;align-items:start}
-  #programList{grid-template-columns:repeat(3,1fr);align-items:start}
-  .plan2{grid-template-columns:1fr 1fr;align-items:start;gap:20px}
-  .skin-grid{grid-template-columns:1.1fr 1fr;gap:20px}
-  .sk-col{gap:20px}
+  .params{left:auto;right:max(24px, calc((100vw - 600px) / 2 + 24px));top:84px;width:390px;margin:0;max-height:calc(100vh - 104px)}
+  .scrim{background:rgba(10,14,34,.38);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .view{margin-top:20px}
   .toast{bottom:28px}
 }
-@media (min-width:960px) and (min-height:860px){
-  #v-today .col-a{position:sticky;top:20px}
-}
 @media (prefers-reduced-motion:reduce){
-  .params{animation:none}
+  .params,.qwp{animation:none}
   *{transition:none!important}
 }
 </style>
@@ -580,13 +593,11 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
     <path d="M26.5 44.5 L37.5 44.5 L36 48 L28 48 Z" fill="#6B7796"/>
     <path d="M32 32.5 L32 44.5" stroke="#B8C3DE" stroke-width="1.2"/>
   </g></svg>
-      <div><h1 class="wordmark">Altair</h1><div class="tagline">Ready when the call comes</div></div>
+      <div><h1 class="wordmark">Altair<i class="ko" lang="ko">견우성</i></h1><div class="tagline">Ready when the call comes</div></div>
     </div>
     <nav class="topnav" role="tablist" aria-label="Sections">
-      <button class="tab" role="tab" aria-selected="true" data-act="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
-      <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="skin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg>Skin</button>
-      <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plan</button>
-      <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Record</button>
+      <button class="tab" role="tab" aria-selected="true" data-act="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Today<i class="ko" lang="ko">오늘</i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="skin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg><span>Skin<i class="ko" lang="ko">피부</i></span></button>
     </nav>
     <button class="pbtn" id="pbtn" data-act="params" aria-expanded="false" aria-controls="params" aria-label="Parameters">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
@@ -598,61 +609,32 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
 
   <!-- TODAY -->
   <section class="view on" id="v-today" aria-label="Today">
-    <div class="col col-a">
-      <div class="alert" id="alert" role="status"></div>
-      <p class="weekline" id="poll"></p>
-      <div class="panel" id="dayPanel">
-        <div class="ph"><span class="k">Today</span><span class="aside" id="dayAside"></span></div>
-        <ul class="list day-list" id="dayList"></ul>
+    <div class="alert" id="alert" role="status"></div>
+    <p class="weekline" id="poll"></p>
+    <div class="panel" id="dayPanel">
+      <div class="ph"><span class="k">Today<i class="ko" lang="ko">오늘</i></span><span class="aside" id="dayAside"></span></div>
+      <ul class="list day-list" id="dayList"></ul>
+    </div>
+    <div class="panel" id="missionPanel">
+      <div class="ph"><span class="k">Gym<i class="ko" lang="ko">훈련</i></span><button class="gym-tg" id="gymTg" data-act="gym"></button></div>
+      <button class="gym-go" id="gymGo" data-act="gym"></button>
+      <div id="gymBody">
+        <div class="picker" id="picker"></div>
+        <div class="lens" id="lens"></div>
+        <ul class="list" id="list"></ul>
+        <div class="tally" id="tally"><span id="tallyText"></span><div class="bar" style="width:38%"><span id="tallyBar" style="width:0%"></span></div></div>
       </div>
     </div>
 
-    <div class="col col-b">
-      <div class="panel" id="missionPanel">
-        <div class="ph"><span class="k">Gym</span><button class="gym-tg" id="gymTg" data-act="gym"></button></div>
-        <button class="gym-go" id="gymGo" data-act="gym"></button>
-        <div id="gymBody">
-          <div class="picker" id="picker"></div>
-          <div class="lens" id="lens"></div>
-          <ul class="list" id="list"></ul>
-          <div class="tally" id="tally"><span id="tallyText"></span><div class="bar" style="width:38%"><span id="tallyBar" style="width:0%"></span></div></div>
-        </div>
-      </div>
-
+    <!-- quiet words: closed until tapped, one open at a time -->
+    <div class="qw" role="group" aria-label="More">
+      <button class="qw-b" data-act="qw" data-g="today" data-k="protein" aria-expanded="false" aria-controls="qw-protein">Protein</button>
+      <button class="qw-b" data-act="qw" data-g="today" data-k="plan" aria-expanded="false" aria-controls="qw-plan">Plan</button>
+      <button class="qw-b" data-act="qw" data-g="today" data-k="record" aria-expanded="false" aria-controls="qw-record">Record</button>
     </div>
-  </section>
-
-  <!-- SKIN -->
-  <section class="view" id="v-skin" aria-label="Skin care">
-    <div class="skin-grid">
-      <div class="sk-col">
-        <div class="panel ckpanel" id="skCheck" hidden></div>
-        <div class="panel" id="skToday"></div>
-        <div class="panel" id="skWeek"></div>
-      </div>
-      <div class="sk-col">
-        <div class="panel" id="skStages"></div>
-        <div class="panel" id="skInv"></div>
-        <div class="panel" id="skGuide"></div>
-        <div class="panel" id="skMiles"></div>
-        <div class="panel" id="skReact"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEVELS -->
-  <section class="view" id="v-program" aria-label="Program and lift levels">
-    <div class="panel"><details class="fold" data-f="howto"><summary class="ph"><span class="k">How it works</span><span class="aside">2–3 days / week</span></summary>
-      <p class="prose"><b>Next</b> is the group most behind that has rested 2 full days. 7+ days behind turns it <b>Due</b>. Two groups in one day is fine; both then cool down.</p>
-      <p class="prose muted"><span class="pri"></span> in Short · rest ~2 min · stop 1–2 reps before failure · <b>Top</b> = every set hit the top reps, so it goes heavier next time.</p>
-    </details></div>
-    <div id="programList"></div>
-    <div class="plan2" id="planExtra"></div>
-  </section>
-
-  <!-- RECORD -->
-  <section class="view" id="v-log" aria-label="Flight record">
-    <div class="col">
+    <div class="qwp" id="qw-protein" data-g="today" data-k="protein" hidden><div class="panel" id="proteinPanel"></div></div>
+    <div class="qwp" id="qw-plan" data-g="today" data-k="plan" hidden><div id="programList"></div></div>
+    <div class="qwp" id="qw-record" data-g="today" data-k="record" hidden>
       <div class="hero" id="hero">
         <div class="hero-top">
           <div class="ready"><div class="k">Readiness</div><div class="score" id="score">0<small>%</small></div></div>
@@ -666,7 +648,6 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
           <div class="readouts" id="readouts"></div>
         </div>
       </div>
-
       <div class="tiles" id="tiles"></div>
       <div class="panel">
         <div class="rec-bar">
@@ -675,47 +656,42 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
         </div>
         <div id="recBody"></div>
         <div class="legend">
-          <span><i style="background:var(--red)"></i>Session</span>
-          <span><i style="background:var(--c-short)"></i>Short</span>
+          <span><i style="background:var(--red)"></i>Gym</span>
           <span><i style="background:var(--c-run)"></i>Run</span>
-          <span><i class="rxi" style="background-color:var(--red)"></i>Session + run</span>
-          <span><i style="background:var(--c-part)"></i>Partial</span>
           <span><i style="background:var(--c-habit)"></i>All daily checks</span>
           <span><i style="background:var(--c-log)"></i>Logged</span>
         </div>
         <div class="cell-info muted" id="cellInfo">Tap a day to see it.</div>
       </div>
     </div>
-    <div class="col">
-      <div class="panel">
-        <div class="ph"><span class="k">Balance · 14 days</span><span class="aside" id="balAside"></span></div>
-        <div class="bal" id="bal"></div>
-        <p class="small" id="balNote" style="margin:10px 0 0"></p>
-      </div>
-      <div class="panel">
-        <div class="ph"><span class="k">Weight</span><span class="aside" id="bwTrendAside"></span></div>
-        <div id="bwChart"></div>
-      </div>
-      <div class="panel">
-        <div class="set-row">
-          <div><div style="font-weight:600">Reset campaign</div><div class="small muted">Erase all logs.</div></div>
-          <button class="danger" id="resetBtn" data-act="reset">Reset</button>
-        </div>
-      </div>
+  </section>
+
+  <!-- SKIN -->
+  <section class="view" id="v-skin" aria-label="Skin care">
+    <div class="panel ckpanel" id="skCheck" hidden></div>
+    <div class="panel" id="skToday"></div>
+    <div class="panel" id="skWeek"></div>
+    <div class="qw" role="group" aria-label="More skin">
+      <button class="qw-b" data-act="qw" data-g="skin" data-k="stage" aria-expanded="false" aria-controls="skq-stage">Stage</button>
+      <button class="qw-b" data-act="qw" data-g="skin" data-k="inv" aria-expanded="false" aria-controls="skq-inv">Inventory</button>
+      <button class="qw-b" data-act="qw" data-g="skin" data-k="guide" aria-expanded="false" aria-controls="skq-guide">Guide</button>
+      <button class="qw-b" data-act="qw" data-g="skin" data-k="miles" aria-expanded="false" aria-controls="skq-miles">Timeline</button>
+      <button class="qw-b" data-act="qw" data-g="skin" data-k="react" aria-expanded="false" aria-controls="skq-react">Reactions</button>
     </div>
+    <div class="qwp" id="skq-stage" data-g="skin" data-k="stage" hidden><div class="panel" id="skStages"></div></div>
+    <div class="qwp" id="skq-inv" data-g="skin" data-k="inv" hidden><div class="panel" id="skInv"></div></div>
+    <div class="qwp" id="skq-guide" data-g="skin" data-k="guide" hidden><div class="panel" id="skGuide"></div></div>
+    <div class="qwp" id="skq-miles" data-g="skin" data-k="miles" hidden><div class="panel" id="skMiles"></div></div>
+    <div class="qwp" id="skq-react" data-g="skin" data-k="react" hidden><div class="panel" id="skReact"></div></div>
   </section>
 </div>
 
 <nav class="tabs" aria-label="Sections">
   <div class="tabs-in" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-act="tab" data-tab="today">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Today<i class="ko" lang="ko">오늘</i></span></button>
     <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="skin">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg>Skin</button>
-    <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="program">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plan</button>
-    <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="log">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Record</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg><span>Skin<i class="ko" lang="ko">피부</i></span></button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -735,6 +711,7 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
       <button class="sq" data-act="bw" data-n="0.1" aria-label="Plus 0.1 kilograms">+0.1</button>
       <button class="sq" data-act="bw" data-n="0.5" aria-label="Plus 0.5 kilograms">+0.5</button>
     </div>
+    <div id="bwChart"></div>
   </div>
   <div class="prm">
     <div class="prm-h"><b>Gym days / week</b></div>
@@ -743,6 +720,12 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
   <div class="prm">
     <div class="prm-h"><b>Runs / week</b><span>minimum, any days</span></div>
     <div class="seg" id="runSeg"></div>
+  </div>
+  <div class="prm">
+    <div class="set-row">
+      <div><b style="font-size:14px">Reset campaign</b><div class="small muted">Erase all logs.</div></div>
+      <button class="danger" id="resetBtn" data-act="reset">Reset</button>
+    </div>
   </div>
   <button class="done-btn" data-act="params-close">Done</button>
 </div>
@@ -1135,12 +1118,11 @@ function readiness(){
   let tr = ds===null ? 0 : Math.min(1, s14/(2*target));
   if (ds!==null && ds>4) tr *= Math.max(0, 1-(ds-4)/14);
   const rec = recentRecords(6), lr = liveRecord();
-  const fuel = avg([...rec, lr].map(r=>PQV[pqOf(r)]||0));
   const vit = avg([...rec.map(r=>(r.v||0)/3), vitCount()/3]);
   const skin = avg([...rec.filter(r=>r.sk!==undefined), lr].map(r=>bitsN(r.sk)/2));
   const run = Math.min(1, runDays().filter(d=>dayDiff(d,t)<=13).length/(2*runMin()));
-  /* gym 45 · run 20 · protein 15 · skin 10 · vitamins 10 */
-  return {score:Math.round(100*(0.45*tr + 0.2*run + 0.15*fuel + 0.1*skin + 0.1*vit)), ds};
+  /* gym 50 · run 20 · skin 15 · vitamins 15. Protein is an optional log since Dec 2026, so it no longer counts */
+  return {score:Math.round(100*(0.5*tr + 0.2*run + 0.15*skin + 0.15*vit)), ds};
 }
 function statusOf(r){
   if (r.ds===null) return {k:'pre', label:'Pre-flight'};
@@ -1151,7 +1133,7 @@ function statusOf(r){
   return {k:'build', label:'Building'};
 }
 const STATC = {go:'var(--go)', build:'var(--blue-hi)', pre:'var(--blue-hi)', hold:'var(--hold)', nogo:'var(--red)'};
-const STATHEX = {go:0x74D6B0, build:0x78C6D6, pre:0x78C6D6, hold:0xF1C877, nogo:0xEC6F63};
+const STATHEX = {go:0x86D9C1, build:0x93B5FF, pre:0x93B5FF, hold:0xF3C86E, nogo:0xEC6F63};
 
 /* muscle heat: recent sets warm a muscle; it cools over ~12 days */
 function muscleState(){
@@ -1599,10 +1581,10 @@ const Tree = (() => {
     /* nebula behind the canopy */
     const [nx,ny] = P(0, M.maxY*0.62);
     let gr = ctx.createRadialGradient(nx,ny,0,nx,ny,sc*1.15);
-    gr.addColorStop(0, `rgba(120,198,214,${0.04+0.15*V})`); gr.addColorStop(0.55, `rgba(26,90,102,${0.03+0.07*V})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, `rgba(147,181,255,${0.04+0.15*V})`); gr.addColorStop(0.55, `rgba(42,58,122,${0.03+0.07*V})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = gr; ctx.fillRect(0,0,W,H);
     ctx.save(); ctx.translate(nx, ny); ctx.rotate(-0.18); ctx.beginPath(); ctx.ellipse(0, 0, sc*1.05, sc*0.26, 0, 0, Math.PI*2);
-    ctx.strokeStyle = `rgba(120,198,214,${0.05+0.07*V})`; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = `rgba(147,181,255,${0.05+0.07*V})`; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
     /* small planet */
     const R = W*2.2, pcy = gy + R - 1;
     ctx.beginPath(); ctx.arc(W/2, pcy, R, 0, Math.PI*2);
@@ -1610,7 +1592,7 @@ const Tree = (() => {
     const dawn = ctx.createRadialGradient(W*0.62, gy+4, 0, W*0.62, gy+4, W*0.75);
     dawn.addColorStop(0, `rgba(255,178,128,${0.16+0.10*V})`); dawn.addColorStop(0.45, 'rgba(242,144,111,0.05)'); dawn.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = dawn; ctx.fillRect(0,0,W,gy+2);
-    gr = ctx.createLinearGradient(0, gy-2, 0, H); gr.addColorStop(0,'#123A42'); gr.addColorStop(0.3,'#0A2026'); gr.addColorStop(1,'#06141A');
+    gr = ctx.createLinearGradient(0, gy-2, 0, H); gr.addColorStop(0,'#1C2556'); gr.addColorStop(0.3,'#121838'); gr.addColorStop(1,'#0A0E22');
     ctx.fillStyle = gr; ctx.fill();
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,196,160,0.55)'; ctx.stroke();
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,170,130,0.08)'; ctx.stroke(); ctx.restore();
@@ -1618,7 +1600,7 @@ const Tree = (() => {
     ctx.lineCap = 'round';
     for (const rt of M.roots){
       const [x0,y0] = P(0,0.005), x1 = x0 + Math.cos(rt.a)*rt.len*sc, y1 = y0 - Math.sin(rt.a)*rt.len*sc*0.55;
-      ctx.strokeStyle = `rgba(120,190,200,${0.10+0.2*V})`; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = `rgba(147,181,255,${0.10+0.2*V})`; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(x0,y0); ctx.quadraticCurveTo(x0 + (x1-x0)*0.3, y1, x1, y1+3); ctx.stroke();
     }
     /* branches */
@@ -1633,7 +1615,7 @@ const Tree = (() => {
         ctx.beginPath(); ctx.moveTo(x1,y1);
         if (f<0.5){ const k = f*2; ctx.lineTo(lerp(x1,xm,k), lerp(y1,ym,k)); }
         else { const k = (f-0.5)*2; ctx.lineTo(xm,ym); ctx.lineTo(lerp(xm,x2,k), lerp(ym,y2,k)); }
-        if (pass===0){ ctx.strokeStyle = `rgba(120,198,214,${0.04+0.08*vg})`; ctx.lineWidth = w*3; }
+        if (pass===0){ ctx.strokeStyle = `rgba(147,181,255,${0.04+0.08*vg})`; ctx.lineWidth = w*3; }
         else {
           const rr = Math.round(lerp(68,214,vg)), gg = Math.round(lerp(88,240,vg)), bb = Math.round(lerp(90,234,vg));
           ctx.strokeStyle = `rgba(${rr},${gg},${bb},${0.45+0.5*vg})`; ctx.lineWidth = w;
@@ -1687,7 +1669,7 @@ const Tree = (() => {
     wrap = $('scan'); cv = $('treeCv'); ctx = cv.getContext('2d');
     if (!ctx) return;
     M = build();
-    spr.blue = sprite('rgba(238,246,243,1)','rgba(120,198,214,0.32)');
+    spr.blue = sprite('rgba(238,246,243,1)','rgba(147,181,255,0.32)');
     spr.red = sprite('rgba(255,214,204,1)','rgba(242,144,111,0.38)');
     spr.dead = sprite('rgba(160,140,118,0.85)','rgba(95,72,52,0.18)');
     resize();
@@ -1722,7 +1704,7 @@ function renderTree(r, st){
     const lastD = L.m.map(m=>last[m]).filter(Boolean).sort().pop();
     const days = lastD ? dayDiff(lastD, t) : null;
     v[L.g] = days===null ? 0.16 : 0.12 + 0.88*heat;
-    const col = days===null ? '#5B7575' : days>=14 ? '#F2906F' : days>=7 ? '#F1C877' : '#EEF4F2';
+    const col = days===null ? '#5E6894' : days>=14 ? '#F27482' : days>=7 ? '#F3C86E' : '#EEF1FA';
     return `<div class="ro"><span class="hn">${L.nm}</span><span class="hv" style="color:${col}">${days===null ? 'Not yet' : days===0 ? 'Today' : days+'d ago'}</span><span class="hb"><i style="width:${Math.round(heat*100)}%"></i></span></div>`;
   }).join('');
   const word = n===0 ? 'dormant' : V>=0.7 ? 'thriving' : V>=0.45 ? 'growing' : 'withering';
@@ -1975,15 +1957,20 @@ function renderDay(){
   const t = T(), rw = runWeek(), rmin = runMin(), row = dayRow;
   const mins = t.run.d ? `<div class="mins">${RUN_MINS.map(m=>`<button data-act="rmin" data-n="${m}" aria-pressed="${t.run.min===m}">${m}′</button>`).join('')}</div>` : '';
   const runSub = rw>=rmin ? `${rw}/${rmin} this week · minimum hit` : `${rw}/${rmin} this week · any day counts`;
-  const pq = `<li class="ex dchk pqrow"><span class="pq-ic" aria-hidden="true"></span><div class="ex-main"><div class="ex-name">Protein</div><div class="ex-sub"><span>About ${proteinTarget()} g today?</span></div></div>
-    <div class="pqseg" role="group" aria-label="Protein today">${PQ.map(q=>`<button class="s-${q.s}" data-act="pq" data-k="${q.k}" aria-pressed="${t.pq===q.k}">${q.nm}</button>`).join('')}</div></li>`;
   $('dayList').innerHTML =
     skRows() +
     (skCheckDue() ? `<li class="ex dchk"><span class="pq-ic" aria-hidden="true"></span><div class="ex-main"><div class="ex-name">Weekly skin check-in</div><div class="ex-sub"><span>Three quick questions; they set your stage</span></div></div><button class="chip" data-act="tab" data-tab="skin">Open</button></li>` : '') +
-    row('run', t.run.d, 'Run', runSub, mins) + pq +
+    row('run', t.run.d, 'Run', runSub, mins) +
     row('vitall', vitCount()===3, 'Vitamins', VITS.map(v=>v.nm).join(' · '));
-  const n = (t.sk.am?1:0) + (t.sk.pm?1:0) + (t.pq==='hit'?1:0) + (vitCount()===3?1:0);
-  $('dayAside').textContent = `${n}/4${t.run.d ? ' · ran' : ''}`;
+  const n = (t.sk.am?1:0) + (t.sk.pm?1:0) + (vitCount()===3?1:0);
+  $('dayAside').textContent = `${n}/3${t.run.d ? ' · ran' : ''}`;
+}
+/* protein: one tap, optional, behind its quiet word */
+function renderProtein(){
+  const t = T();
+  $('proteinPanel').innerHTML = `<div class="ph"><span class="k">Protein<i class="ko" lang="ko">단백질</i></span><span class="aside">${proteinTarget()} g</span></div>
+    <p class="prose">About ${proteinTarget()} g today? A palm of meat is roughly 25 g.</p>
+    <div class="pqseg wide" role="group" aria-label="Protein today">${PQ.map(q=>`<button class="s-${q.s}" data-act="pq" data-k="${q.k}" aria-pressed="${t.pq===q.k}">${q.nm}</button>`).join('')}</div>`;
 }
 function bodyTrend(days){
   const w = S.body.w.filter(e=>dayDiff(e.d,today())<=days);
@@ -2002,69 +1989,28 @@ function renderParams(skipInput){
   const rs = $('runSeg');
   if (!rs.children.length) rs.innerHTML = [1,2,3].map(n=>`<button data-act="runs" data-n="${n}">${n} run${n>1?'s':''}</button>`).join('');
   for (const x of rs.children) x.setAttribute('aria-pressed', runMin()===Number(x.dataset.n));
+  if (paramsOpen) renderBodyChart();
 }
 
-function spark(vals, w=80, h=22){
-  if (vals.length<2) return `<svg class="spark" viewBox="0 0 ${w} ${h}"><line x1="2" y1="${h/2}" x2="${w-2}" y2="${h/2}" stroke="#1D3B44" stroke-dasharray="3 3"/></svg>`;
-  let mn = Math.min(...vals), mx = Math.max(...vals);
-  if (mx-mn < 2.5){ const c = (mx+mn)/2; mn = c-1.25; mx = c+1.25; }
-  const rg = mx-mn;
-  const pts = vals.map((v,i)=>[2+(i/(vals.length-1))*(w-6), (h-4)-((v-mn)/rg)*(h-8)]);
-  const d = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
-  const last = pts[pts.length-1];
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}"><path d="${d} L${last[0].toFixed(1)} ${h} L2 ${h}Z" fill="rgba(242,144,111,.12)"/><path d="${d}" fill="none" stroke="#F2906F" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.4" fill="#EEF4F2"/></svg>`;
-}
-function trendOf(id){
-  const a = (S.lifts.x[id] || []);
-  if (a.length<2) return null;
-  const cur = a[a.length-1], prev = a[a.length-2];
-  const diff = toKg(cur.w,cur.u) - toKg(prev.w,prev.u), inCur = fromKg(diff, cur.u);
-  if (diff>0.2) return {cls:'t-up', txt:`▲ ${fmt(inCur)}`};
-  if (diff<-0.2) return {cls:'t-down', txt:`▼ ${fmt(-inCur)}`};
-  return {cls:'t-hold', txt:'='};
-}
-let planSeeded = false;
+/* Plan: every lift's weight now and the next step, one compact list */
 function renderProgram(){
   const rec = recommended();
-  if (!planSeeded){ OPEN.add('p-'+rec); planSeeded = true; }   /* first visit: the next group is open */
-  $('programList').innerHTML = MISSIONS.map(m=>{
-    const rows = m.slots.filter(sl=>!EX[sl.id].nw).map(sl=>{
-      const id = sl.id, e = EX[id], a = S.lifts.x[id]||[], cur = a[a.length-1], tr = trendOf(id), sg = suggest(id, true);
-      const vals = a.slice(-8).map(x=>toKg(x.w,x.u));
-      const next = !cur ? 'Not logged' : sg ? (sg.why==='up' ? `Next ${fmt(sg.w)} ${sg.u}` : sg.why==='re-entry' ? `Re-entry ${fmt(sg.w)} ${sg.u}` : `Hold ${fmt(sg.w)} ${sg.u}`) : '';
-      return `<div class="lvl">
-        <div class="nm">${sl.t===1?'<span class="pri"></span>':''}${e.n}</div>
-        <div class="cur">${cur?`${fmt(cur.w)} ${cur.u}`:'—'}</div>
-        <div class="sub">${splitTag(id,true)}<span>${sl.rx}</span>${tr?`<span class="trend ${tr.cls}">${tr.txt}</span>`:''}<span>${next}</span></div>
-        <div class="right">${spark(vals)}</div>
-      </div>`;
-    }).join('');
-    const times = LENS.map(l=>`${l.nm} ${fmtMin(estMinutes(m,l.v))}`).join(' · ');
-    return `<div class="panel">${fold('p-'+m.id, `<span class="mhead"><span class="L">${m.name}</span>${m.id===rec?'<span class="trend t-next">Next</span>':''}</span>`, `${m.slots.filter(sl=>!EX[sl.id].nw).length} lifts`, `<div class="mtimes">${times}</div>${rows}`)}</div>`;
-  }).join('');
-  renderPlanExtra();
-}
-function renderPlanExtra(){
-  const t = today(), mon = mondayOf(t), runs = new Set(runDays()), order = [1,2,3,4,5,6,0];
-  const dots = order.map((d,i)=>{ const day = addDays(mon,i); return `<span class="rd${runs.has(day)?' on':''}${day===t?' now':''}" title="${niceDate(day)}">${DOW[d][0]}</span>`; }).join('');
-  $('planExtra').innerHTML = `
-    <div class="panel">
-      <div class="ph"><span class="k">Run</span><span class="aside">${runWeek()}/${runMin()} this week</span></div>
-      <div class="rdots">${dots}</div>
-      <p class="prose" style="margin-top:12px">At least <b>${runMin()} run${runMin()>1?'s':''} a week</b>, any days. Easy pace counts; extra runs are bonus. Every run counts toward rank.</p>
-    </div>
-    <div class="panel">
-      <div class="ph"><span class="k">Protein</span><span class="aside">${proteinTarget()} g</span></div>
-      <p class="prose">One tap a day: <b>Hit</b> if you ate about ${proteinTarget()} g (${S.state.profile.pf} g per kg), <b>Close</b> if near, <b>Missed</b> if not. A palm of meat is roughly 25 g.</p>
-    </div>`;
+  $('programList').innerHTML = `<div class="panel"><div class="ph"><span class="k">Plan<i class="ko" lang="ko">계획</i></span><span class="aside">now → next</span></div>
+    ${MISSIONS.map(m=>{
+      const rows = m.slots.filter(sl=>!EX[sl.id].nw).map(sl=>{
+        const id = sl.id, a = S.lifts.x[id]||[], cur = a[a.length-1], sg = suggest(id, true);
+        const nx = cur && sg && sg.why!=='hold' && !(sg.w===cur.w && sg.u===cur.u) ? ` → <b>${fmt(sg.w)} ${sg.u}</b>` : '';
+        return `<div class="pl-r"><span class="pl-n">${sl.t===1?'<span class="pri" aria-label="in Short"></span>':''}${EX[id].n}</span><span class="pl-w">${cur ? `${fmt(cur.w)} ${cur.u}` : '—'}${nx}</span></div>`;
+      }).join('');
+      return `<div class="pl-g"><div class="pl-h">${m.name}${m.id===rec ? '<span class="trend t-next">Next</span>' : ''}</div>${rows}</div>`;
+    }).join('')}
+    <p class="small muted" style="margin:14px 0 0">Next is the group most behind that has rested 2 days. Tap <b>Top</b> when every set hits the top reps; it goes heavier next time. <span class="pri"></span> = in Short.</p></div>`;
 }
 
 /* ---------- SKIN ---------- */
 let skWk = 0, skSel = null, ck = {};   /* calendar week offset, selected day, check-in draft */
-/* folded sections (Skin and Plan): which ones are open, kept across re-renders */
-const OPEN = new Set();
-const fold = (id, head, aside, body) => `<details class="fold" data-f="${id}"${OPEN.has(id) ? ' open' : ''}><summary class="ph"><span class="k">${head}</span><span class="aside">${aside}</span></summary>${body}</details>`;
-document.addEventListener('toggle', e=>{ const f = e.target.dataset && e.target.dataset.f; if (f) e.target.open ? OPEN.add(f) : OPEN.delete(f); }, true);
+/* a panel heading for the parts behind Skin's quiet words */
+const qh = (head, aside) => `<div class="ph"><span class="k">${head}</span><span class="aside">${aside||''}</span></div>`;
 /* a day's products: what was recorded for past days, the plan otherwise */
 function skPlanDay(d){
   const r = recordFor(d), p = skDay(d);
@@ -2098,13 +2044,15 @@ function renderSkin(){
     </div>`;
   };
   const rowsBasics = INV.filter(i=>i.grp===0).map(invRow).join(''), rowsTreat = INV.filter(i=>i.grp===1).map(invRow).join('');
-  $('skInv').innerHTML = fold('inv', 'Inventory', buy.length ? `<span class="c-hold">${buy.length} to buy</span>` : 'Stocked',
+  $('skInv').innerHTML = qh('Inventory', buy.length ? `<span class="c-hold">${buy.length} to buy</span>` : 'Stocked') +
     `<div class="k sub" style="margin:4px 0 2px">Daily basics</div>${rowsBasics}
-    <div class="k sub" style="margin:16px 0 2px">Treatments</div>${rowsTreat}`);
+    <div class="k sub" style="margin:16px 0 2px">Treatments</div>${rowsTreat}`;
   /* today */
+  const sug = skSuggest(), c = skChecks();
   $('skToday').innerHTML = `
     <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Stage ${stn} · ${ST.nm}`}</span></div>
     <ul class="list day-list">${skRows()}</ul>
+    ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
     ${buy.length ? `<div class="sk-box buy"><span class="k">To buy</span>${buy.join(' · ')}</div>` : ''}
     ${rep
       ? `<div class="sk-box rep"><b>Repair mode since ${niceDate(rep)}.</b> Cleanser and moisturizer only until your skin is calm. Ending it brings products back in steps: mornings first, then the nights, retinol last.<button class="chip" data-act="skrep">Skin is calm · end repair mode</button></div>`
@@ -2134,13 +2082,11 @@ function renderSkin(){
     </div>
     <div class="sk-leg">${legend.map(k=>`<span><i class="skd on" style="--c:${SK_COL[k]}"></i>${SKP[k].nm}</span>`).join('')}<span class="muted">Filled = done</span></div>`;
   /* stages + suggestion + recent check-ins */
-  const sug = skSuggest(), c = skChecks();
   $('skStages').innerHTML = `
     <div class="ph"><span class="k">Stages</span><span class="aside">Stage ${stn} since ${niceDate(skStageEntry(t).d)}</span></div>
     <div class="stseg">${[1,2,3].map(i=>`<button data-act="skstage" data-n="${i}" aria-pressed="${i===stn}"><b>${i}</b>${SK_STAGES[i].nm}</button>`).join('')}</div>
     <p class="prose" style="margin-top:12px">${ST.goal}</p>
     <p class="small muted" style="margin:6px 0 0">${ST.next}${stn>1 ? ' Breakouts two weeks running (3+ new red pimples): back to Stage 1.' : ''}</p>
-    ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
     ${c.length ? `<div class="k" style="margin:14px 0 6px">Check-ins</div>${c.slice(-4).reverse().map(x=>`<div class="ckrow"><span class="md">${niceDate(x.d)}</span><span>${SKC_F[x.f]} · ${SKC_N[x.n]} new${x.i ? ' · <b class="c-hold">irritated</b>' : ''}</span></div>`).join('')}` : `<p class="small muted" style="margin:12px 0 0">Your weekly check-ins show up here and drive the stage suggestions.</p>`}`;
   /* guide */
   const days = k => { const ph = ST.phases[ST.phases.length-1]; return [1,2,3,4,5,6,0].filter(d=>ph.pm[d]===k).map(d=>DOW[d]); };
@@ -2154,18 +2100,18 @@ function renderSkin(){
     return k==='vitc' ? '<span class="sk-st">Stage 2</span>' : k==='sal' ? '<span class="sk-st">If bumps return</span>' : '';
   };
   const when = k => k===ST.am || k==='nia' ? '' : k==='bpo' && stn>1 ? 'That night, on the pimple only; not on retinol nights' : days(k).length ? days(k).join(' · ') + ' night' : '';
-  $('skGuide').innerHTML = fold('guide', 'Guide', 'What each is for', `${(stn===1 ? ['nia','aza','ret','bpo','sal','vitc'] : ['vitc','nia','aza','ret','bpo','sal']).map(k=>{ const p = SKP[k], w = when(k); return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${w?`<div class="gd-w">${w}</div>`:''}</div>`; }).join('')}
-    <div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>Cleanser + moisturizer</span><span class="sk-st on">Always</span></div><div class="gd-u">Cushions the actives<span> · whole face, morning and night; wash again after training</span></div></div>`);
+  $('skGuide').innerHTML = qh('Guide', 'What each is for') + `${(stn===1 ? ['nia','aza','ret','bpo','sal','vitc'] : ['vitc','nia','aza','ret','bpo','sal']).map(k=>{ const p = SKP[k], w = when(k); return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${w?`<div class="gd-w">${w}</div>`:''}</div>`; }).join('')}
+    <div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>Cleanser + moisturizer</span><span class="sk-st on">Always</span></div><div class="gd-u">Cushions the actives<span> · whole face, morning and night; wash again after training</span></div></div>`;
   /* timeline */
-  $('skMiles').innerHTML = fold('miles', 'Timeline', stn===1 ? `Week ${Math.max(1, Math.floor(n/7)+1)}` : `Stage ${stn}`, `${MI.map(mm=>{ const d = addDays(SK_START,mm.at); return `<div class="ml${d<=t?' past':''}${mm===next?' next':''}"><span class="md">${niceDate(d)}</span><span class="mt">${mm.t}</span></div>`; }).join('')}
-    <div class="ml derm"><span class="md">${P.derm ? niceDate(P.derm) : 'Now'}</span><span class="mt">Dermatologist: adapalene, scar check<button class="chip${P.derm?' on':''}" data-act="derm" aria-pressed="${!!P.derm}">${P.derm ? 'Booked ✓' : 'Mark booked'}</button></span></div>`);
+  $('skMiles').innerHTML = qh('Timeline', stn===1 ? `Week ${Math.max(1, Math.floor(n/7)+1)}` : `Stage ${stn}`) + `${MI.map(mm=>{ const d = addDays(SK_START,mm.at); return `<div class="ml${d<=t?' past':''}${mm===next?' next':''}"><span class="md">${niceDate(d)}</span><span class="mt">${mm.t}</span></div>`; }).join('')}
+    <div class="ml derm"><span class="md">${P.derm ? niceDate(P.derm) : 'Now'}</span><span class="mt">Dermatologist: adapalene, scar check<button class="chip${P.derm?' on':''}" data-act="derm" aria-pressed="${!!P.derm}">${P.derm ? 'Booked ✓' : 'Mark booked'}</button></span></div>`;
   /* reactions */
-  $('skReact').innerHTML = fold('react', 'If something feels off', '', `
+  $('skReact').innerHTML = qh('If something feels off') + `
     <div class="rx2"><b class="c-go">One pimple</b><span>Benzac on it that night (not on a retinol night). Don't squeeze.</span></div>
     <div class="rx2"><b class="c-go">Flare</b><span>More of your usual bumps, in the usual places, 2–6 weeks after adding a product. Keep going.</span></div>
     <div class="rx2"><b class="c-hold">Irritation</b><span>Redness, flaking, tightness or stinging where it went on. Cut that product back; repair mode if it's bad.</span></div>
     <div class="rx2"><b class="c-nogo">Allergy</b><span>Swelling, blisters, hives or a rash that spreads. Stop it. Face or lip swelling or trouble breathing: urgent care.</span></div>
-    <p class="small muted" style="margin:10px 0 0">See the dermatologist sooner for new dents, irritation that won't settle, itchy same-size bumps on the forehead or hairline, or greasy yellow flakes beside the nose.</p>`);
+    <p class="small muted" style="margin:10px 0 0">See the dermatologist sooner for new dents, irritation that won't settle, itchy same-size bumps on the forehead or hairline, or greasy yellow flakes beside the nose.</p>`;
 }
 
 function liveRecord(){ const r = recFields(T()); r.len = T().len; return r; }
@@ -2175,7 +2121,7 @@ function dayClass(r){
   if (r.c){ const ml = Array.isArray(r.ml) && r.ml.length ? r.ml : [r.len]; return ((ml.every(x=>x===1) || r.ato) ? 'ms' : 'm') + (r.rn ? ' rx' : ''); }
   if (r.rn) return 'r';
   if (r.n>0) return 'p';
-  if (r.v===3 && pqOf(r)==='hit' && (r.sk===undefined || bitsN(r.sk)===2)) return 'h';
+  if (r.v===3 && (r.sk===undefined || bitsN(r.sk)===2)) return 'h';   /* all daily checks: skin AM + PM and vitamins */
   if (r.p>0 || r.pq || r.v>0 || r.sk) return 'o';
   return '';
 }
@@ -2216,7 +2162,7 @@ function renderRecord(){
         <div><div class="k">Sessions</div><div class="v">${st.s} <small>PU ${st.push} · PL ${st.pull} · LG ${st.legs}</small></div></div>
         <div><div class="k">Runs</div><div class="v">${st.rn}</div></div>
         <div><div class="k">Skin AM + PM</div><div class="v">${st.sd} <small>days</small></div></div>
-        <div><div class="k">Protein · vitamins</div><div class="v">${st.pd} <small>·</small> ${st.vd} <small>days</small></div></div>
+        <div><div class="k">Vitamins</div><div class="v">${st.vd} <small>days</small></div></div>
       </div></div>`;
   } else {
     const y = recYear;
@@ -2230,44 +2176,18 @@ function renderRecord(){
       if (d > end && parseD(d).getDay()===1) break;
     }
     const ys = rangeStats(`${y}-01-01`, `${y}-12-31`);
-    $('recBody').innerHTML = `<div class="ygrid">${cells}</div><div class="ystats"><b>${ys.s}</b> sessions · <b>${ys.rn}</b> runs · PU ${ys.push} · PL ${ys.pull} · LG ${ys.legs} · skin ${ys.sd}d · protein ${ys.pd}d</div>`;
+    $('recBody').innerHTML = `<div class="ygrid">${cells}</div><div class="ystats"><b>${ys.s}</b> sessions · <b>${ys.rn}</b> runs · PU ${ys.push} · PL ${ys.pull} · LG ${ys.legs} · skin ${ys.sd}d · vitamins ${ys.vd}d</div>`;
   }
   if (selectedCell) $('cellInfo').innerHTML = cellText(selectedCell);
 }
 function renderLog(){
-  const all = sessions(), target = S.state.profile.target;
-  const rec30 = Object.entries(S.history.days).filter(([d])=>d<today() && dayDiff(d,today())<=30).map(([,r])=>r);
-  const lr = liveRecord(); rec30.push(lr);
-  const pHit = rec30.filter(r=>pqOf(r)==='hit').length;
-  const vHit = rec30.filter(r=>r.v===3).length;
-  const skRec = rec30.filter(r=>r.sk!==undefined), skHit = skRec.filter(r=>bitsN(r.sk)===2).length;
   const r30 = runDays().filter(d=>dayDiff(d,today())<=29).length;
   $('tiles').innerHTML = [
     [missionTotal(), 'Gym sessions'],
     [`${weekStreak()}<small> wk</small>`, 'Week streak'],
-    [`${r30}`, 'Runs · 30d'],
-    [`${skHit}<small>/${skRec.length}</small>`, 'Skin AM+PM · 30d'],
-    [`${pHit}<small>/${rec30.length}</small>`, 'Protein · 30d'],
-    [`${vHit}<small>/${rec30.length}</small>`, 'Vitamins · 30d'],
+    [`${r30}`, 'Runs · 30 days'],
   ].map(([n,l])=>`<div class="tile"><div class="n">${n}</div><div class="k">${l}</div></div>`).join('');
   renderRecord();
-  const t = today(), sums = {push:0,pull:0,legs:0,core:0};
-  for (const [d,r] of Object.entries(S.history.days)) if (d<t && dayDiff(d,t)<=13 && Array.isArray(r.g)) GROUPS.forEach((k,i)=>sums[k]+= (r.g[i]||0));
-  GROUPS.forEach((k,i)=>sums[k]+=lr.g[i]);
-  const total = GROUPS.reduce((s,k)=>s+sums[k],0);
-  $('balAside').textContent = `${total} sets`;
-  const maxShare = Math.max(...GROUPS.map(k=>Math.max(TARGET_SHARE[k], total?sums[k]/total:0)), 0.01);
-  let lag = null;
-  $('bal').innerHTML = GROUPS.map(k=>{
-    const share = total ? sums[k]/total : 0, tgt = TARGET_SHARE[k];
-    const low = total>=12 && share < tgt*0.6;
-    if (low && (!lag || share/tgt < lag.ratio)) lag = {k, ratio:share/tgt};
-    return `<div class="bal-row"><span class="nm">${GLABEL[k]}</span><div class="bal-track"><span class="${low?'low':''}" style="width:${(share/maxShare*100).toFixed(1)}%"></span><em style="left:${(tgt/maxShare*100).toFixed(1)}%" title="Target"></em></div><span class="v">${sums[k]} · ${Math.round(share*100)}%</span></div>`;
-  }).join('');
-  $('balNote').innerHTML = total<12 ? '<span class="muted">Log sessions to see balance. White marks = target.</span>'
-    : lag ? `<span class="warn">${GLABEL[lag.k]} behind.</span> Next: ${missionOf(recommended()).name}.`
-    : '<span style="color:var(--go);font-weight:600">Balanced.</span>';
-  renderBodyChart();
 }
 function cellText(d){
   const r = recordFor(d);
@@ -2283,7 +2203,6 @@ function cellText(d){
 function renderBodyChart(){
   const w = S.body.w.slice(-120), el = $('bwChart');
   const tr = bodyTrend(30);
-  $('bwTrendAside').textContent = tr===null ? `${S.state.profile.kg.toFixed(1)} kg` : `${tr>0?'+':''}${tr} kg/30d`;
   if (w.length<2){ el.innerHTML = `<p class="small muted" style="margin:0">Log weight on more days to see a trend.</p>`; return; }
   const W = 340, H = 140, L = 34, R = 12, Tp = 12, B = 22;
   const x0 = parseD(w[0].d).getTime(), x1 = parseD(w[w.length-1].d).getTime(), xr = (x1-x0)||1;
@@ -2295,20 +2214,27 @@ function renderBodyChart(){
   const path = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   const last = pts[pts.length-1], mid = (mn+mx)/2;
   el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Body weight over time">
-    ${[mx,mid,mn].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#1D3B44" stroke-dasharray="2 4"/><text x="${L-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`).join('')}
-    <path d="${path} L${last[0].toFixed(1)} ${H-B} L${pts[0][0].toFixed(1)} ${H-B}Z" fill="rgba(120,198,214,.12)"/>
-    <path d="${path}" fill="none" stroke="#78C6D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.5" fill="#EEF4F2" stroke="#78C6D6" stroke-width="2"/>
+    ${[mx,mid,mn].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#263059" stroke-dasharray="2 4"/><text x="${L-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`).join('')}
+    <path d="${path} L${last[0].toFixed(1)} ${H-B} L${pts[0][0].toFixed(1)} ${H-B}Z" fill="rgba(147,181,255,.12)"/>
+    <path d="${path}" fill="none" stroke="#93B5FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.5" fill="#EEF1FA" stroke="#93B5FF" stroke-width="2"/>
     <text x="${L}" y="${H-5}">${niceDate(w[0].d).slice(4)}</text>
     <text x="${W-R}" y="${H-5}" text-anchor="end">${niceDate(w[w.length-1].d).slice(4)}</text>
   </svg>`;
 }
 
+/* quiet words (like Polaris's Note and Later): each opens its part in place; one open per tab; all start closed */
+const QW = {today:null, skin:null};
+function qwSync(){
+  document.querySelectorAll('.qw-b').forEach(x=>x.setAttribute('aria-expanded', QW[x.dataset.g]===x.dataset.k));
+  document.querySelectorAll('.qwp').forEach(x=>{ x.hidden = QW[x.dataset.g]!==x.dataset.k; });
+}
 function render(){
-  renderHero(); renderPoll(); renderAlert(); renderDay(); renderMission(); renderParams();
+  renderHero(); renderPoll(); renderAlert(); renderDay(); renderMission(); renderParams(); qwSync();
   if (tab==='skin') renderSkin();
-  if (tab==='program') renderProgram();
-  if (tab==='log') renderLog();
+  if (tab==='today' && QW.today==='protein') renderProtein();
+  if (tab==='today' && QW.today==='plan') renderProgram();
+  if (tab==='today' && QW.today==='record') renderLog();
 }
 
 /* ---------- toast ---------- */
@@ -2328,8 +2254,14 @@ document.addEventListener('click', ev=>{
       document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x.dataset.tab===tab));
       document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id==='v-'+tab));
       document.body.classList.toggle('skin', tab==='skin');
-      document.querySelector('meta[name="theme-color"]').content = tab==='skin' ? '#FBF6F3' : '#06141A';
+      document.querySelector('meta[name="theme-color"]').content = tab==='skin' ? '#FBF6F3' : '#0A0E22';
       render(); window.scrollTo({top:0}); return;
+    }
+    case 'qw': {
+      const g = b.dataset.g, k = b.dataset.k; QW[g] = QW[g]===k ? null : k; render();
+      const pn = QW[g] && document.querySelector(`.qwp[data-g="${g}"][data-k="${k}"]`);
+      if (pn) requestAnimationFrame(()=>{ const r = pn.getBoundingClientRect(); if (r.top > innerHeight*0.6) window.scrollBy({top: r.top - innerHeight*0.35, behavior:'smooth'}); });
+      return;
     }
     case 'ghopen': Gh.fill(); $('ghModal').hidden = false; return;
     case 'ghcancel': $('ghModal').hidden = true; return;
@@ -2452,7 +2384,8 @@ document.addEventListener('input', ev=>{
 document.addEventListener('keydown', ev=>{
   if (ev.key==='Enter' && (ev.target.classList.contains('w-in') || ev.target.classList.contains('inv-br') || ev.target.id==='bwIn')) ev.target.blur();
   if (ev.key==='Escape' && !$('ghModal').hidden){ $('ghModal').hidden = true; return; }
-  if (ev.key==='Escape' && paramsOpen) setParams(false);
+  if (ev.key==='Escape' && paramsOpen){ setParams(false); return; }
+  if (ev.key==='Escape' && QW[tab] && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)){ QW[tab] = null; render(); }
 });
 document.addEventListener('change', ev=>{
   const el = ev.target;
