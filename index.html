@@ -64,7 +64,7 @@
 html,body{height:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
 body{overscroll-behavior:none}
-button,.tabs,.top,.chip,.pick,.vit,.lens,.poll{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,.tabs,.top,.chip,.pick,.lens{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:radial-gradient(1100px 560px at 70% -10%,rgba(26,90,102,.24),transparent 60%),var(--space);font-variant-numeric:tabular-nums;background-attachment:fixed;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .app{position:relative;z-index:1;overflow-x:clip;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(100px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
@@ -186,14 +186,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .rank-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}
 .rank-sub{font-family:var(--f-mono);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
-/* go / no-go poll */
-.poll{display:grid;grid-template-columns:repeat(4,1fr);border-radius:18px;overflow:hidden;background:var(--hull)}
-.station{padding:12px 10px 11px;display:grid;gap:2px;border-left:1px solid var(--line);min-width:0}
-.station:first-child{border-left:0}
-.station .lbl{font-family:var(--f-display);font-size:11px;color:var(--dim)}
-.station .val{font-family:var(--f-mono);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.station .word{font-family:var(--f-mono);font-size:10px;font-weight:600;display:flex;align-items:center;gap:5px}
-.station .word::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .s-go{color:var(--go)}.s-hold{color:var(--hold)}.s-nogo{color:var(--nogo)}.s-pend{color:var(--faint)}
 
 /* alert */
@@ -207,6 +199,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .alert.is-quote .qt{padding:11px 13px 10px}
 .alert.is-quote q{display:block;quotes:"\201C" "\201D";font-size:14px;line-height:1.45;color:var(--ink);font-style:italic}
 .alert.is-quote .by{display:block;margin-top:5px;font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+
+/* home: week line and the gym card */
+.weekline{margin:-4px 4px 0;font-size:13px;color:var(--dim)}
+.gym-tg{font-size:13px;font-weight:600;color:var(--dim);padding:2px 0}
+.gym-tg[hidden],.gym-go[hidden],#gymBody[hidden]{display:none}
+.gym-go{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:14px 16px;border-radius:14px;background:var(--hull-2);text-align:left}
+.gym-go:active{background:var(--line)}
+.gg-t{font-size:17px;font-weight:700}
+.gg-t em{font-style:normal;font-size:11px;font-weight:700;vertical-align:3px;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--hold);color:#1a1300}
+.gg-s{grid-column:1;font-size:13px;color:var(--dim)}
+.gg-go{grid-column:2;grid-row:1 / span 2;padding:9px 16px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:14px}
 
 /* session */
 .picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:6px}
@@ -277,18 +280,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .fuel .bar{margin-bottom:4px}
 .fuel.hit .bar span{background:var(--go)}
 
-/* vitamins */
-#vitPanel{padding:11px 12px 12px}
-#vitPanel .ph{margin-bottom:8px}
-.vits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.vit{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;padding:8px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--hull-2);text-align:left}
-.vit .box{width:16px;height:16px;border:1.5px solid var(--faint);border-radius:5px;display:grid;place-items:center}
-.vit .box svg{width:12px;height:12px;opacity:0}
-.vit .nm{font-weight:600;font-size:13px;line-height:1.2}
-.vit .hint{font-size:10.5px;color:var(--dim);grid-column:2}
-.vit[aria-pressed="true"]{border-color:color-mix(in srgb,var(--go) 70%,var(--line))}
-.vit[aria-pressed="true"] .box{background:var(--go);border-color:var(--go)}
-.vit[aria-pressed="true"] .box svg{opacity:1}
 
 /* daily checks: skin, run, protein, vitamins */
 #dayPanel .ph{margin-bottom:4px}
@@ -310,7 +301,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .pqseg button.s-nogo[aria-pressed="true"]{background:var(--hull-2);color:var(--ink)}
 .ex.dchk.done .chk{background:var(--go);border-color:var(--go)}
 .ex.dchk.done .chk svg{stroke:#06141A}
-#dayPanel .vits{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 
 /* plan: skin week, product guide, run week */
 .plan2{display:grid;gap:12px}
@@ -503,11 +493,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:30;background:var(--ink);color:var(--space);font-weight:600;font-size:13px;padding:9px 14px;border-radius:var(--r);transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* skin: less-used sections fold away; open state survives re-renders (skOpen) */
+/* skin: less-used sections fold away; open state survives re-renders (OPEN) */
 .fold > summary{list-style:none;cursor:pointer;margin-bottom:0}
 .fold > summary::-webkit-details-marker{display:none}
 .fold > summary .aside::after{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-3px) rotate(45deg)}
 .fold[open] > summary{margin-bottom:12px}
+.fold .mhead{color:var(--ink)}
 .fold[open] > summary .aside::after{transform:translateY(1px) rotate(-135deg)}
 
 /* Skin tab theme: light K-beauty — milky porcelain, blush and sage, soft shadows instead of lines */
@@ -556,7 +547,7 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
   .params{left:auto;right:max(32px, calc((100vw - 1200px) / 2 + 32px));top:84px;width:390px;margin:0;max-height:calc(100vh - 104px)}
   .scrim{background:rgba(6,20,26,.38);-webkit-backdrop-filter:none;backdrop-filter:none}
   .view{margin-top:22px;gap:20px}
-  #v-today.on{grid-template-columns:minmax(380px,440px) 1fr;align-items:start}
+  #v-today.on{grid-template-columns:minmax(360px,1fr) 1.25fr;align-items:start}
   .scan{aspect-ratio:1.05}
   #v-log.on{grid-template-columns:1fr 1fr;align-items:start}
   #programList{grid-template-columns:repeat(3,1fr);align-items:start}
@@ -571,9 +562,6 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
 @media (prefers-reduced-motion:reduce){
   .params{animation:none}
   *{transition:none!important}
-}
-@media (max-width:360px){
-  .station .val{font-size:12.5px}
 }
 </style>
 </head>
@@ -611,36 +599,24 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
   <!-- TODAY -->
   <section class="view on" id="v-today" aria-label="Today">
     <div class="col col-a">
-      <div class="hero" id="hero">
-        <div class="hero-top">
-          <div class="ready"><div class="k">Readiness</div><div class="score" id="score">0<small>%</small></div></div>
-          <div class="stat-chip" id="statChip">Pre-flight</div>
-        </div>
-        <div class="rankline"><div class="rankbar"><span id="rankBar" style="width:0%"></span></div><div class="rank-row"><span class="rank" id="rank">Astronaut Candidate</span><span class="rank-sub" id="rankSub"></span></div></div>
-        <div class="scan" id="scan">
-          <canvas id="treeCv" role="img" aria-label="Cosmic tree. Three limbs for Push, Pull and Legs glow when trained and wither when neglected."></canvas>
-          <div class="scan-cap" id="scanCap"></div>
-          <div class="scan-tag" id="scanTag">Session logged</div>
-          <div class="readouts" id="readouts"></div>
-        </div>
+      <div class="alert" id="alert" role="status"></div>
+      <p class="weekline" id="poll"></p>
+      <div class="panel" id="dayPanel">
+        <div class="ph"><span class="k">Today</span><span class="aside" id="dayAside"></span></div>
+        <ul class="list day-list" id="dayList"></ul>
       </div>
     </div>
 
     <div class="col col-b">
-      <div class="alert" id="alert" role="status"></div>
-      <div class="poll" id="poll" aria-label="Go/no-go poll"></div>
-      <div class="panel" id="dayPanel">
-        <div class="ph"><span class="k">Daily checks</span><span class="aside" id="dayAside"></span></div>
-        <ul class="list day-list" id="dayList"></ul>
-        <div class="vits" id="vits" aria-label="Vitamins"></div>
-      </div>
-
       <div class="panel" id="missionPanel">
-        <div class="ph"><span class="k">Session</span><span class="aside" id="missionAside"></span></div>
-        <div class="picker" id="picker"></div>
-        <div class="lens" id="lens"></div>
-        <ul class="list" id="list"></ul>
-        <div class="tally" id="tally"><span id="tallyText"></span><div class="bar" style="width:38%"><span id="tallyBar" style="width:0%"></span></div></div>
+        <div class="ph"><span class="k">Gym</span><button class="gym-tg" id="gymTg" data-act="gym"></button></div>
+        <button class="gym-go" id="gymGo" data-act="gym"></button>
+        <div id="gymBody">
+          <div class="picker" id="picker"></div>
+          <div class="lens" id="lens"></div>
+          <ul class="list" id="list"></ul>
+          <div class="tally" id="tally"><span id="tallyText"></span><div class="bar" style="width:38%"><span id="tallyBar" style="width:0%"></span></div></div>
+        </div>
       </div>
 
     </div>
@@ -666,11 +642,10 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
 
   <!-- LEVELS -->
   <section class="view" id="v-program" aria-label="Program and lift levels">
-    <div class="panel">
-      <div class="ph"><span class="k">Flight plan</span><span class="aside">2–3 days / week</span></div>
+    <div class="panel"><details class="fold" data-f="howto"><summary class="ph"><span class="k">How it works</span><span class="aside">2–3 days / week</span></summary>
       <p class="prose"><b>Next</b> is the group most behind that has rested 2 full days. 7+ days behind turns it <b>Due</b>. Two groups in one day is fine; both then cool down.</p>
       <p class="prose muted"><span class="pri"></span> in Short · rest ~2 min · stop 1–2 reps before failure · <b>Top</b> = every set hit the top reps, so it goes heavier next time.</p>
-    </div>
+    </details></div>
     <div id="programList"></div>
     <div class="plan2" id="planExtra"></div>
   </section>
@@ -678,6 +653,20 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
   <!-- RECORD -->
   <section class="view" id="v-log" aria-label="Flight record">
     <div class="col">
+      <div class="hero" id="hero">
+        <div class="hero-top">
+          <div class="ready"><div class="k">Readiness</div><div class="score" id="score">0<small>%</small></div></div>
+          <div class="stat-chip" id="statChip">Pre-flight</div>
+        </div>
+        <div class="rankline"><div class="rankbar"><span id="rankBar" style="width:0%"></span></div><div class="rank-row"><span class="rank" id="rank">Astronaut Candidate</span><span class="rank-sub" id="rankSub"></span></div></div>
+        <div class="scan" id="scan">
+          <canvas id="treeCv" role="img" aria-label="Cosmic tree. Three limbs for Push, Pull and Legs glow when trained and wither when neglected."></canvas>
+          <div class="scan-cap" id="scanCap"></div>
+          <div class="scan-tag" id="scanTag">Session logged</div>
+          <div class="readouts" id="readouts"></div>
+        </div>
+      </div>
+
       <div class="tiles" id="tiles"></div>
       <div class="panel">
         <div class="rec-bar">
@@ -1769,21 +1758,8 @@ function renderHero(){
 /* this week, from Monday (or from the day skin/run tracking began, if later) */
 function weekPast(){ const mon = mondayOf(today()), ns = S.state.profile.ns, t = today(), out = []; for (let d = ns>mon ? ns : mon; d<t; d = addDays(d,1)) out.push(d); return out; }
 const daysLeftInWeek = () => 7 - ((parseD(today()).getDay()+6)%7);   /* today included */
-const habitState = r => r===null ? 'pend' : r>=0.85 ? 'go' : 'hold';   /* habits never go red */
-function renderPoll(){
-  const ds = daysSinceLast(), wc = weekCount(), target = S.state.profile.target, rw = runWeek(), rmin = runMin(), dl = daysLeftInWeek();
-  const past = weekPast(), H = S.history.days, t = T();
-  const skDone = past.reduce((a,d)=>a+bitsN(H[d]&&H[d].sk),0) + bitsN(skBits()), skDue = 2*past.length + bitsN(skBits());
-  const pqs = past.map(d=>pqOf(H[d])).concat(t.pq ? [t.pq] : []), pHits = pqs.filter(q=>q==='hit').length;
-  const weekly = (n, need) => n>=need ? 'go' : (need-n)>=dl ? 'hold' : 'pend';
-  const W = {go:'Met', hold:'Due', nogo:'Overdue', pend:'On track'};
-  const cells = [
-    {l:'Gym', v:`${wc}/${target}`, s: wc>=target ? 'go' : (ds!==null && ds>=10) ? 'nogo' : weekly(wc, target)},
-    {l:'Run', v:`${rw}/${rmin}`, s: weekly(rw, rmin)},
-    {l:'Skin', v: skDue ? `${skDone}/${skDue}` : '—', s: habitState(skDue ? skDone/skDue : null)},
-    {l:'Protein', v: pqs.length ? `${pHits}/${pqs.length}` : '—', s: habitState(pqs.length ? avg(pqs.map(q=>PQV[q])) : null)},
-  ];
-  $('poll').innerHTML = cells.map(c=>`<div class="station"><span class="lbl">${c.l}</span><span class="val">${c.v}</span><span class="word s-${c.s}">${W[c.s]}</span></div>`).join('');
+function renderPoll(){   /* one quiet line under the alert */
+  $('poll').textContent = `This week: gym ${weekCount()}/${S.state.profile.target} · runs ${runWeek()}/${runMin()}`;
 }
 
 function coolingGroup(){
@@ -1942,10 +1918,17 @@ function metaHtml(id){
   return parts.join('');
 }
 
+let gymOpen = null;   /* null: opens by itself once a lift is ticked today; true/false after a tap */
+const gymOpenNow = () => gymOpen===null ? Object.values(T().ex).some(e=>e && e.done) : gymOpen;
 function renderMission(){
   const P = plan(), t = T();
   if (!todayHas(t.m) && blockReason(t.m, P) && !blockReason(P.next, P)){ t.m = P.next; const L = (t.lm||{})[t.m]; if (L) t.len = L; markDirty('state'); }
-  const m = missionOf(t.m), blocked = blockReason(t.m, P);
+  const m = missionOf(t.m), blocked = blockReason(t.m, P), open = gymOpenNow();
+  const tag = P.doneToday.includes(t.m) ? 'Done' : (t.m===P.next && !blocked) ? (P.due ? 'Due' : 'Next') : '';
+  $('gymBody').hidden = !open; $('gymGo').hidden = open; $('gymTg').hidden = !open; $('gymTg').textContent = 'Hide';
+  $('gymGo').innerHTML = blocked
+    ? `<span class="gg-t">${P.allResting ? 'Rest day' : `${m.name} is cooling down`}</span><span class="gg-s">See when each group is ready</span><span class="gg-go">See</span>`
+    : `<span class="gg-t">${m.name}${tag ? ` <em>${tag}</em>` : ''}</span><span class="gg-s">${LENS.find(l=>l.v===t.len).nm} · ${fmtMin(estMinutes(m,t.len))}</span><span class="gg-go">${tag==='Done' ? 'Open' : 'Start'}</span>`;
   $('picker').innerHTML = MISSIONS.map(x=>{
     const why = blockReason(x.id, P), doneT = P.doneToday.includes(x.id);
     const tag = doneT ? '<span class="rec done">Done</span>' : (x.id===P.next && !why) ? `<span class="rec${P.due?' due':''}">${P.due?'Due':'Next'}</span>` : '';
@@ -1955,7 +1938,6 @@ function renderMission(){
   if (blocked){
     const rows = MISSIONS.map(x=>{ const inf = P.info[x.id]; const st = P.doneToday.includes(x.id) ? 'Done today' : inf.resting ? `Ready ${DOW[parseD(inf.readyOn).getDay()]}` : (blockReason(x.id,P) || 'Open'); return `<div class="cool-r"><span>${x.name}</span><span>${st}</span></div>`; }).join('');
     $('list').innerHTML = `<li class="cool"><b>${P.allResting ? 'Rest day' : `${m.name} is in cooldown`}</b><p>Every group is still recovering from its last session. Rest today.</p>${rows}</li>`;
-    $('missionAside').textContent = 'Cooldown';
     return;
   }
   $('lens').innerHTML = LENS.map(l=>`<button data-act="len" data-v="${l.v}" aria-pressed="${t.len===l.v}">${l.nm}<small>${fmtMin(estMinutes(m,l.v))}</small></button>`).join('');
@@ -1978,9 +1960,7 @@ function renderMission(){
   const doneN = items.filter(id=>t.ex[id] && t.ex[id].done).length;
   $('tallyText').textContent = `${doneN}/${items.length} done`;
   $('tallyBar').style.width = `${Math.round(doneN/items.length*100)}%`;
-  const nl = items.filter(id=>!EX[id].nw).length;
-  const sets = m.slots.filter(s=>s.t<=t.len && !EX[s.id].nw).reduce((a,s)=>a+s.s,0);
-  $('missionAside').textContent = `${nl} lifts · ${sets} sets`;
+
 }
 
 const RUN_MINS = [20,30,45,60];
@@ -2000,14 +1980,10 @@ function renderDay(){
   $('dayList').innerHTML =
     skRows() +
     (skCheckDue() ? `<li class="ex dchk"><span class="pq-ic" aria-hidden="true"></span><div class="ex-main"><div class="ex-name">Weekly skin check-in</div><div class="ex-sub"><span>Three quick questions; they set your stage</span></div></div><button class="chip" data-act="tab" data-tab="skin">Open</button></li>` : '') +
-    row('run', t.run.d, 'Run', runSub, mins) + pq;
+    row('run', t.run.d, 'Run', runSub, mins) + pq +
+    row('vitall', vitCount()===3, 'Vitamins', VITS.map(v=>v.nm).join(' · '));
   const n = (t.sk.am?1:0) + (t.sk.pm?1:0) + (t.pq==='hit'?1:0) + (vitCount()===3?1:0);
   $('dayAside').textContent = `${n}/4${t.run.d ? ' · ran' : ''}`;
-  renderVitals();
-}
-function renderVitals(){
-  const t = T();
-  $('vits').innerHTML = VITS.map(v=>`<button class="vit" data-act="vit" data-k="${v.k}" aria-pressed="${!!t.vit[v.k]}"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#06141A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">${v.nm}</span><span class="hint">${v.hint}</span></button>`).join('');
 }
 function bodyTrend(days){
   const w = S.body.w.filter(e=>dayDiff(e.d,today())<=days);
@@ -2047,8 +2023,10 @@ function trendOf(id){
   if (diff<-0.2) return {cls:'t-down', txt:`▼ ${fmt(-inCur)}`};
   return {cls:'t-hold', txt:'='};
 }
+let planSeeded = false;
 function renderProgram(){
   const rec = recommended();
+  if (!planSeeded){ OPEN.add('p-'+rec); planSeeded = true; }   /* first visit: the next group is open */
   $('programList').innerHTML = MISSIONS.map(m=>{
     const rows = m.slots.filter(sl=>!EX[sl.id].nw).map(sl=>{
       const id = sl.id, e = EX[id], a = S.lifts.x[id]||[], cur = a[a.length-1], tr = trendOf(id), sg = suggest(id, true);
@@ -2062,7 +2040,7 @@ function renderProgram(){
       </div>`;
     }).join('');
     const times = LENS.map(l=>`${l.nm} ${fmtMin(estMinutes(m,l.v))}`).join(' · ');
-    return `<div class="panel"><div class="mhead"><span class="L">${m.name}</span>${m.id===rec?'<span class="trend t-next">Next</span>':''}</div><div class="mtimes">${times}</div>${rows}</div>`;
+    return `<div class="panel">${fold('p-'+m.id, `<span class="mhead"><span class="L">${m.name}</span>${m.id===rec?'<span class="trend t-next">Next</span>':''}</span>`, `${m.slots.filter(sl=>!EX[sl.id].nw).length} lifts`, `<div class="mtimes">${times}</div>${rows}`)}</div>`;
   }).join('');
   renderPlanExtra();
 }
@@ -2083,9 +2061,10 @@ function renderPlanExtra(){
 
 /* ---------- SKIN ---------- */
 let skWk = 0, skSel = null, ck = {};   /* calendar week offset, selected day, check-in draft */
-const skOpen = new Set();   /* Skin sections the user opened (inventory, guide, timeline, reactions) */
-const fold = (id, head, aside, body) => `<details class="fold" data-f="${id}"${skOpen.has(id) ? ' open' : ''}><summary class="ph"><span class="k">${head}</span><span class="aside">${aside}</span></summary>${body}</details>`;
-document.addEventListener('toggle', e=>{ const f = e.target.dataset && e.target.dataset.f; if (f) e.target.open ? skOpen.add(f) : skOpen.delete(f); }, true);
+/* folded sections (Skin and Plan): which ones are open, kept across re-renders */
+const OPEN = new Set();
+const fold = (id, head, aside, body) => `<details class="fold" data-f="${id}"${OPEN.has(id) ? ' open' : ''}><summary class="ph"><span class="k">${head}</span><span class="aside">${aside}</span></summary>${body}</details>`;
+document.addEventListener('toggle', e=>{ const f = e.target.dataset && e.target.dataset.f; if (f) e.target.open ? OPEN.add(f) : OPEN.delete(f); }, true);
 /* a day's products: what was recorded for past days, the plan otherwise */
 function skPlanDay(d){
   const r = recordFor(d), p = skDay(d);
@@ -2429,7 +2408,8 @@ document.addEventListener('click', ev=>{
       ck = {}; p.at = Date.now(); markDirty('state'); toast('Check-in saved.'); break;
     }
     case 'derm': { const p = S.state.profile; p.derm = p.derm ? null : today(); p.at = Date.now(); markDirty('state'); break; }
-    case 'vit': { const k = b.dataset.k; t.vit[k] = !t.vit[k]; t.vat = Date.now(); markDirty('state'); break; }
+    case 'vitall': { const on = vitCount()!==3; for (const v of VITS) t.vit[v.k] = on; t.vat = Date.now(); markDirty('state'); break; }
+    case 'gym': { gymOpen = !gymOpenNow(); renderMission(); return; }
     case 'bw': setBody(S.state.profile.kg + Number(b.dataset.n)); break;
     case 'target': S.state.profile.target = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
     case 'runs': S.state.profile.runs = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;

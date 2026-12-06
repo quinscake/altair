@@ -2,13 +2,13 @@
 
 Astronaut-training tracker: gym, runs, skin care, protein and vitamins. *Ready when the call comes.*
 
-**Today** has your gym session and one Daily checks list: skin AM and PM (today's products are shown), run, protein (one tap: Hit, Close or Missed) and vitamins. The poll on top shows the week: gym, runs (minimum 2 a week, any days), skin and protein.
+**Today** is kept short: one nudge, a line for the week (gym and runs, minimum 2 runs a week, any days), one checklist (skin AM and PM with today's products, run, protein with one tap: Hit, Close or Missed, and vitamins as one check for all three), and a gym card with today's group. Tap **Start** to open the group picker, session length and lifts; it stays open once a lift is ticked, and **Hide** folds it again.
 
 **Skin** has its own light K-beauty theme. It shows a weekly check-in (Sundays: how your skin is, new red pimples, any irritation), today's AM and PM steps with the To buy list, a week calendar (tap a day; arrows move between weeks), and three stages: **1 Clear** (azelaic mornings; retinol Mon/Wed/Fri; salicylic Sat; Benzac Tue/Thu from 20 Dec 2026), **2 Maintain** (vitamin C mornings, retinol Mon/Wed/Fri, azelaic other nights, Benzac only on a new pimple) and **3 Scars** (dermatologist treatments on the Stage 2 routine). **Niacinamide** (Anua 10% + TXA 4%) goes on first every morning in every stage from 7 Dec 2026, once the inventory says you have it. Check-ins suggest when to move up or back; you tap to move. Four sections fold away until you tap them: the **inventory** (face wash, moisturizer, sunscreen, lip balm and each treatment: the open one (OK, Low, None), spares on hand, and a brand you can type; anything in use or starting within three weeks that's low or out with no spare goes on To buy), the guide to what each product is for, the timeline with dermatologist booking, and what to do if something feels off. *Repair mode* switches to cleanser and moisturizer only; ending it brings products back in steps.
 
-**Plan** has lift levels, the run week and the protein rule.
+**Plan** has lift levels (each group folds; the next group starts open), the run week and the protein rule.
 
-**Record** has the calendar and totals. Every gym session and every run counts toward rank.
+**Record** has the growing tree with readiness and rank, the calendar and totals. Every gym session and every run counts toward rank.
 
 The whole app is one file, `index.html`. Your data does not live in this repo. It lives in a separate **private** repo as `data.json`, and the app commits to it every time you log something.
 
