@@ -2,9 +2,11 @@
 
 Astronaut-training tracker: gym, runs, skin care, protein and vitamins. *Ready when the call comes.*
 
-**Today** has your gym session and one Daily checks list: skin AM and PM (tonight's product is shown), run, protein (one tap: Hit, Close or Missed) and vitamins. The poll on top shows the week: gym, runs (minimum 2 a week, any days), skin and protein.
+**Today** has your gym session and one Daily checks list: skin AM and PM (today's products are shown), run, protein (one tap: Hit, Close or Missed) and vitamins. The poll on top shows the week: gym, runs (minimum 2 a week, any days), skin and protein.
 
-**Plan** has lift levels, the weekly skin plan with what each product is for, and the run week.
+**Skin** has today's AM and PM steps, a week calendar (tap a day; arrows move between weeks), a guide to what each product is for, the timeline (one product added every two weeks from 6 Dec 2026, checks at weeks 12 and 16, dermatologist booking) and what to do if something feels off. *Repair mode* switches to cleanser and moisturizer only; ending it restarts the plan one product at a time.
+
+**Plan** has lift levels, the run week and the protein rule.
 
 **Record** has the calendar and totals. Every gym session and every run counts toward rank.
 

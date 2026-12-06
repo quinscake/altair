@@ -305,7 +305,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 /* plan: skin week, product guide, run week */
 .plan2{display:grid;gap:12px}
 .gd{padding:9px 0 9px 10px;border-top:1px solid var(--line);border-left:2px solid transparent}
-.gd:first-of-type{border-top:0}
+.ph + .gd{border-top:0}
 .gd.now{border-left-color:var(--blue-hi);background:linear-gradient(90deg,color-mix(in srgb,var(--blue-hi) 8%,transparent),transparent 70%)}
 .gd-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .gd-w{font-family:var(--f-mono);font-size:11px;color:var(--blue-hi);white-space:nowrap}
@@ -317,6 +317,57 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .rd{height:30px;display:grid;place-items:center;border-radius:4px;border:1px solid var(--line);font-family:var(--f-mono);font-size:11px;color:var(--faint)}
 .rd.on{background:var(--c-run);border-color:var(--c-run);color:var(--ink)}
 .rd.now{box-shadow:0 0 0 1.5px var(--blue-hi)}
+
+/* skin tab */
+.skin-grid,.sk-col{display:grid;gap:12px;align-content:start}
+.sk-box{margin-top:12px;padding:11px 12px;border-radius:var(--r);background:var(--hull-2);font-size:13px;line-height:1.45}
+.sk-box .k{display:block;margin-bottom:4px;color:var(--blue-hi)}
+.sk-box.rep{border:1px solid color-mix(in srgb,var(--hold) 45%,transparent)}
+.sk-box.rep .chip{margin-top:10px;display:flex}
+.linkbtn{margin-top:10px;font-size:12.5px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.wnav{display:flex;align-items:center;gap:6px}
+.wnav .sq{width:30px;height:30px;font-size:16px}
+.wlab{font-family:var(--f-mono);font-size:11.5px;color:var(--dim);min-width:104px;text-align:center}
+.skcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.skc{position:relative;display:grid;justify-items:center;gap:4px;padding:8px 0 9px;border-radius:6px;background:var(--hull-2);border:1px solid transparent}
+.skc .dn{font-family:var(--f-display);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.skc .dd{font-family:var(--f-mono);font-size:15px;font-weight:600}
+.skc.now{border-color:var(--blue-hi)}
+.skc.sel{background:color-mix(in srgb,var(--blue-hi) 16%,var(--hull-2))}
+.skc.pre{opacity:.4}
+.skc .mk{position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.skds{display:flex;gap:4px;height:10px;align-items:center}
+.skd{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.6px var(--c);flex-shrink:0}
+.skd.on{background:var(--c)}
+.skd.pre{--c:var(--faint);width:8px;height:2px;border-radius:1px;box-shadow:none;background:var(--faint)}
+.sk-det{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.sk-dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.sk-dh .tag{font-family:var(--f-mono);font-weight:400;font-size:10.5px;color:var(--blue-hi);border:1px solid color-mix(in srgb,var(--blue-hi) 40%,transparent);border-radius:3px;padding:2px 6px}
+.sk-ln{display:grid;grid-template-columns:12px 30px 1fr auto;align-items:center;gap:8px;margin-top:8px;font-size:13.5px}
+.sk-ln .lab{font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+.sk-ln small{color:var(--dim);font-family:var(--f-mono);font-size:10.5px}
+.sk-ln .ss{font-size:12px;color:var(--dim)}
+.sk-ln .ok{color:var(--go);font-weight:600}
+.sk-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:11.5px;color:var(--dim)}
+.sk-leg span{display:inline-flex;align-items:center;gap:5px}
+.sk-leg .skd{width:8px;height:8px}
+.gd-n .skd{width:8px;height:8px;margin-right:7px;vertical-align:1px}
+.gd .gd-w{margin-top:3px;white-space:normal}
+.sk-st{font-family:var(--f-mono);font-size:10px;padding:2px 6px;border-radius:3px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.sk-st.on{color:var(--go);border-color:color-mix(in srgb,var(--go) 40%,transparent)}
+.ml{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;align-items:baseline}
+.ph + .ml{border-top:0}
+.ml .md{font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+.ml.past .mt{color:var(--dim)}
+.ml.past .mt::before{content:'✓ ';color:var(--go)}
+.ml.next .md,.ml.next .mt{color:var(--ink);font-weight:600}
+.ml.next .md{color:var(--blue-hi)}
+.ml.derm .mt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.ml .chip.on{border-color:var(--go);color:var(--go)}
+.rx2{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.45}
+.ph + .rx2{border-top:0}
+.rx2 b{font-size:12.5px}
+.c-go{color:var(--go)} .c-hold{color:var(--hold)} .c-nogo{color:var(--nogo)}
 
 /* levels */
 .prose{font-size:13.5px;line-height:1.5;margin:0;max-width:70ch}
@@ -394,7 +445,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 
 /* tab bar (phone) */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(4,7,15,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tab{display:grid;justify-items:center;gap:4px;padding:9px 0 10px;font-family:var(--f-display);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .tab svg{width:20px;height:20px}
 .tab[aria-selected="true"]{color:var(--ink)}
@@ -421,7 +472,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
   .scan{aspect-ratio:1.05}
   #v-log.on{grid-template-columns:1fr 1fr;align-items:start}
   #programList{grid-template-columns:repeat(3,1fr);align-items:start}
-  .plan2{grid-template-columns:2fr 1fr;align-items:start;gap:20px}
+  .plan2{grid-template-columns:1fr 1fr;align-items:start;gap:20px}
+  .skin-grid{grid-template-columns:1.1fr 1fr;gap:20px}
+  .sk-col{gap:20px}
   .toast{bottom:28px}
 }
 @media (min-width:960px) and (min-height:860px){
@@ -456,6 +509,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
     </div>
     <nav class="topnav" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" aria-selected="true" data-act="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+      <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="skin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg>Skin</button>
       <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plan</button>
       <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Record</button>
     </nav>
@@ -502,6 +556,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
         <div class="tally" id="tally"><span id="tallyText"></span><div class="bar" style="width:38%"><span id="tallyBar" style="width:0%"></span></div></div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- SKIN -->
+  <section class="view" id="v-skin" aria-label="Skin care">
+    <div class="skin-grid">
+      <div class="sk-col">
+        <div class="panel" id="skToday"></div>
+        <div class="panel" id="skWeek"></div>
+      </div>
+      <div class="sk-col">
+        <div class="panel" id="skGuide"></div>
+        <div class="panel" id="skMiles"></div>
+        <div class="panel" id="skReact"></div>
+      </div>
     </div>
   </section>
 
@@ -562,6 +631,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
   <div class="tabs-in" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-act="tab" data-tab="today">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</button>
+    <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="skin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg>Skin</button>
     <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="program">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plan</button>
     <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="log">
@@ -679,13 +750,36 @@ const SKP = {
   aza:{nm:'Azelaic acid', br:'The Ordinary 10%', use:'Redness, dark marks and breakouts', where:'Whole face'},
   ret:{nm:'Retinol', br:'CeraVe Resurfacing', use:'Clogged pores, texture and old marks', where:'Whole face'},
   bpo:{nm:'Benzac', br:'2.5% gel', use:'Red, inflamed pimples', where:'Only where you break out'},
-  sal:{nm:'Salicylic acid', br:'The Ordinary 2%', use:'Raised, clogged bumps and blackheads', where:'Only the bumpy areas'},
-  off:{nm:'Rest night', br:'Moisturizer only', use:'Lets your skin recover', where:''},
+  sal:{nm:'Salicylic acid', br:'The Ordinary 2%', use:'Raised, clogged bumps', where:'Shelved: weakest evidence of the four'},
+  off:{nm:'Moisturizer only', br:'', use:'Cleanser and moisturizer, nothing else', where:''},
 };
-const SK_AM = 'aza';
-const SK_PM = ['off','ret','bpo','ret','bpo','ret','sal'];   /* by weekday, Sun = 0 */
-const skAM = () => SK_AM;
-const skPM = d => SK_PM[parseD(d).getDay()];
+/* Skin plan from the Dec 2026 research: one active at a time, two weeks apart; salicylic acid shelved.
+   Phases count days from SK_START. pm[] is by weekday, Sun = 0. Repair mode (profile.skRep) = moisturizer only. */
+const SK_START = '2026-12-06';
+const SK_PH = [
+  {from:0,  nm:'Azelaic only',     pm:['off','off','off','off','off','off','off']},
+  {from:14, nm:'Azelaic + Benzac', pm:['off','off','bpo','off','bpo','off','off']},
+  {from:28, nm:'Full routine',     pm:['off','ret','bpo','ret','bpo','ret','off']},
+];
+const SK_MILES = [
+  {at:0,   t:'Start · azelaic acid every morning'},
+  {at:14,  t:'Add Benzac · Tue and Thu nights'},
+  {at:28,  t:'Add retinol · Mon, Wed and Fri nights'},
+  {at:84,  t:'Week 12 · first check: fewer new red bumps?'},
+  {at:112, t:'Week 16 · verdict: not clearly better → dermatologist'},
+];
+const SK_COL = {aza:'var(--hold)', bpo:'var(--red)', ret:'var(--blue-hi)', sal:'var(--go)', off:'var(--faint)'};
+function skPhaseIx(d){ const n = dayDiff(skStart(), d); let ix = 0; SK_PH.forEach((x,i)=>{ if (n>=x.from) ix = i; }); return ix; }
+function skDay(d){
+  const rep = S.state.profile.skRep;
+  if (rep && d>=rep) return {am:'off', pm:'off', rep:true};
+  return {am:'aza', pm:SK_PH[skPhaseIx(d)].pm[parseD(d).getDay()]};
+}
+const skAM = d => skDay(d||today()).am;
+const skPM = d => skDay(d).pm;
+/* Benzac starts with 2-hour contact, then wash off, for the first 3 uses (leaflet) */
+const bpoUses = () => Object.entries(S.history.days).filter(([d,r])=>d!==T().d && r && r.skp==='bpo' && (r.sk&2)).length;
+const skNote = (k, d) => k==='bpo' && d===T().d && bpoUses()<3 ? `2 h, then wash off · use ${bpoUses()+1} of 3` : k==='bpo' ? 'Overnight' : '';
 /* muscles each lift works (share of a set) */
 const EXM = {
   incline:{pecs:1,delts:.5,triceps:.5}, shoulder:{delts:1,triceps:.5,traps:.3}, chestpress:{pecs:1,delts:.4,triceps:.5}, lateral:{delts:1,traps:.2}, ohtri:{triceps:1}, triceps:{triceps:1},
@@ -981,7 +1075,7 @@ function syncLift(id){
 function recFields(t){
   const g = groupSets(t), ms = missionsDone(t);
   return {m:ms[0]||t.m, ms, ml:ms.map(x=>lenOf(t,x)), n:liftsDone(t), len:ms.length ? lenOf(t,ms[0]) : t.len, c:ms.length?1:0, full:isFull(t)?1:0,
-    p:t.p, pt:proteinTarget(), pq:t.pq||null, v:vitCount(t), sk:skBits(t), rn:t.run.d?1:0, rm:t.run.d?(t.run.min||0):0, g:GROUPS.map(k=>g[k])};
+    p:t.p, pt:proteinTarget(), pq:t.pq||null, v:vitCount(t), sk:skBits(t), ska:skDay(t.d).am, skp:skDay(t.d).pm, rn:t.run.d?1:0, rm:t.run.d?(t.run.min||0):0, g:GROUPS.map(k=>g[k])};
 }
 function recordOf(t){
   const any = liftsDone(t)>0 || t.p>0 || t.pq || vitCount(t)>0 || skBits(t) || t.run.d || Object.values(t.ex).some(e=>e&&e.done);
@@ -1738,16 +1832,21 @@ function renderMission(){
 }
 
 const RUN_MINS = [20,30,45,60];
+const dayRow = (act, on, title, sub, extra) => `<li class="ex dchk${on?' done':''}"><button class="chk" data-act="${act}" aria-pressed="${on}" aria-label="${title}">${CHECK}</button><div class="ex-main"><div class="ex-name">${title}</div><div class="ex-sub"><span>${sub}</span></div>${extra||''}</div></li>`;
+/* today's AM and PM skin steps, shared by Today and the Skin tab */
+function skRows(){
+  const t = T(), d = skDay(t.d);
+  const sub = k => k==='off' ? (d.rep ? 'Repair mode · cleanser and moisturizer' : SKP.off.use) : [SKP[k].where, skNote(k, t.d)].filter(Boolean).join(' · ');
+  return dayRow('skam', t.sk.am, `AM · ${SKP[d.am].nm}`, sub(d.am)) + dayRow('skpm', t.sk.pm, `PM · ${SKP[d.pm].nm}`, sub(d.pm));
+}
 function renderDay(){
-  const t = T(), am = SKP[skAM()], pmk = skPM(t.d), pm = SKP[pmk], rw = runWeek(), rmin = runMin();
-  const row = (act, on, title, sub, extra) => `<li class="ex dchk${on?' done':''}"><button class="chk" data-act="${act}" aria-pressed="${on}" aria-label="${title}">${CHECK}</button><div class="ex-main"><div class="ex-name">${title}</div><div class="ex-sub"><span>${sub}</span></div>${extra||''}</div></li>`;
+  const t = T(), rw = runWeek(), rmin = runMin(), row = dayRow;
   const mins = t.run.d ? `<div class="mins">${RUN_MINS.map(m=>`<button data-act="rmin" data-n="${m}" aria-pressed="${t.run.min===m}">${m}′</button>`).join('')}</div>` : '';
   const runSub = rw>=rmin ? `${rw}/${rmin} this week · minimum hit` : `${rw}/${rmin} this week · any day counts`;
   const pq = `<li class="ex dchk pqrow"><span class="pq-ic" aria-hidden="true"></span><div class="ex-main"><div class="ex-name">Protein</div><div class="ex-sub"><span>About ${proteinTarget()} g today?</span></div></div>
     <div class="pqseg" role="group" aria-label="Protein today">${PQ.map(q=>`<button class="s-${q.s}" data-act="pq" data-k="${q.k}" aria-pressed="${t.pq===q.k}">${q.nm}</button>`).join('')}</div></li>`;
   $('dayList').innerHTML =
-    row('skam', t.sk.am, `AM · ${am.nm}`, am.where) +
-    row('skpm', t.sk.pm, pmk==='off' ? 'PM · Rest night' : `PM · ${pm.nm}`, pmk==='off' ? 'Moisturizer only' : pmk==='bpo' ? `${pm.where} · none on hand? moisturizer only` : pm.where) +
+    skRows() +
     row('run', t.run.d, 'Run', runSub, mins) + pq;
   const n = (t.sk.am?1:0) + (t.sk.pm?1:0) + (t.pq==='hit'?1:0) + (vitCount()===3?1:0);
   $('dayAside').textContent = `${n}/4${t.run.d ? ' · ran' : ''}`;
@@ -1815,27 +1914,81 @@ function renderProgram(){
   renderPlanExtra();
 }
 function renderPlanExtra(){
-  const t = today(), dow = parseD(t).getDay(), mon = mondayOf(t), runs = new Set(runDays());
-  const order = [1,2,3,4,5,6,0], tonight = SK_PM[dow];
-  /* one row per product: when it's used, what it's for, where it goes */
-  const guide = ['aza','ret','bpo','sal','off'].map(k=>{
-    const p = SKP[k], when = k===SK_AM ? 'Every morning' : order.filter(d=>SK_PM[d]===k).map(d=>DOW[d]).join(' · ') + ' night';
-    return `<div class="gd${k===tonight?' now':''}"><div class="gd-h"><span class="gd-n">${p.nm} <small>${p.br}</small></span><span class="gd-w">${when}</span></div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div></div>`;
-  }).join('');
+  const t = today(), mon = mondayOf(t), runs = new Set(runDays()), order = [1,2,3,4,5,6,0];
   const dots = order.map((d,i)=>{ const day = addDays(mon,i); return `<span class="rd${runs.has(day)?' on':''}${day===t?' now':''}" title="${niceDate(day)}">${DOW[d][0]}</span>`; }).join('');
   $('planExtra').innerHTML = `
-    <div class="panel">
-      <div class="ph"><span class="k">Skin plan</span><span class="aside">Tonight · ${tonight==='off' ? 'rest' : SKP[tonight].nm}</span></div>
-      ${guide}
-      <p class="small muted" style="margin:12px 0 0">Stinging or peeling? Moisturizer only until calm, then bring products back one at a time.</p>
-    </div>
     <div class="panel">
       <div class="ph"><span class="k">Run</span><span class="aside">${runWeek()}/${runMin()} this week</span></div>
       <div class="rdots">${dots}</div>
       <p class="prose" style="margin-top:12px">At least <b>${runMin()} run${runMin()>1?'s':''} a week</b>, any days. Easy pace counts; extra runs are bonus. Every run counts toward rank.</p>
-      <div class="k" style="margin:16px 0 8px">Protein</div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="k">Protein</span><span class="aside">${proteinTarget()} g</span></div>
       <p class="prose">One tap a day: <b>Hit</b> if you ate about ${proteinTarget()} g (${S.state.profile.pf} g per kg), <b>Close</b> if near, <b>Missed</b> if not. A palm of meat is roughly 25 g.</p>
     </div>`;
+}
+
+/* ---------- SKIN ---------- */
+let skWk = 0, skSel = null;   /* week offset and selected day in the Skin calendar */
+const skStart = () => S.state.profile.skStart || SK_START;
+/* a day's products: what was recorded for past days, the plan otherwise */
+function skPlanDay(d){
+  const r = recordFor(d), p = skDay(d);
+  return {am:(r && r.ska) || p.am, pm:(r && r.skp) || p.pm, bits:r ? (r.sk||0) : 0};
+}
+function renderSkin(){
+  const t = today(), st = skStart(), n = dayDiff(st, t), ph = skPhaseIx(t), P = S.state.profile, rep = P.skRep;
+  const next = SK_MILES.find(m=>m.at>n), mileOn = d => SK_MILES.find(m=>addDays(st,m.at)===d);
+  /* today */
+  $('skToday').innerHTML = `
+    <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Phase ${ph+1}/3 · ${SK_PH[ph].nm}`}</span></div>
+    <ul class="list day-list">${skRows()}</ul>
+    ${rep
+      ? `<div class="sk-box rep"><b>Repair mode since ${niceDate(rep)}.</b> Cleanser and moisturizer only until your skin is calm. Ending it restarts the plan from azelaic acid, one product every two weeks.<button class="chip" data-act="skrep">Skin is calm · end repair mode</button></div>`
+      : `<div class="sk-box">${next ? `<span class="k">Next · ${niceDate(addDays(st,next.at))}</span>${next.t}` : 'Plan complete. Keep the routine.'}</div>
+         <button class="linkbtn" data-act="skrep">Stinging, peeling or burning? Switch to repair mode</button>`}`;
+  /* week calendar */
+  const mon = addDays(mondayOf(t), 7*skWk), sun = addDays(mon,6);
+  const sel = skSel && skSel>=mon && skSel<=sun ? skSel : (skWk===0 ? t : mon);
+  const dot = (k,on) => `<i class="skd${on?' on':''}" style="--c:${SK_COL[k]}"></i>`;
+  const cells = [0,1,2,3,4,5,6].map(i=>{
+    const d = addDays(mon,i), x = skPlanDay(d), pre = d<st;
+    return `<button class="skc${d===t?' now':''}${d===sel?' sel':''}${pre?' pre':''}${d>t?' fut':''}" data-act="skday" data-d="${d}" aria-pressed="${d===sel}" aria-label="${niceDate(d)}">
+      <span class="dn">${DOW[parseD(d).getDay()]}</span><span class="dd">${parseD(d).getDate()}</span>
+      <span class="skds">${pre ? '<i class="skd pre"></i>' : dot(x.am, x.bits&1) + dot(x.pm, x.bits&2)}</span>${mileOn(d) && !pre ? '<span class="mk"></span>' : ''}</button>`;
+  }).join('');
+  const x = skPlanDay(sel), m = mileOn(sel);
+  const stat = (bit) => sel>t ? 'Planned' : (x.bits & bit) ? '<b class="ok">Done</b>' : sel===t ? 'To do' : 'Not logged';
+  const line = (lab, k, bit) => `<div class="sk-ln"><i class="skd on" style="--c:${SK_COL[k]}"></i><span class="lab">${lab}</span><span class="pn">${SKP[k].nm}${k==='bpo' ? ` <small>${skNote(k, sel) || ''}</small>` : ''}</span><span class="ss">${stat(bit)}</span></div>`;
+  $('skWeek').innerHTML = `
+    <div class="ph"><span class="k">Week</span>
+      <span class="wnav"><button class="sq" data-act="skwk" data-n="-1" aria-label="Previous week">‹</button><button class="wlab" data-act="skwk" data-n="0">${skWk===0 ? 'This week' : `${parseD(mon).getDate()} ${MON[parseD(mon).getMonth()]} – ${parseD(sun).getDate()} ${MON[parseD(sun).getMonth()]}`}</button><button class="sq" data-act="skwk" data-n="1" aria-label="Next week">›</button></span></div>
+    <div class="skcal">${cells}</div>
+    <div class="sk-det">
+      <div class="sk-dh">${niceDate(sel)}${m && sel>=st ? `<span class="tag">${m.t}</span>` : ''}</div>
+      ${sel<st ? '<p class="small muted" style="margin:6px 0 0">Before the plan started.</p>' : line('AM', x.am, 1) + line('PM', x.pm, 2)}
+    </div>
+    <div class="sk-leg">${['aza','bpo','ret','off'].map(k=>`<span><i class="skd on" style="--c:${SK_COL[k]}"></i>${SKP[k].nm}</span>`).join('')}<span class="muted">Filled = done</span></div>`;
+  /* guide */
+  const when = {aza:'Every morning', bpo:'Tue · Thu night', ret:'Mon · Wed · Fri night', sal:''};
+  const from = k => { const ix = SK_PH.findIndex(p=>p.pm.includes(k)); return ix<0 ? null : addDays(st, SK_PH[ix].from); };
+  const status = k => { if (k==='sal') return '<span class="sk-st">Shelved</span>'; if (rep) return '<span class="sk-st">Paused</span>'; const f = k==='aza' ? st : from(k); return f<=t ? '<span class="sk-st on">Active</span>' : `<span class="sk-st">From ${niceDate(f)}</span>`; };
+  $('skGuide').innerHTML = `
+    <div class="ph"><span class="k">Guide</span><span class="aside">What each is for</span></div>
+    ${['aza','bpo','ret','sal'].map(k=>{ const p = SKP[k]; return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${when[k]?`<div class="gd-w">${when[k]}</div>`:''}</div>`; }).join('')}
+    <div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>Cleanser + moisturizer</span><span class="sk-st on">Always</span></div><div class="gd-u">Cushions the actives<span> · whole face, morning and night; wash again after training</span></div></div>`;
+  /* timeline */
+  $('skMiles').innerHTML = `
+    <div class="ph"><span class="k">Timeline</span><span class="aside">Week ${Math.max(1, Math.floor(n/7)+1)} of 16</span></div>
+    ${SK_MILES.map(mm=>{ const d = addDays(st,mm.at); return `<div class="ml${d<=t?' past':''}${mm===next?' next':''}"><span class="md">${niceDate(d)}</span><span class="mt">${mm.t}</span></div>`; }).join('')}
+    <div class="ml derm"><span class="md">${P.derm ? niceDate(P.derm) : 'Now'}</span><span class="mt">Dermatologist: adapalene, scar check<button class="chip${P.derm?' on':''}" data-act="derm" aria-pressed="${!!P.derm}">${P.derm ? 'Booked ✓' : 'Mark booked'}</button></span></div>`;
+  /* reactions */
+  $('skReact').innerHTML = `
+    <div class="ph"><span class="k">If something feels off</span></div>
+    <div class="rx2"><b class="c-go">Flare</b><span>More of your usual bumps, in the usual places, 2–6 weeks after adding a product. Keep going.</span></div>
+    <div class="rx2"><b class="c-hold">Irritation</b><span>Redness, flaking, tightness or stinging where it went on. Cut that product back; repair mode if it's bad.</span></div>
+    <div class="rx2"><b class="c-nogo">Allergy</b><span>Swelling, blisters, hives or a rash that spreads. Stop it. Face or lip swelling or trouble breathing: urgent care.</span></div>
+    <p class="small muted" style="margin:10px 0 0">See the dermatologist sooner for new dents, irritation that won't settle, itchy same-size bumps on the forehead or hairline, or greasy yellow flakes beside the nose.</p>`;
 }
 
 function liveRecord(){ const r = recFields(T()); r.len = T().len; return r; }
@@ -1976,6 +2129,7 @@ function renderBodyChart(){
 
 function render(){
   renderHero(); renderPoll(); renderAlert(); renderDay(); renderMission(); renderParams();
+  if (tab==='skin') renderSkin();
   if (tab==='program') renderProgram();
   if (tab==='log') renderLog();
 }
@@ -2053,6 +2207,15 @@ document.addEventListener('click', ev=>{
       break;
     }
     case 'rmin': { const n = Number(b.dataset.n); t.run = Object.assign({}, t.run, {min: t.run.min===n ? 0 : n}); t.rat = Date.now(); markDirty('state'); break; }
+    case 'skwk': skWk = b.dataset.n==='0' ? 0 : skWk + Number(b.dataset.n); skSel = null; render(); return;
+    case 'skday': skSel = b.dataset.d; render(); return;
+    case 'skrep': {
+      const p = S.state.profile;
+      if (p.skRep){ p.skRep = null; p.skStart = today(); toast('Plan restarted: azelaic acid first, one product every two weeks.'); }
+      else { p.skRep = today(); toast('Repair mode: cleanser and moisturizer only.'); }
+      p.at = Date.now(); markDirty('state'); break;
+    }
+    case 'derm': { const p = S.state.profile; p.derm = p.derm ? null : today(); p.at = Date.now(); markDirty('state'); break; }
     case 'vit': { const k = b.dataset.k; t.vit[k] = !t.vit[k]; t.vat = Date.now(); markDirty('state'); break; }
     case 'bw': setBody(S.state.profile.kg + Number(b.dataset.n)); break;
     case 'target': S.state.profile.target = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
