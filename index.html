@@ -369,6 +369,25 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .rx2 b{font-size:12.5px}
 .c-go{color:var(--go)} .c-hold{color:var(--hold)} .c-nogo{color:var(--nogo)}
 
+.ckpanel{border-color:color-mix(in srgb,var(--blue-hi) 45%,var(--line))}
+.ckq{font-size:13.5px;font-weight:600;margin:12px 0 6px}
+.ph + .ckq{margin-top:4px}
+.ckseg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ckseg button{flex:1;padding:9px 4px;font-size:12.5px;font-weight:600;color:var(--dim);border-left:1px solid var(--line)}
+.ckseg button:first-child{border-left:0}
+.ckseg button[aria-pressed="true"]{background:color-mix(in srgb,var(--blue-hi) 18%,var(--hull-2));color:var(--ink)}
+.ckpanel .btn{margin-top:14px;width:100%}
+.ckpanel .btn[disabled]{opacity:.45;pointer-events:none}
+.stseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stseg button{display:grid;gap:2px;justify-items:start;padding:9px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--hull-2);font-size:12.5px;font-weight:600;color:var(--dim);text-align:left}
+.stseg button b{font-family:var(--f-mono);font-size:11px;color:var(--faint)}
+.stseg button[aria-pressed="true"]{border-color:var(--blue-hi);color:var(--ink);background:color-mix(in srgb,var(--blue-hi) 14%,var(--hull-2))}
+.stseg button[aria-pressed="true"] b{color:var(--blue-hi)}
+.sk-box.sug{border:1px solid color-mix(in srgb,var(--go) 40%,transparent)}
+.sk-box.sug .chip{margin-top:10px;display:flex}
+.ckrow{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
+.ckrow .md{font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+
 /* levels */
 .prose{font-size:13.5px;line-height:1.5;margin:0;max-width:70ch}
 .prose + .prose{margin-top:6px}
@@ -563,10 +582,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
   <section class="view" id="v-skin" aria-label="Skin care">
     <div class="skin-grid">
       <div class="sk-col">
+        <div class="panel ckpanel" id="skCheck" hidden></div>
         <div class="panel" id="skToday"></div>
         <div class="panel" id="skWeek"></div>
       </div>
       <div class="sk-col">
+        <div class="panel" id="skStages"></div>
         <div class="panel" id="skGuide"></div>
         <div class="panel" id="skMiles"></div>
         <div class="panel" id="skReact"></div>
@@ -750,36 +771,67 @@ const SKP = {
   aza:{nm:'Azelaic acid', br:'The Ordinary 10%', use:'Redness, dark marks and breakouts', where:'Whole face'},
   ret:{nm:'Retinol', br:'CeraVe Resurfacing', use:'Clogged pores, texture and old marks', where:'Whole face'},
   bpo:{nm:'Benzac', br:'2.5% gel', use:'Red, inflamed pimples', where:'Only where you break out'},
-  sal:{nm:'Salicylic acid', br:'The Ordinary 2%', use:'Raised, clogged bumps', where:'Shelved: weakest evidence of the four'},
+  sal:{nm:'Salicylic acid', br:'The Ordinary 2%', use:'Raised, clogged bumps', where:'Only the bumpy areas'},
+  vitc:{nm:'Vitamin C', br:'serum', use:'Brown marks; antioxidant for the day', where:'Whole face'},
   off:{nm:'Moisturizer only', br:'', use:'Cleanser and moisturizer, nothing else', where:''},
 };
-/* Skin plan from the Dec 2026 research: one active at a time, two weeks apart; salicylic acid shelved.
-   Phases count days from SK_START. pm[] is by weekday, Sun = 0. Repair mode (profile.skRep) = moisturizer only. */
+const SK_COL = {aza:'var(--hold)', bpo:'var(--red)', ret:'var(--blue-hi)', sal:'var(--go)', vitc:'#C98BE0', off:'var(--faint)'};
+/* Stages (Dec 2026 research + user's history: retinol, azelaic and salicylic already tolerated; Benzac is new).
+   pm[] is by weekday, Sun = 0. Stage 1 adds Benzac on day 14 of the plan (two-week rule for new products). */
 const SK_START = '2026-12-06';
-const SK_PH = [
-  {from:0,  nm:'Azelaic only',     pm:['off','off','off','off','off','off','off']},
-  {from:14, nm:'Azelaic + Benzac', pm:['off','off','bpo','off','bpo','off','off']},
-  {from:28, nm:'Full routine',     pm:['off','ret','bpo','ret','bpo','ret','off']},
+const SK_STAGES = [
+  null,
+  {nm:'Clear', goal:'Treat active acne with the full routine.',
+   next:'Move on after 4 weekly check-ins in a row with 0–2 new red pimples.',
+   am:'aza', phases:[{from:0, pm:['off','ret','off','ret','off','ret','sal']}, {from:14, pm:['off','ret','bpo','ret','bpo','ret','sal']}]},
+  {nm:'Maintain', goal:'Keep pores clear with retinol and fade marks: vitamin C mornings, azelaic on the other nights, Benzac only on a new pimple.',
+   next:'Move on after 8 clear weeks here: then plan the dents.',
+   am:'vitc', phases:[{from:0, pm:['off','ret','aza','ret','aza','ret','aza']}]},
+  {nm:'Scars', goal:'Dermatologist treatments for the dents (microneedling, laser or subcision) while you keep the Stage 2 routine. Pause actives around sessions as the clinic tells you.',
+   next:'Stay here through the treatment course.',
+   am:'vitc', phases:[{from:0, pm:['off','ret','aza','ret','aza','ret','aza']}]},
 ];
-const SK_MILES = [
-  {at:0,   t:'Start · azelaic acid every morning'},
-  {at:14,  t:'Add Benzac · Tue and Thu nights'},
-  {at:28,  t:'Add retinol · Mon, Wed and Fri nights'},
-  {at:84,  t:'Week 12 · first check: fewer new red bumps?'},
-  {at:112, t:'Week 16 · verdict: not clearly better → dermatologist'},
+const SK_MILES = [   /* Stage 1 timeline, from SK_START */
+  {at:0,  t:'Start · azelaic mornings; retinol Mon, Wed, Fri; salicylic Sat'},
+  {at:14, t:'Add Benzac · Tue and Thu nights'},
+  {at:70, t:'8 weeks on the full routine · first check: fewer new red pimples?'},
+  {at:98, t:'12 weeks on the full routine · not clear yet → dermatologist'},
 ];
-const SK_COL = {aza:'var(--hold)', bpo:'var(--red)', ret:'var(--blue-hi)', sal:'var(--go)', off:'var(--faint)'};
-function skPhaseIx(d){ const n = dayDiff(skStart(), d); let ix = 0; SK_PH.forEach((x,i)=>{ if (n>=x.from) ix = i; }); return ix; }
+const SK_OVR = {'2026-12-06':'ret', '2026-12-07':'off'};   /* retinol starts tonight; rest night after it */
+/* stage history: [{d, n}] — each day uses the stage it fell in */
+const skStageEntry = d => { let e = {d:SK_START, n:1}; for (const x of (S.state.profile.skHist||[])) if (x.d<=d) e = x; return e; };
+const skStage = () => skStageEntry(today()).n;
 function skDay(d){
-  const rep = S.state.profile.skRep;
-  if (rep && d>=rep) return {am:'off', pm:'off', rep:true};
-  return {am:'aza', pm:SK_PH[skPhaseIx(d)].pm[parseD(d).getDay()]};
+  const P = S.state.profile;
+  if (P.skRep && d>=P.skRep) return {am:'off', pm:'off', rep:true};
+  const e = skStageEntry(d), st = SK_STAGES[e.n], from = e.n===1 ? SK_START : e.d;
+  let ph = st.phases[0]; for (const x of st.phases) if (dayDiff(from, d)>=x.from) ph = x;
+  let am = st.am, pm = (e.n===1 && SK_OVR[d]) || ph.pm[parseD(d).getDay()];
+  /* after repair mode: two weeks of mornings only, then the nights without retinol, then everything */
+  if (P.skBack && d>=P.skBack){ const n = dayDiff(P.skBack, d); if (n<14) pm = 'off'; else if (n<28 && pm==='ret') pm = 'off'; }
+  return {am, pm};
 }
 const skAM = d => skDay(d||today()).am;
 const skPM = d => skDay(d).pm;
 /* Benzac starts with 2-hour contact, then wash off, for the first 3 uses (leaflet) */
 const bpoUses = () => Object.entries(S.history.days).filter(([d,r])=>d!==T().d && r && r.skp==='bpo' && (r.sk&2)).length;
 const skNote = (k, d) => k==='bpo' && d===T().d && bpoUses()<3 ? `2 h, then wash off · use ${bpoUses()+1} of 3` : k==='bpo' ? 'Overnight' : '';
+/* weekly check-in: f = feel, n = new red pimples (0: none, 1: 1–2, 2: 3–5, 3: 6+), i = stinging or flaking */
+const SKC_F = {better:'Clearer', same:'Same', worse:'Worse'}, SKC_N = ['0','1–2','3–5','6+'];
+const skChecks = () => S.state.profile.skc || [];
+const skCheckDue = () => { const c = skChecks(), last = c[c.length-1], t = today(); if (last && last.d>=mondayOf(t)) return false; return parseD(t).getDay()===0 || !last || dayDiff(last.d, t)>=7; };
+function skSuggest(){
+  const P = S.state.profile, c = skChecks(), st = skStage(), t = today(), last = c[c.length-1];
+  if (P.skRep) return null;
+  const run = ok => { let n = 0; for (let i = c.length-1; i>=0 && ok(c[i]); i--) n++; return n; };
+  if (last && last.i && dayDiff(last.d, t)<7) return {t:'You noted stinging or flaking. Switch to repair mode until it settles.', act:'skrep', btn:'Repair mode'};
+  if (st>1 && run(x=>x.n>=2)>=2) return {t:'Breakouts two weeks running. Go back to Stage 1 for now.', act:'skstage', n:1, btn:'Back to Stage 1'};
+  if (st===1 && run(x=>x.n<=1)>=4) return {t:'Four clear weeks in a row. Ready for Stage 2: maintain and fade marks. Vitamin C is new, so patch test it first.', act:'skstage', n:2, btn:'Move to Stage 2'};
+  if (st===2 && run(x=>x.n<=1)>=8 && dayDiff(skStageEntry(t).d, t)>=56) return {t:'Eight clear weeks in Stage 2. Time to plan the dents with the dermatologist.', act:'skstage', n:3, btn:'Move to Stage 3'};
+  if (run(x=>x.f==='worse')>=3) return {t:'Worse three weeks in a row. See the dermatologist rather than adding more products.'};
+  if (st===1 && t>=addDays(SK_START,98) && run(x=>x.n<=1)<4) return {t:'12 weeks on the full routine and not clear yet. Time for the dermatologist.'};
+  return null;
+}
 /* muscles each lift works (share of a set) */
 const EXM = {
   incline:{pecs:1,delts:.5,triceps:.5}, shoulder:{delts:1,triceps:.5,traps:.3}, chestpress:{pecs:1,delts:.4,triceps:.5}, lateral:{delts:1,traps:.2}, ohtri:{triceps:1}, triceps:{triceps:1},
@@ -1847,6 +1899,7 @@ function renderDay(){
     <div class="pqseg" role="group" aria-label="Protein today">${PQ.map(q=>`<button class="s-${q.s}" data-act="pq" data-k="${q.k}" aria-pressed="${t.pq===q.k}">${q.nm}</button>`).join('')}</div></li>`;
   $('dayList').innerHTML =
     skRows() +
+    (skCheckDue() ? `<li class="ex dchk"><span class="pq-ic" aria-hidden="true"></span><div class="ex-main"><div class="ex-name">Weekly skin check-in</div><div class="ex-sub"><span>Three quick questions; they set your stage</span></div></div><button class="chip" data-act="tab" data-tab="skin">Open</button></li>` : '') +
     row('run', t.run.d, 'Run', runSub, mins) + pq;
   const n = (t.sk.am?1:0) + (t.sk.pm?1:0) + (t.pq==='hit'?1:0) + (vitCount()===3?1:0);
   $('dayAside').textContent = `${n}/4${t.run.d ? ' · ran' : ''}`;
@@ -1929,62 +1982,90 @@ function renderPlanExtra(){
 }
 
 /* ---------- SKIN ---------- */
-let skWk = 0, skSel = null;   /* week offset and selected day in the Skin calendar */
-const skStart = () => S.state.profile.skStart || SK_START;
+let skWk = 0, skSel = null, ck = {};   /* calendar week offset, selected day, check-in draft */
 /* a day's products: what was recorded for past days, the plan otherwise */
 function skPlanDay(d){
   const r = recordFor(d), p = skDay(d);
   return {am:(r && r.ska) || p.am, pm:(r && r.skp) || p.pm, bits:r ? (r.sk||0) : 0};
 }
 function renderSkin(){
-  const t = today(), st = skStart(), n = dayDiff(st, t), ph = skPhaseIx(t), P = S.state.profile, rep = P.skRep;
-  const next = SK_MILES.find(m=>m.at>n), mileOn = d => SK_MILES.find(m=>addDays(st,m.at)===d);
+  const t = today(), P = S.state.profile, rep = P.skRep, stn = skStage(), ST = SK_STAGES[stn];
+  const n = dayDiff(SK_START, t), MI = stn===1 ? SK_MILES : [], next = MI.find(m=>m.at>n);
+  const mileOn = d => MI.find(m=>addDays(SK_START,m.at)===d);
+  /* weekly check-in */
+  const due = skCheckDue();
+  const seg = (key, opts) => `<div class="ckseg">${opts.map(([v,l])=>`<button data-act="ck" data-k="${key}" data-v="${v}" aria-pressed="${ck[key]===v}">${l}</button>`).join('')}</div>`;
+  $('skCheck').hidden = !due;
+  if (due) $('skCheck').innerHTML = `
+    <div class="ph"><span class="k">Weekly check-in</span><span class="aside">${niceDate(t)}</span></div>
+    <div class="ckq">Your skin compared with last week?</div>${seg('f', Object.entries(SKC_F))}
+    <div class="ckq">New red pimples this week?</div>${seg('n', SKC_N.map((l,i)=>[String(i), l]))}
+    <div class="ckq">Any stinging, flaking or tightness?</div>${seg('i', [['0','No'],['1','Some']])}
+    <button class="btn primary" data-act="cksave" ${ck.f && ck.n!==undefined && ck.i!==undefined ? '' : 'disabled'}>Save check-in</button>`;
   /* today */
   $('skToday').innerHTML = `
-    <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Phase ${ph+1}/3 · ${SK_PH[ph].nm}`}</span></div>
+    <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Stage ${stn} · ${ST.nm}`}</span></div>
     <ul class="list day-list">${skRows()}</ul>
     ${rep
-      ? `<div class="sk-box rep"><b>Repair mode since ${niceDate(rep)}.</b> Cleanser and moisturizer only until your skin is calm. Ending it restarts the plan from azelaic acid, one product every two weeks.<button class="chip" data-act="skrep">Skin is calm · end repair mode</button></div>`
-      : `<div class="sk-box">${next ? `<span class="k">Next · ${niceDate(addDays(st,next.at))}</span>${next.t}` : 'Plan complete. Keep the routine.'}</div>
+      ? `<div class="sk-box rep"><b>Repair mode since ${niceDate(rep)}.</b> Cleanser and moisturizer only until your skin is calm. Ending it brings products back in steps: mornings first, then the nights, retinol last.<button class="chip" data-act="skrep">Skin is calm · end repair mode</button></div>`
+      : `${next ? `<div class="sk-box"><span class="k">Next · ${niceDate(addDays(SK_START,next.at))}</span>${next.t}</div>` : ''}
          <button class="linkbtn" data-act="skrep">Stinging, peeling or burning? Switch to repair mode</button>`}`;
   /* week calendar */
   const mon = addDays(mondayOf(t), 7*skWk), sun = addDays(mon,6);
   const sel = skSel && skSel>=mon && skSel<=sun ? skSel : (skWk===0 ? t : mon);
   const dot = (k,on) => `<i class="skd${on?' on':''}" style="--c:${SK_COL[k]}"></i>`;
   const cells = [0,1,2,3,4,5,6].map(i=>{
-    const d = addDays(mon,i), x = skPlanDay(d), pre = d<st;
+    const d = addDays(mon,i), x = skPlanDay(d), pre = d<SK_START;
     return `<button class="skc${d===t?' now':''}${d===sel?' sel':''}${pre?' pre':''}${d>t?' fut':''}" data-act="skday" data-d="${d}" aria-pressed="${d===sel}" aria-label="${niceDate(d)}">
       <span class="dn">${DOW[parseD(d).getDay()]}</span><span class="dd">${parseD(d).getDate()}</span>
-      <span class="skds">${pre ? '<i class="skd pre"></i>' : dot(x.am, x.bits&1) + dot(x.pm, x.bits&2)}</span>${mileOn(d) && !pre ? '<span class="mk"></span>' : ''}</button>`;
+      <span class="skds">${pre ? '<i class="skd pre"></i>' : dot(x.am, x.bits&1) + dot(x.pm, x.bits&2)}</span>${mileOn(d) ? '<span class="mk"></span>' : ''}</button>`;
   }).join('');
   const x = skPlanDay(sel), m = mileOn(sel);
-  const stat = (bit) => sel>t ? 'Planned' : (x.bits & bit) ? '<b class="ok">Done</b>' : sel===t ? 'To do' : 'Not logged';
-  const line = (lab, k, bit) => `<div class="sk-ln"><i class="skd on" style="--c:${SK_COL[k]}"></i><span class="lab">${lab}</span><span class="pn">${SKP[k].nm}${k==='bpo' ? ` <small>${skNote(k, sel) || ''}</small>` : ''}</span><span class="ss">${stat(bit)}</span></div>`;
+  const stat = bit => sel>t ? 'Planned' : (x.bits & bit) ? '<b class="ok">Done</b>' : sel===t ? 'To do' : 'Not logged';
+  const line = (lab, k, bit) => `<div class="sk-ln"><i class="skd on" style="--c:${SK_COL[k]}"></i><span class="lab">${lab}</span><span class="pn">${SKP[k].nm}${k==='bpo' && skNote(k, sel) ? ` <small>${skNote(k, sel)}</small>` : ''}</span><span class="ss">${stat(bit)}</span></div>`;
+  const legend = ['aza','ret','bpo','sal','vitc','off'].filter(k=>stn===1 ? k!=='vitc' : k!=='sal');
   $('skWeek').innerHTML = `
     <div class="ph"><span class="k">Week</span>
       <span class="wnav"><button class="sq" data-act="skwk" data-n="-1" aria-label="Previous week">‹</button><button class="wlab" data-act="skwk" data-n="0">${skWk===0 ? 'This week' : `${parseD(mon).getDate()} ${MON[parseD(mon).getMonth()]} – ${parseD(sun).getDate()} ${MON[parseD(sun).getMonth()]}`}</button><button class="sq" data-act="skwk" data-n="1" aria-label="Next week">›</button></span></div>
     <div class="skcal">${cells}</div>
     <div class="sk-det">
-      <div class="sk-dh">${niceDate(sel)}${m && sel>=st ? `<span class="tag">${m.t}</span>` : ''}</div>
-      ${sel<st ? '<p class="small muted" style="margin:6px 0 0">Before the plan started.</p>' : line('AM', x.am, 1) + line('PM', x.pm, 2)}
+      <div class="sk-dh">${niceDate(sel)}${m ? `<span class="tag">${m.t}</span>` : ''}</div>
+      ${sel<SK_START ? '<p class="small muted" style="margin:6px 0 0">Before the plan started.</p>' : line('AM', x.am, 1) + line('PM', x.pm, 2)}
     </div>
-    <div class="sk-leg">${['aza','bpo','ret','off'].map(k=>`<span><i class="skd on" style="--c:${SK_COL[k]}"></i>${SKP[k].nm}</span>`).join('')}<span class="muted">Filled = done</span></div>`;
+    <div class="sk-leg">${legend.map(k=>`<span><i class="skd on" style="--c:${SK_COL[k]}"></i>${SKP[k].nm}</span>`).join('')}<span class="muted">Filled = done</span></div>`;
+  /* stages + suggestion + recent check-ins */
+  const sug = skSuggest(), c = skChecks();
+  $('skStages').innerHTML = `
+    <div class="ph"><span class="k">Stages</span><span class="aside">Stage ${stn} since ${niceDate(skStageEntry(t).d)}</span></div>
+    <div class="stseg">${[1,2,3].map(i=>`<button data-act="skstage" data-n="${i}" aria-pressed="${i===stn}"><b>${i}</b>${SK_STAGES[i].nm}</button>`).join('')}</div>
+    <p class="prose" style="margin-top:12px">${ST.goal}</p>
+    <p class="small muted" style="margin:6px 0 0">${ST.next}${stn>1 ? ' Breakouts two weeks running (3+ new red pimples): back to Stage 1.' : ''}</p>
+    ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
+    ${c.length ? `<div class="k" style="margin:14px 0 6px">Check-ins</div>${c.slice(-4).reverse().map(x=>`<div class="ckrow"><span class="md">${niceDate(x.d)}</span><span>${SKC_F[x.f]} · ${SKC_N[x.n]} new${x.i ? ' · <b class="c-hold">irritated</b>' : ''}</span></div>`).join('')}` : `<p class="small muted" style="margin:12px 0 0">Your weekly check-ins show up here and drive the stage suggestions.</p>`}`;
   /* guide */
-  const when = {aza:'Every morning', bpo:'Tue · Thu night', ret:'Mon · Wed · Fri night', sal:''};
-  const from = k => { const ix = SK_PH.findIndex(p=>p.pm.includes(k)); return ix<0 ? null : addDays(st, SK_PH[ix].from); };
-  const status = k => { if (k==='sal') return '<span class="sk-st">Shelved</span>'; if (rep) return '<span class="sk-st">Paused</span>'; const f = k==='aza' ? st : from(k); return f<=t ? '<span class="sk-st on">Active</span>' : `<span class="sk-st">From ${niceDate(f)}</span>`; };
+  const days = k => { const ph = ST.phases[ST.phases.length-1]; return [1,2,3,4,5,6,0].filter(d=>ph.pm[d]===k).map(d=>DOW[d]); };
+  const benzacFrom = addDays(SK_START, 14);
+  const status = k => {
+    if (rep) return '<span class="sk-st">Paused</span>';
+    if (k===ST.am) return '<span class="sk-st on">Every morning</span>';
+    if (k==='bpo') return stn>1 ? '<span class="sk-st">New pimple only</span>' : benzacFrom<=t ? '<span class="sk-st on">Active</span>' : `<span class="sk-st">From ${niceDate(benzacFrom)}</span>`;
+    if (days(k).length) return '<span class="sk-st on">Active</span>';
+    return k==='vitc' ? '<span class="sk-st">Stage 2</span>' : k==='sal' ? '<span class="sk-st">If bumps return</span>' : '';
+  };
+  const when = k => k===ST.am ? '' : k==='bpo' && stn>1 ? 'That night, on the pimple only; not on retinol nights' : days(k).length ? days(k).join(' · ') + ' night' : '';
   $('skGuide').innerHTML = `
     <div class="ph"><span class="k">Guide</span><span class="aside">What each is for</span></div>
-    ${['aza','bpo','ret','sal'].map(k=>{ const p = SKP[k]; return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${when[k]?`<div class="gd-w">${when[k]}</div>`:''}</div>`; }).join('')}
+    ${(stn===1 ? ['aza','ret','bpo','sal','vitc'] : ['vitc','aza','ret','bpo','sal']).map(k=>{ const p = SKP[k], w = when(k); return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${w?`<div class="gd-w">${w}</div>`:''}</div>`; }).join('')}
     <div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>Cleanser + moisturizer</span><span class="sk-st on">Always</span></div><div class="gd-u">Cushions the actives<span> · whole face, morning and night; wash again after training</span></div></div>`;
   /* timeline */
   $('skMiles').innerHTML = `
-    <div class="ph"><span class="k">Timeline</span><span class="aside">Week ${Math.max(1, Math.floor(n/7)+1)} of 16</span></div>
-    ${SK_MILES.map(mm=>{ const d = addDays(st,mm.at); return `<div class="ml${d<=t?' past':''}${mm===next?' next':''}"><span class="md">${niceDate(d)}</span><span class="mt">${mm.t}</span></div>`; }).join('')}
+    <div class="ph"><span class="k">Timeline</span><span class="aside">${stn===1 ? `Week ${Math.max(1, Math.floor(n/7)+1)}` : `Stage ${stn}`}</span></div>
+    ${MI.map(mm=>{ const d = addDays(SK_START,mm.at); return `<div class="ml${d<=t?' past':''}${mm===next?' next':''}"><span class="md">${niceDate(d)}</span><span class="mt">${mm.t}</span></div>`; }).join('')}
     <div class="ml derm"><span class="md">${P.derm ? niceDate(P.derm) : 'Now'}</span><span class="mt">Dermatologist: adapalene, scar check<button class="chip${P.derm?' on':''}" data-act="derm" aria-pressed="${!!P.derm}">${P.derm ? 'Booked ✓' : 'Mark booked'}</button></span></div>`;
   /* reactions */
   $('skReact').innerHTML = `
     <div class="ph"><span class="k">If something feels off</span></div>
+    <div class="rx2"><b class="c-go">One pimple</b><span>Benzac on it that night (not on a retinol night). Don't squeeze.</span></div>
     <div class="rx2"><b class="c-go">Flare</b><span>More of your usual bumps, in the usual places, 2–6 weeks after adding a product. Keep going.</span></div>
     <div class="rx2"><b class="c-hold">Irritation</b><span>Redness, flaking, tightness or stinging where it went on. Cut that product back; repair mode if it's bad.</span></div>
     <div class="rx2"><b class="c-nogo">Allergy</b><span>Swelling, blisters, hives or a rash that spreads. Stop it. Face or lip swelling or trouble breathing: urgent care.</span></div>
@@ -2211,9 +2292,16 @@ document.addEventListener('click', ev=>{
     case 'skday': skSel = b.dataset.d; render(); return;
     case 'skrep': {
       const p = S.state.profile;
-      if (p.skRep){ p.skRep = null; p.skStart = today(); toast('Plan restarted: azelaic acid first, one product every two weeks.'); }
+      if (p.skRep){ p.skRep = null; p.skBack = today(); toast('Bringing products back in steps: mornings now, nights in 2 weeks, retinol in 4.'); }
       else { p.skRep = today(); toast('Repair mode: cleanser and moisturizer only.'); }
       p.at = Date.now(); markDirty('state'); break;
+    }
+    case 'skstage': { const p = S.state.profile, n = Number(b.dataset.n); if (n===skStage()) return; p.skHist = (p.skHist||[]).filter(x=>x.d!==today()).concat([{d:today(), n}]); p.at = Date.now(); markDirty('state'); toast(`Stage ${n} · ${SK_STAGES[n].nm}`); break; }
+    case 'ck': ck[b.dataset.k] = b.dataset.v; render(); return;
+    case 'cksave': {
+      if (!ck.f || ck.n===undefined || ck.i===undefined) return;
+      const p = S.state.profile; p.skc = skChecks().filter(x=>x.d!==today()).concat([{d:today(), f:ck.f, n:Number(ck.n), i:ck.i==='1'?1:0}]).slice(-60);
+      ck = {}; p.at = Date.now(); markDirty('state'); toast('Check-in saved.'); break;
     }
     case 'derm': { const p = S.state.profile; p.derm = p.derm ? null : today(); p.at = Date.now(); markDirty('state'); break; }
     case 'vit': { const k = b.dataset.k; t.vit[k] = !t.vit[k]; t.vat = Date.now(); markDirty('state'); break; }
