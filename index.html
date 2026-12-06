@@ -419,6 +419,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .inv-nx{padding-left:15px;margin-top:2px;font-size:12px;color:var(--ink)}
 .inv-nx b{font-family:var(--f-mono);font-size:10.5px;font-weight:500;color:var(--blue-hi);margin-right:4px}
 .inv-nx span{display:block;color:var(--dim);font-size:11.5px;margin-top:1px}
+.inv-ph{padding-left:15px;margin-top:2px;font-size:11.5px;color:var(--dim)}
+.inv-ph b{font-weight:600}
+.inv-ph.hard b,.inv-nx .inv-ph.hard{color:var(--hold)}
+.inv-ph.easy b{color:var(--dim)}
 .sk-box.buy{border:1px solid color-mix(in srgb,var(--hold) 40%,transparent)}
 .sk-box.buy .k{color:var(--hold)}
 
@@ -882,8 +886,19 @@ const INV_O = [['ok','OK'],['low','Low'],['none','None']];
 /* lined-up replacements: buy this one when the current runs out (Dec 2026 decision) */
 const INV_NEXT = {
   wash:{br:'CeraVe Hydrating Facial Cleanser', when:'Switch when the Melano runs out. Gentle and non-foaming, so it doesn\'t add to the dryness from retinol, Benzac and azelaic. Skip cleansers with salicylic acid or benzoyl peroxide: you already have both.'},
-  ret:{br:'Anua Nano Retinol 0.3% + Niacin', when:'Switch once CeraVe stops doing anything and your skin is calm (a few months in). Stronger: start 2–3 nights a week. Has 5% niacinamide too.'},
+  ret:{br:'Anua Nano Retinol 0.3% + Niacin', when:'Switch once CeraVe stops doing anything and your skin is calm (a few months in). Start 2–3 nights a week. Has 5% niacinamide too.', ph:'hard'},
 };
+/* how easy each is to find in the Philippines (checked Dec 2026, before the move home): hard = bring spares, spotty = bring one */
+const INV_PH = {
+  wash:{l:'easy', t:'Watsons'}, moi:{l:'easy', t:'Watsons, Mercury, SM Beauty'}, lip:{l:'easy', t:'Any drugstore'},
+  spf:{l:'hard', t:'Watsons PH sells Skin Aqua UV Watery Gel, not this Super Moisture gel. Bring spares, or switch to the Watery Gel'},
+  nia:{l:'easy', t:'Watsons'}, bpo:{l:'easy', t:'Watsons, Mercury, South Star'},
+  aza:{l:'hard', t:'Not at Watsons; only resellers, often out of stock. Bring spares'},
+  ret:{l:'spotty', t:'Watsons lists it but it was out of stock online. Bring one spare'},
+  sal:{l:'spotty', t:'Online only (Zalora). One bottle lasts a long time at once a week'},
+};
+const PH_NM = {easy:'Easy in PH', spotty:'Spotty in PH', hard:'Hard to find in PH'};
+const NEXT_PH = {wash:'Easy in PH: Watsons, Mercury', ret:'Hard to find in PH: no store found. Buy before you fly'};
 function invOf(k){
   const P = S.state.profile, d = {o: ['bpo','vitc','nia'].includes(k) ? 'none' : 'ok', sp:0, br:''};
   return Object.assign(d, (P.inv||{})[k]||{});
@@ -2051,7 +2066,8 @@ function renderSkin(){
     return `<div class="inv${short?' short':''}">
       <div class="inv-h"><span class="gd-n">${SK_COL[it.k] ? `<i class="skd on" style="--c:${SK_COL[it.k]}"></i>` : '<i class="skd on" style="--c:var(--faint)"></i>'}${nm}</span>${tag}</div>
       <input class="inv-br" data-k="${it.k}" value="${(v.br || it.br || SKP[it.k]?.br || '').replace(/"/g,'&quot;')}" placeholder="Which one? (brand)" aria-label="${nm} brand" autocomplete="off">
-      ${nx ? `<div class="inv-nx"><b>Next:</b> ${nx.br}<span>${nx.when}</span></div>` : ''}
+      ${INV_PH[it.k] ? `<div class="inv-ph ${INV_PH[it.k].l}"><b>${PH_NM[INV_PH[it.k].l]}</b> · ${INV_PH[it.k].t}</div>` : ''}
+      ${nx ? `<div class="inv-nx"><b>Next:</b> ${nx.br}<span>${nx.when}</span>${NEXT_PH[it.k] ? `<span class="inv-ph ${nx.ph||'easy'}" style="padding:0">${NEXT_PH[it.k]}</span>` : ''}</div>` : ''}
       <div class="inv-c"><span class="lab">Open</span><div class="invseg">${INV_O.map(([o,l])=>`<button data-act="invo" data-k="${it.k}" data-v="${o}" aria-pressed="${v.o===o}">${l}</button>`).join('')}</div>
         <span class="lab">Spares</span><span class="ctl"><button class="sq" data-act="invsp" data-k="${it.k}" data-n="-1" aria-label="One fewer spare ${nm}">−</button><b class="mono">${v.sp}</b><button class="sq" data-act="invsp" data-k="${it.k}" data-n="1" aria-label="One more spare ${nm}">+</button></span></div>
     </div>`;
