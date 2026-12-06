@@ -47,8 +47,8 @@ GitHub Pages on a free account needs this repo to be **public**. That's fine, be
 Repeat step 4 on each phone or laptop. Every device then reads and writes the same `data.json`.
 
 ## Home screen (iPhone)
-1. Open your Pages URL in Safari, tap **Share → Add to Home Screen**. It gets the rocket icon and opens full screen with no browser bars.
-2. If you added it before the rocket icon (Dec 2026), delete the old icon first, then add it again. iPhone saves the icon only when you add it. Your data stays.
+1. Open your Pages URL in Safari, tap **Share → Add to Home Screen**. It gets the moon icon and opens full screen with no browser bars.
+2. If you added it before the moon icon (6 Dec 2026), delete the old icon first, then add it again. iPhone saves the icon only when you add it. Your data stays.
 3. Set up **GitHub sync inside the home-screen app**. On iPhone it keeps its own storage, separate from Safari, so a token saved in Safari won't carry over.
 
 ## Moving your data from the Claude version
