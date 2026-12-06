@@ -388,6 +388,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .ckrow{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
 .ckrow .md{font-family:var(--f-mono);font-size:11px;color:var(--dim)}
 
+.inv{padding:10px 0;border-top:1px solid var(--line)}
+.k + .inv{border-top:0}
+.inv-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.inv-br{width:100%;margin-top:2px;height:26px;padding:0 6px 0 15px;border-radius:4px;border:1px solid transparent;background:transparent;color:var(--dim);font-size:12.5px}
+.inv-br:focus{border-color:var(--line);background:var(--hull-2);color:var(--ink);outline:none}
+.inv-br::placeholder{color:var(--faint)}
+.inv-c{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px;padding-left:15px}
+.inv-c .lab{font-family:var(--f-mono);font-size:10.5px;color:var(--dim)}
+.invseg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-right:6px}
+.invseg button{padding:5px 9px;font-size:12px;font-weight:600;color:var(--dim);border-left:1px solid var(--line)}
+.invseg button:first-child{border-left:0}
+.invseg button[aria-pressed="true"]{background:var(--hull-2);color:var(--ink)}
+.invseg button[data-v="low"][aria-pressed="true"]{color:var(--hold)}
+.invseg button[data-v="none"][aria-pressed="true"]{color:var(--faint)}
+.inv-c .ctl{display:inline-flex;align-items:center;gap:8px}
+.inv-c .ctl .sq{width:28px;min-width:28px;height:28px;padding:0}
+.inv-c .ctl b{min-width:14px;text-align:center}
+.inv.short .inv-h .gd-n{color:var(--hold)}
+.sk-box.buy{border:1px solid color-mix(in srgb,var(--hold) 40%,transparent)}
+.sk-box.buy .k{color:var(--hold)}
+
 /* levels */
 .prose{font-size:13.5px;line-height:1.5;margin:0;max-width:70ch}
 .prose + .prose{margin-top:6px}
@@ -588,6 +609,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
       </div>
       <div class="sk-col">
         <div class="panel" id="skStages"></div>
+        <div class="panel" id="skInv"></div>
         <div class="panel" id="skGuide"></div>
         <div class="panel" id="skMiles"></div>
         <div class="panel" id="skReact"></div>
@@ -818,6 +840,26 @@ const bpoUses = () => Object.entries(S.history.days).filter(([d,r])=>d!==T().d &
 const skNote = (k, d) => k==='bpo' && d===T().d && bpoUses()<3 ? `2 h, then wash off · use ${bpoUses()+1} of 3` : k==='bpo' ? 'Overnight' : '';
 /* weekly check-in: f = feel, n = new red pimples (0: none, 1: 1–2, 2: 3–5, 3: 6+), i = stinging or flaking */
 const SKC_F = {better:'Clearer', same:'Same', worse:'Worse'}, SKC_N = ['0','1–2','3–5','6+'];
+/* inventory: the open one (ok / low / none) and spares on hand; brand is yours to type */
+const INV = [
+  {k:'wash', nm:'Face wash', grp:0}, {k:'moi', nm:'Moisturizer', br:'CeraVe', grp:0}, {k:'spf', nm:'Sunscreen', grp:0}, {k:'lip', nm:'Lip balm', grp:0},
+  {k:'aza', grp:1}, {k:'ret', grp:1}, {k:'sal', grp:1}, {k:'bpo', grp:1}, {k:'vitc', grp:1},
+];
+const INV_O = [['ok','OK'],['low','Low'],['none','None']];
+function invOf(k){
+  const P = S.state.profile, d = {o: ['bpo','vitc'].includes(k) ? 'none' : 'ok', sp:0, br:''};
+  return Object.assign(d, (P.inv||{})[k]||{});
+}
+const invName = it => it.nm || SKP[it.k].nm;
+/* in use (this past week), starting within three weeks, or not in use */
+function invNeed(k){
+  if (['wash','moi','spf','lip'].includes(k)) return {use:true};
+  if (k==='bpo' && skStage()>1) return {use:true, spot:true};
+  const t = today(), uses = d => { const x = skDay(d); return x.am===k || x.pm===k; };
+  for (let i = 0; i<7; i++) if (uses(addDays(t,-i))) return {use:true};
+  for (let i = 1; i<=21; i++){ const d = addDays(t,i); if (uses(d)) return {from:d}; }
+  return null;
+}
 const skChecks = () => S.state.profile.skc || [];
 const skCheckDue = () => { const c = skChecks(), last = c[c.length-1], t = today(); if (last && last.d>=mondayOf(t)) return false; return parseD(t).getDay()===0 || !last || dayDiff(last.d, t)>=7; };
 function skSuggest(){
@@ -2062,6 +2104,25 @@ function renderSkin(){
     <div class="ph"><span class="k">Timeline</span><span class="aside">${stn===1 ? `Week ${Math.max(1, Math.floor(n/7)+1)}` : `Stage ${stn}`}</span></div>
     ${MI.map(mm=>{ const d = addDays(SK_START,mm.at); return `<div class="ml${d<=t?' past':''}${mm===next?' next':''}"><span class="md">${niceDate(d)}</span><span class="mt">${mm.t}</span></div>`; }).join('')}
     <div class="ml derm"><span class="md">${P.derm ? niceDate(P.derm) : 'Now'}</span><span class="mt">Dermatologist: adapalene, scar check<button class="chip${P.derm?' on':''}" data-act="derm" aria-pressed="${!!P.derm}">${P.derm ? 'Booked ✓' : 'Mark booked'}</button></span></div>`;
+  /* inventory */
+  const buy = [], invRow = it => {
+    const v = invOf(it.k), need = invNeed(it.k), nm = invName(it);
+    const short = need && (v.o==='none' || v.o==='low') && v.sp===0;
+    if (short) buy.push(nm + (need.from ? ` (by ${niceDate(need.from)})` : ''));
+    const tag = !need ? `<span class="sk-st">${it.k==='vitc' ? 'Stage 2' : 'Not in use'}</span>` : need.from ? `<span class="sk-st">From ${niceDate(need.from)}</span>` : `<span class="sk-st on">${need.spot ? 'New pimples' : 'In use'}</span>`;
+    return `<div class="inv${short?' short':''}">
+      <div class="inv-h"><span class="gd-n">${SK_COL[it.k] ? `<i class="skd on" style="--c:${SK_COL[it.k]}"></i>` : '<i class="skd on" style="--c:var(--faint)"></i>'}${nm}</span>${tag}</div>
+      <input class="inv-br" data-k="${it.k}" value="${(v.br || it.br || SKP[it.k]?.br || '').replace(/"/g,'&quot;')}" placeholder="Which one? (brand)" aria-label="${nm} brand" autocomplete="off">
+      <div class="inv-c"><span class="lab">Open</span><div class="invseg">${INV_O.map(([o,l])=>`<button data-act="invo" data-k="${it.k}" data-v="${o}" aria-pressed="${v.o===o}">${l}</button>`).join('')}</div>
+        <span class="lab">Spares</span><span class="ctl"><button class="sq" data-act="invsp" data-k="${it.k}" data-n="-1" aria-label="One fewer spare ${nm}">−</button><b class="mono">${v.sp}</b><button class="sq" data-act="invsp" data-k="${it.k}" data-n="1" aria-label="One more spare ${nm}">+</button></span></div>
+    </div>`;
+  };
+  const rowsBasics = INV.filter(i=>i.grp===0).map(invRow).join(''), rowsTreat = INV.filter(i=>i.grp===1).map(invRow).join('');
+  $('skInv').innerHTML = `
+    <div class="ph"><span class="k">Inventory</span><span class="aside">${buy.length ? `${buy.length} to buy` : 'Stocked'}</span></div>
+    ${buy.length ? `<div class="sk-box buy"><span class="k">To buy</span>${buy.join(' · ')}</div>` : ''}
+    <div class="k" style="margin:14px 0 2px">Daily basics</div>${rowsBasics}
+    <div class="k" style="margin:16px 0 2px">Treatments</div>${rowsTreat}`;
   /* reactions */
   $('skReact').innerHTML = `
     <div class="ph"><span class="k">If something feels off</span></div>
@@ -2297,6 +2358,12 @@ document.addEventListener('click', ev=>{
       p.at = Date.now(); markDirty('state'); break;
     }
     case 'skstage': { const p = S.state.profile, n = Number(b.dataset.n); if (n===skStage()) return; p.skHist = (p.skHist||[]).filter(x=>x.d!==today()).concat([{d:today(), n}]); p.at = Date.now(); markDirty('state'); toast(`Stage ${n} · ${SK_STAGES[n].nm}`); break; }
+    case 'invo': {
+      const p = S.state.profile, k = b.dataset.k, v = invOf(k), o = b.dataset.v;
+      if (o==='ok' && v.o!=='ok' && v.sp>0){ v.sp--; toast(`Opened a spare ${invName(INV.find(i=>i.k===k)).toLowerCase()}. ${v.sp} left.`); }
+      v.o = o; p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); break;
+    }
+    case 'invsp': { const p = S.state.profile, k = b.dataset.k, v = invOf(k); v.sp = Math.max(0, Math.min(20, v.sp + Number(b.dataset.n))); p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); break; }
     case 'ck': ck[b.dataset.k] = b.dataset.v; render(); return;
     case 'cksave': {
       if (!ck.f || ck.n===undefined || ck.i===undefined) return;
@@ -2345,12 +2412,13 @@ document.addEventListener('input', ev=>{
   }
 });
 document.addEventListener('keydown', ev=>{
-  if (ev.key==='Enter' && (ev.target.classList.contains('w-in') || ev.target.id==='bwIn')) ev.target.blur();
+  if (ev.key==='Enter' && (ev.target.classList.contains('w-in') || ev.target.classList.contains('inv-br') || ev.target.id==='bwIn')) ev.target.blur();
   if (ev.key==='Escape' && !$('ghModal').hidden){ $('ghModal').hidden = true; return; }
   if (ev.key==='Escape' && paramsOpen) setParams(false);
 });
 document.addEventListener('change', ev=>{
   const el = ev.target;
+  if (el.classList && el.classList.contains('inv-br')){ const p = S.state.profile, k = el.dataset.k, v = invOf(k); v.br = String(el.value).trim().slice(0,60); p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); return; }
   if (el.id==='bwIn'){
     const v = parseFloat(String(el.value).replace(',', '.'));
     if (isFinite(v) && v>=30 && v<=200) setBody(v); else toast('Enter kg, like 60.5');
