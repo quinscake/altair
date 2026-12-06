@@ -425,6 +425,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .inv-ph.easy b{color:var(--dim)}
 .sk-box.buy{border:1px solid color-mix(in srgb,var(--hold) 40%,transparent)}
 .sk-box.buy .k{color:var(--hold)}
+.fly-top{margin-bottom:6px}
+.fly-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.fly-r:first-of-type{border-top:0}
+.fly-r small{display:block;color:var(--dim);font-size:11.5px}
+.fly-r.got span{opacity:.55}
+.fly-r .chip{white-space:nowrap;flex:none}
+.inv-fly{padding-left:15px;margin-top:2px;font-size:11.5px;color:var(--hold)}
+.inv-fly b{font-weight:600}
+.inv-fly.got{color:var(--dim)}
 
 /* levels */
 .prose{font-size:13.5px;line-height:1.5;margin:0;max-width:70ch}
@@ -897,6 +906,15 @@ const INV_PH = {
   ret:{l:'spotty', t:'Watsons lists it but it was out of stock online. Bring one spare'},
   sal:{l:'spotty', t:'Online only (Zalora). One bottle lasts a long time at once a week'},
 };
+/* before the move home (Dec 2026): what to buy in Taiwan. k = inventory row it belongs to; Next = the lined-up replacement */
+const FLY = [
+  {id:'aza', k:'aza', nm:'Anua Azelaic Acid 10 + Hyaluron', n:'5', why:'Hardest to find; you use it every morning'},
+  {id:'spf', k:'spf', nm:'Skin Aqua Super Moisture UV Gel', n:'5', why:'PH sells a different Skin Aqua'},
+  {id:'anret', k:'ret', next:1, nm:'Anua Nano Retinol 0.3% + Niacin', n:'2', why:'For later; retinol loses strength over time'},
+  {id:'nia', k:'nia', nm:'Anua Niacinamide 10% + TXA 3%', n:'1–2', why:'Watsons PH has it, so no need to stock up'},
+];
+const flyGot = id => !!(S.state.profile.fly||{})[id];
+const flyLeft = () => FLY.filter(f=>!flyGot(f.id));
 const PH_NM = {easy:'Easy in PH', spotty:'Spotty in PH', hard:'Hard to find in PH'};
 const NEXT_PH = {wash:'Easy in PH: Watsons, Mercury', ret:'Hard to find in PH: no store found. Buy before you fly'};
 function invOf(k){
@@ -2066,15 +2084,18 @@ function renderSkin(){
     return `<div class="inv${short?' short':''}">
       <div class="inv-h"><span class="gd-n">${SK_COL[it.k] ? `<i class="skd on" style="--c:${SK_COL[it.k]}"></i>` : '<i class="skd on" style="--c:var(--faint)"></i>'}${nm}</span>${tag}</div>
       <input class="inv-br" data-k="${it.k}" value="${(v.br || it.br || SKP[it.k]?.br || '').replace(/"/g,'&quot;')}" placeholder="Which one? (brand)" aria-label="${nm} brand" autocomplete="off">
+      ${FLY.filter(f=>f.k===it.k && !f.next).map(f=>`<div class="inv-fly${flyGot(f.id)?' got':''}"><b>Before you fly</b> · ${flyGot(f.id) ? 'Bought ✓' : `buy ${f.n}`}</div>`).join('')}
       ${INV_PH[it.k] ? `<div class="inv-ph ${INV_PH[it.k].l}"><b>${PH_NM[INV_PH[it.k].l]}</b> · ${INV_PH[it.k].t}</div>` : ''}
-      ${nx ? `<div class="inv-nx"><b>Next:</b> ${nx.br}<span>${nx.when}</span>${NEXT_PH[it.k] ? `<span class="inv-ph ${nx.ph||'easy'}" style="padding:0">${NEXT_PH[it.k]}</span>` : ''}</div>` : ''}
+      ${nx ? `<div class="inv-nx"><b>Next:</b> ${nx.br}<span>${nx.when}</span>${NEXT_PH[it.k] ? `<span class="inv-ph ${nx.ph||'easy'}" style="padding:0">${NEXT_PH[it.k]}</span>` : ''}${FLY.filter(f=>f.k===it.k && f.next).map(f=>`<span class="inv-fly${flyGot(f.id)?' got':''}" style="padding:0"><b>Before you fly</b> · ${flyGot(f.id) ? 'Bought ✓' : `buy ${f.n}`}</span>`).join('')}</div>` : ''}
       <div class="inv-c"><span class="lab">Open</span><div class="invseg">${INV_O.map(([o,l])=>`<button data-act="invo" data-k="${it.k}" data-v="${o}" aria-pressed="${v.o===o}">${l}</button>`).join('')}</div>
         <span class="lab">Spares</span><span class="ctl"><button class="sq" data-act="invsp" data-k="${it.k}" data-n="-1" aria-label="One fewer spare ${nm}">−</button><b class="mono">${v.sp}</b><button class="sq" data-act="invsp" data-k="${it.k}" data-n="1" aria-label="One more spare ${nm}">+</button></span></div>
     </div>`;
   };
   const rowsBasics = INV.filter(i=>i.grp===0).map(invRow).join(''), rowsTreat = INV.filter(i=>i.grp===1).map(invRow).join(''), rowsVit = INV.filter(i=>i.grp===2).map(invRow).join('');
-  $('skInv').innerHTML = qh('Inventory', buy.length ? `<span class="c-hold">${buy.length} to buy</span>` : 'Stocked') +
-    `<div class="k sub" style="margin:4px 0 2px">Daily basics</div>${rowsBasics}
+  const flyBox = `<div class="sk-box buy fly"><span class="k">Before you fly · buy in Taiwan</span>${FLY.map(f=>`<div class="fly-r${flyGot(f.id)?' got':''}"><span><b>${f.n} ×</b> ${f.nm}<small>${f.why}</small></span><button class="chip${flyGot(f.id)?' on':''}" data-act="fly" data-k="${f.id}" aria-pressed="${flyGot(f.id)}">${flyGot(f.id) ? 'Bought ✓' : 'Got it'}</button></div>`).join('')}
+    <p class="small muted" style="margin:8px 0 0">Check expiry dates. Pack them in your checked bag (100 ml carry-on limit). About 1 kg of product keeps you inside the customs allowance. Add spares with + below once bought.</p></div>`;
+  $('skInv').innerHTML = qh('Inventory', (buy.length + flyLeft().length) ? `<span class="c-hold">${buy.length + flyLeft().length} to buy</span>` : 'Stocked') + flyBox +
+    `<div class="k sub" style="margin:14px 0 2px">Daily basics</div>${rowsBasics}
     <div class="k sub" style="margin:16px 0 2px">Treatments</div>${rowsTreat}
     <div class="k sub" style="margin:16px 0 2px">Vitamins</div>${rowsVit}`;
   /* today */
@@ -2083,7 +2104,7 @@ function renderSkin(){
     <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Stage ${stn} · ${ST.nm}`}</span></div>
     <ul class="list day-list">${skRows()}${dayRow('vitall', vitCount()===3, 'Vitamins', VITS.map(v=>v.nm).join(' · '))}</ul>
     ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
-    ${buy.length ? `<div class="sk-box buy"><span class="k">To buy</span>${buy.join(' · ')}</div>` : ''}
+    ${buy.length || flyLeft().length ? `<div class="sk-box buy"><span class="k">To buy</span>${flyLeft().length ? `<div class="fly-top"><b>Before you fly:</b> ${flyLeft().map(f=>`${f.n} × ${f.nm}`).join(' · ')}</div>` : ''}${buy.join(' · ')}</div>` : ''}
     ${rep
       ? `<div class="sk-box rep"><b>Repair mode since ${niceDate(rep)}.</b> Cleanser and moisturizer only until your skin is calm. Ending it brings products back in steps: mornings first, then the nights, retinol last.<button class="chip" data-act="skrep">Skin is calm · end repair mode</button></div>`
       : `${next ? `<div class="sk-box"><span class="k">Next · ${niceDate(addDays(SK_START,next.at))}</span>${next.t}</div>` : ''}
@@ -2369,6 +2390,7 @@ document.addEventListener('click', ev=>{
       const p = S.state.profile; p.skc = skChecks().filter(x=>x.d!==today()).concat([{d:today(), f:ck.f, n:Number(ck.n), i:ck.i==='1'?1:0}]).slice(-60);
       ck = {}; p.at = Date.now(); markDirty('state'); toast('Check-in saved.'); break;
     }
+    case 'fly': { const p = S.state.profile, k = b.dataset.k; p.fly = Object.assign({}, p.fly||{}); if (p.fly[k]) delete p.fly[k]; else { p.fly[k] = today(); toast('Bought. Add the spares with + in Inventory.'); } p.at = Date.now(); markDirty('state'); break; }
     case 'derm': { const p = S.state.profile; p.derm = p.derm ? null : today(); p.at = Date.now(); markDirty('state'); break; }
     case 'vitall': { const on = vitCount()!==3; for (const v of VITS) t.vit[v.k] = on; t.vat = Date.now(); markDirty('state'); break; }
     case 'gym': { gymOpen = !gymOpenNow(); renderMission(); return; }
