@@ -211,9 +211,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 /* home: week line and the gym card */
 .weekline{margin:-4px 4px 0;font-size:13px;color:var(--dim)}
 .gym-tg{font-size:13px;font-weight:600;color:var(--dim);padding:10px 0 10px 16px;margin:-10px 0}
-.gym-tg[hidden],.gym-go[hidden],#gymBody[hidden]{display:none}
+.gym-tg[hidden],#gymGo[hidden],#gymBody[hidden]{display:none}
 .gym-go{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:14px 16px;border-radius:14px;background:var(--hull-2);text-align:left}
-.gym-go:active{background:var(--line)}
+button.gym-go:active{background:var(--line)}
+/* not started yet: the three types are the start buttons (Quick, Regular, Full), so each session is a choice, not always Full */
+.gg-pick{align-items:baseline}
+.gg-then{grid-column:2;grid-row:1;font-size:13px;color:var(--dim)}
+.gg-lens{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.gg-lens button{display:grid;justify-items:center;gap:1px;padding:10px 4px 9px;border-radius:12px;border:1px solid color-mix(in srgb,var(--red) 55%,var(--line));background:color-mix(in srgb,var(--red) 13%,var(--hull));font-size:15px;font-weight:700;line-height:1.25}
+.gg-lens button small{font-size:12px;font-weight:500;color:var(--dim)}
+.gg-lens button:active{background:var(--red);border-color:var(--red);color:#fff}
+.gg-lens button:active small{color:#fff}
 .gg-t{font-size:17px;font-weight:700}
 .gg-t em{font-style:normal;font-size:11px;font-weight:700;vertical-align:3px;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--hold);color:#1a1300}
 .gg-s{grid-column:1;font-size:13px;color:var(--dim)}
@@ -717,9 +725,10 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
     </div>
     <div class="panel" id="missionPanel">
       <div class="ph"><span class="k">Gym<i class="ko" lang="ko">훈련</i></span><button class="gym-tg" id="gymTg" data-act="gym"></button></div>
-      <button class="gym-go" id="gymGo" data-act="gym"></button>
+      <div id="gymGo"></div>
       <div id="gymBody">
         <div class="picker" id="picker"></div>
+        <div class="lens" id="lens" role="group" aria-label="Session type"></div>
         <ul class="list" id="list"></ul>
         <div class="tally" id="tally"><span id="tallyText"></span><div class="bar" style="width:38%"><span id="tallyBar" style="width:0%"></span></div></div>
       </div>
@@ -829,10 +838,6 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
     <div class="seg" id="runSeg"></div>
   </div>
   <div class="prm">
-    <div class="prm-h"><b>Gym session</b><span>how much of each list</span></div>
-    <div class="seg" id="lenSeg"></div>
-  </div>
-  <div class="prm">
     <div class="set-row">
       <div><b style="font-size:14px">Reset campaign</b><div class="small muted">Erase all logs.</div></div>
       <button class="danger" id="resetBtn" data-act="reset">Reset</button>
@@ -898,7 +903,7 @@ const EX = {
   crunch:{n:'Cable Crunch',g:'core',st:{kg:2.5,lb:5},b:[30,'lb']},
   twist:{n:'Cable Woodchop',g:'core',st:{kg:2.5,lb:5},b:[27.5,'lb'],tip:'Rotate from the torso.'},
 };
-/* t: 1 = Short (marked), 2 = Standard, 3 = Full */
+/* t: 1 = Quick (marked), 2 = Regular, 3 = Full */
 const MISSIONS = [
   {id:'push',name:'Push',code:'PU',sub:'Chest · shoulders · triceps',
    slots:[{id:'walk',t:1},{id:'incline',rx:'3 × 6–10',s:3,t:1},{id:'shoulder',rx:'3 × 8–10',s:3,t:2},{id:'chestpress',rx:'3 × 8–12',s:3,t:3},{id:'pecdeck',rx:'3 × 10–15',s:3,t:2},{id:'lateral',rx:'3 × 12–15',s:3,t:1},{id:'ohtri',rx:'3 × 10–12',s:3,t:1},{id:'triceps',rx:'2 × 12–15',s:2,t:3},{id:'crunch',rx:'3 × 10–15',s:3,t:3},{id:'cardio',t:3}]},
@@ -907,7 +912,7 @@ const MISSIONS = [
   {id:'legs',name:'Legs',code:'LG',sub:'Quads · hams · glutes · calves',
    slots:[{id:'walk',t:1},{id:'legpress',rx:'3 × 8–12',s:3,t:1},{id:'rdl',rx:'3 × 8–10',s:3,t:1},{id:'legcurl',rx:'3 × 10–12',s:3,t:1},{id:'hipthrust',rx:'3 × 8–12',s:3,t:3},{id:'legext',rx:'3 × 12–15',s:3,t:2},{id:'abd',rx:'2 × 15',s:2,t:3},{id:'add',rx:'2 × 15',s:2,t:3},{id:'calf',rx:'4 × 10–15',s:4,t:2},{id:'crunch',rx:'3 × 10–15',s:3,t:3},{id:'cardio',t:3}]},
 ];
-const LENS = [{v:1,nm:'Short'},{v:2,nm:'Standard'},{v:3,nm:'Full'}];
+const LENS = [{v:1,nm:'Quick'},{v:2,nm:'Regular'},{v:3,nm:'Full'}];   /* picked on the gym card each session (Dec 2026) */
 const OLD_M = {A:'push',B:'pull',C:'legs'};
 const GROUPS = ['push','pull','legs','core'];
 const GLABEL = {push:'Push',pull:'Pull',legs:'Legs',core:'Core'};
@@ -1140,7 +1145,7 @@ function estMinutes(m, len){
   return Math.round(min/5)*5;
 }
 function liftsDone(t=T()){ return Object.entries(t.ex).filter(([id,e])=>e && e.done && EX[id] && !EX[id].nw).length; }
-/* a session = 3+ lifts of one group. Two groups in a day = two sessions (e.g. Standard Push + Short Pull) */
+/* a session = 3+ lifts of one group. Two groups in a day = two sessions (e.g. Regular Push + Quick Pull) */
 function missionLifts(t, mid){ return missionOf(mid).slots.filter(s => !EX[s.id].nw && t.ex[s.id] && t.ex[s.id].done); }
 function doneLen(t, mid){ const sl = missionLifts(t, mid); return sl.length ? Math.max(...sl.map(s=>s.t)) : 0; }
 function missionsDone(t=T()){
@@ -1348,6 +1353,7 @@ function rollover(){
   for (const d of Object.keys(S.history.days)) if (d<cutoff) delete S.history.days[d];
   S.state.today = freshToday(t, 'push', S.state.profile.len);
   S.state.today.m = recommended();
+  gymOpen = null;   /* a new day starts back at the Quick / Regular / Full choice */
   return true;
 }
 
@@ -2029,7 +2035,7 @@ function alertMsg(){
   if (!T().run.d && rneed>0 && rneed>=dl) return {k:'hold', t: rneed===1 ? `One run left to make ${runMin()} this week. Today works.` : `${rneed} runs left, ${dl} days. Run today.`};
   if (ds>=14) return {k:'hold', t:`${ds} days since your last session. Weights start a little lighter today, so ease back in.`};
   if (P.allResting) return {k:'hold', t:'Push, Pull and Legs are in cooldown. Rest day.'};
-  if (ds>=7) return {k:'hold', t:`${ds} days off. Do a Short session today.`};
+  if (ds>=7) return {k:'hold', t:`${ds} days off. Do a Quick session today.`};
   if (ds>=4) return {k:'hold', t:`${ds} days since last session. Go soon.`};
   if ((dow===0 || dow===6) && wc<target) return {k:'hold', t:`${wc}/${target} this week. Go today.`};
   if (wc>=target) return {k:'go', t:`Week target hit (${wc}/${target}).`};
@@ -2058,14 +2064,19 @@ function renderMission(){
   const P = plan(), t = T(), g = P.next;
   if (t.m!==g){ t.m = g; const L = (t.lm||{})[g]; if (L) t.len = L; markDirty('state'); }
   const m = missionOf(g), open = gymOpenNow(), doneT = P.doneToday.includes(g), after = ORDER[(ORDER.indexOf(g)+1)%3];
+  const items = missionItems(m, t.len), doneN = items.filter(id=>t.ex[id] && t.ex[id].done).length;
+  const started = doneT || missionItems(m, 3).some(id=>t.ex[id] && t.ex[id].done), est = v => fmtMin(estMinutes(m, v));
   $('gymBody').hidden = !open; $('gymGo').hidden = open; $('gymTg').hidden = !open; $('gymTg').textContent = 'Hide';
-  $('gymGo').innerHTML = `<span class="gg-t">${m.name}${doneT ? ' <em>Done</em>' : ''}</span><span class="gg-s">${LENS.find(l=>l.v===t.len).nm} · ${fmtMin(estMinutes(m,t.len))} · then ${missionOf(after).name}</span><span class="gg-go">${doneT ? 'Open' : 'Start'}</span>`;
+  /* not started: Quick, Regular and Full are the start buttons, so you choose how much each time. Started or done: one tap back in */
+  $('gymGo').innerHTML = started
+    ? `<button class="gym-go" data-act="gym"><span class="gg-t">${m.name}${doneT ? ' <em>Done</em>' : ''}</span><span class="gg-s">${LENS.find(l=>l.v===t.len).nm} · ${doneT ? est(t.len) : `${doneN}/${items.length} done`} · then ${missionOf(after).name}</span><span class="gg-go">${doneT ? 'Open' : 'Continue'}</span></button>`
+    : `<div class="gym-go gg-pick"><span class="gg-t">${m.name}</span><span class="gg-then">then ${missionOf(after).name}</span><div class="gg-lens" role="group" aria-label="Start ${m.name}: how much today">${LENS.map(l=>`<button data-act="gymlen" data-v="${l.v}" aria-label="Start ${l.nm}, about ${estMinutes(m,l.v)} minutes">${l.nm}<small>${est(l.v)}</small></button>`).join('')}</div></div>`;
   $('picker').innerHTML = [g, after, ORDER[(ORDER.indexOf(g)+2)%3]].map((x, i) => `<div class="pick${i===0 ? ' on' : ''}"${i===0 ? ' aria-current="step"' : ''}><span class="L">${missionOf(x).name}</span><span class="nm">${i===0 ? (doneT ? 'Done today' : 'Today') : i===1 ? 'Next' : 'After that'}</span></div>`).join('');   /* the order from today, locked */
-  const items = missionItems(m, t.len);
+  $('lens').innerHTML = LENS.map(l=>`<button data-act="len" data-v="${l.v}" aria-pressed="${t.len===l.v}">${l.nm}<small>${est(l.v)}</small></button>`).join('');   /* change mid-session: Quick → Regular adds lifts */
   $('list').innerHTML = items.map(id=>{
     const e = EX[id], r = rowState(id), pri = isPri(m,id), done = !!r.done;
     const rx = id==='walk' ? (t.len===3 ? '10 min' : '5 min') : e.nw ? e.rx : slotSpec(t.m,id).rx;
-    const main = `<div class="ex-main"><div class="ex-name"><span>${pri?'<span class="pri" aria-label="in Short" style="margin-right:7px;vertical-align:2px"></span>':''}${e.n}</span>${e.nw?'':splitTag(id,false)}</div><div class="ex-sub" id="meta-${id}">${e.nw ? `<span>${rx}</span>` : metaHtml(id)}</div></div>`;
+    const main = `<div class="ex-main"><div class="ex-name"><span>${pri?'<span class="pri" aria-label="in Quick" style="margin-right:7px;vertical-align:2px"></span>':''}${e.n}</span>${e.nw?'':splitTag(id,false)}</div><div class="ex-sub" id="meta-${id}">${e.nw ? `<span>${rx}</span>` : metaHtml(id)}</div></div>`;
     const ctl = e.nw ? '' : `<div class="ex-ctl">
         <div class="stepper">
           <button data-act="step" data-id="${id}" data-dir="-1" aria-label="Lower ${e.n} weight">−</button>
@@ -2077,7 +2088,6 @@ function renderMission(){
       </div>`;
     return `<li class="ex${done?' done':''}"><button class="chk" data-act="check" data-id="${id}" aria-pressed="${done}" aria-label="Mark ${e.n} done">${CHECK}</button>${main}${ctl}</li>`;
   }).join('');
-  const doneN = items.filter(id=>t.ex[id] && t.ex[id].done).length;
   $('tallyText').textContent = `${doneN}/${items.length} done`;
   $('tallyBar').style.width = `${Math.round(doneN/items.length*100)}%`;
 }
@@ -2125,9 +2135,6 @@ function renderParams(skipInput){
   const rs = $('runSeg');
   if (!rs.children.length) rs.innerHTML = [1,2,3].map(n=>`<button data-act="runs" data-n="${n}">${n} run${n>1?'s':''}</button>`).join('');
   for (const x of rs.children) x.setAttribute('aria-pressed', runMin()===Number(x.dataset.n));
-  const ls = $('lenSeg');
-  if (!ls.children.length) ls.innerHTML = LENS.map(l=>`<button data-act="len" data-v="${l.v}">${l.nm}</button>`).join('');
-  for (const x of ls.children) x.setAttribute('aria-pressed', T().len===Number(x.dataset.v));
   if (paramsOpen) renderBodyChart();
 }
 
@@ -2139,11 +2146,11 @@ function renderProgram(){
       const rows = m.slots.filter(sl=>!EX[sl.id].nw).map(sl=>{
         const id = sl.id, a = S.lifts.x[id]||[], cur = a[a.length-1], sg = suggest(id, true);
         const nx = cur && sg && sg.why!=='hold' && !(sg.w===cur.w && sg.u===cur.u) ? ` → <b>${fmt(sg.w)} ${sg.u}</b>` : '';
-        return `<div class="pl-r"><span class="pl-n">${sl.t===1?'<span class="pri" aria-label="in Short"></span>':''}${EX[id].n}</span><span class="pl-w">${cur ? `${fmt(cur.w)} ${cur.u}` : '—'}${nx}</span></div>`;
+        return `<div class="pl-r"><span class="pl-n">${sl.t===1?'<span class="pri" aria-label="in Quick"></span>':''}${EX[id].n}</span><span class="pl-w">${cur ? `${fmt(cur.w)} ${cur.u}` : '—'}${nx}</span></div>`;
       }).join('');
       return `<div class="pl-g"><div class="pl-h">${m.name}${m.id===rec ? '<span class="trend t-next">Next</span>' : ''}</div>${rows}</div>`;
     }).join('')}
-    <p class="small muted" style="margin:14px 0 0">Groups go in a fixed order, Push → Pull → Legs, picking up after your last session. Tap <b>Top</b> when every set hits the top reps; it goes heavier next time. <span class="pri"></span> = in Short.</p></div>`;
+    <p class="small muted" style="margin:14px 0 0">Groups go in a fixed order, Push → Pull → Legs, picking up after your last session. Tap <b>Top</b> when every set hits the top reps; it goes heavier next time. <span class="pri"></span> = in Quick.</p></div>`;
 }
 
 /* ---------- SKIN ---------- */
@@ -2495,9 +2502,10 @@ document.addEventListener('click', ev=>{
     case 'ghimport': Gh.importText($('ghPasteTxt').value); return;
     case 'params': setParams(!paramsOpen); return;
     case 'params-close': setParams(false); return;
-    case 'len': {
+    case 'gymlen': gymOpen = true;   /* Quick, Regular or Full tapped on the closed gym card: that session starts */
+    /* falls through */
+    case 'len': {   /* today only: the card asks again each session, so there's no default to carry over */
       t.len = Number(b.dataset.v); t.lm = Object.assign({}, t.lm, {[t.m]: t.len}); t.mat = Date.now();
-      if (!missionsDone().some(x=>x!==t.m)){ S.state.profile.len = t.len; S.state.profile.at = Date.now(); }   /* a short second session doesn't change your default */
       markDirty('state'); break;
     }
     case 'check': {
