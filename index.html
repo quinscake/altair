@@ -169,7 +169,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .ready{display:flex;align-items:baseline;gap:8px}
 .score{font-family:var(--f-mono);font-size:26px;font-weight:600;line-height:1}
 .score small{font-size:13px;color:var(--dim);font-weight:500}
-.hero-r{display:flex;align-items:center;gap:8px;min-width:0}
 .stat-chip{font-family:var(--f-display);font-size:11px;padding:6px 9px 5px;border-radius:3px;border:1px solid var(--stat);color:var(--stat);background:color-mix(in srgb,var(--stat) 10%,transparent);white-space:nowrap}
 .rank{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;flex-shrink:0}
 .scan{position:relative;aspect-ratio:1.1;border-radius:18px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,rgba(42,58,122,.30),transparent 70%),linear-gradient(180deg,#111737,#0A0E22)}
@@ -194,7 +193,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .rank-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}
 .rank-sub{font-family:var(--f-mono);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
-.s-go{color:var(--go)}.s-hold{color:var(--hold)}.s-nogo{color:var(--nogo)}.s-pend{color:var(--faint)}
+.s-go{color:var(--go)}.s-hold{color:var(--hold)}.s-nogo{color:var(--nogo)}
 
 /* alert */
 .alert{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--hull);font-size:14px}
@@ -230,24 +229,10 @@ button.gym-go:active{background:var(--line)}
 /* session */
 .picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:6px}
 .pick{position:relative;text-align:left;min-height:58px;padding:10px 10px 9px;border-radius:var(--r);border:1px solid var(--line);background:var(--hull-2);display:grid;gap:3px}
-.pick:hover{border-color:var(--faint)}
 .pick .L{font-size:14px;font-weight:600}
 .pick .nm{font-size:11px;line-height:1.25;color:var(--dim)}
-.pick .rec{position:absolute;top:-7px;right:6px;font-family:var(--f-display);font-size:11px;color:#fff;background:var(--red);border-radius:2px;padding:3px 5px 2px}
-.pick[aria-pressed="true"],.pick.on{border-color:var(--blue-hi);background:var(--blue)}
-.pick[aria-pressed="true"] .nm,.pick.on .nm{color:#CFE7E6}
-div.pick:hover{border-color:var(--line)}
-div.pick.on:hover{border-color:var(--blue-hi)}
-.pick[aria-disabled="true"]{opacity:.42;cursor:not-allowed}
-.pick[aria-disabled="true"]:hover{border-color:var(--line)}
-.pick .rec.due{background:var(--hold);color:#1a1300}
-.pick .rec.done{background:var(--go);color:#03140c}
-.lens[hidden],.tally[hidden]{display:none}
-.cool{display:grid;gap:8px;padding:12px;margin-top:4px;border:1px dashed var(--line);border-radius:var(--r);list-style:none}
-.cool b{font-size:14px}
-.cool p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.45}
-.cool-r{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;padding-top:6px;border-top:1px solid var(--line)}
-.cool-r span:last-child{color:var(--hold)}
+.pick.on{border-color:var(--blue-hi);background:var(--blue)}
+.pick.on .nm{color:#CFE7E6}
 .lens{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .lens button{padding:10px 4px;font-size:13px;font-weight:600;color:var(--dim);display:grid;line-height:1.25;border-left:1px solid var(--line)}
 .lens button:first-child{border-left:0}
@@ -286,20 +271,10 @@ div.pick.on:hover{border-color:var(--blue-hi)}
 .bar{height:4px;background:var(--line);overflow:hidden}
 .bar span{display:block;height:100%;background:var(--red);transition:width .5s}
 
-/* fuel */
-.big{font-family:var(--f-mono);font-size:28px;font-weight:600;line-height:1}
-.big small{font-size:14px;color:var(--dim);font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+/* chips */
 .chip{position:relative;min-height:36px;padding:0 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--hull-2);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .chip:hover{border-color:var(--faint)}
-.chip .g{font-family:var(--f-mono);font-size:11px;color:var(--dim);font-weight:500}
-.chip .cnt{font-family:var(--f-mono);font-size:10.5px;font-weight:600;color:#fff;background:var(--red);border-radius:2px;padding:1px 5px}
 .chip:active{background:var(--line)}
-.chip.ghost{background:transparent;color:var(--dim)}
-.food-h{margin:12px 0 7px}
-.fuel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
-.fuel .bar{margin-bottom:4px}
-.fuel.hit .bar span{background:var(--go)}
 
 
 /* daily checks: skin, run, protein, vitamins */
@@ -322,8 +297,7 @@ div.pick.on:hover{border-color:var(--blue-hi)}
 .ex.dchk.done .chk{background:var(--go);border-color:var(--go)}
 .ex.dchk.done .chk svg{stroke:var(--space)}
 
-/* plan: skin week, product guide, run week */
-.plan2{display:grid;gap:12px}
+/* product guide */
 .gd{padding:9px 0 9px 10px;border-top:1px solid var(--line);border-left:2px solid transparent}
 .ph + .gd{border-top:0}
 .gd.now{border-left-color:var(--blue-hi);background:linear-gradient(90deg,color-mix(in srgb,var(--blue-hi) 8%,transparent),transparent 70%)}
@@ -333,13 +307,8 @@ div.pick.on:hover{border-color:var(--blue-hi)}
 .gd-n small{font-family:var(--f-mono);font-weight:400;font-size:10.5px;color:var(--dim);margin-left:4px}
 .gd-u{font-size:12.5px;margin-top:2px}
 .gd-u span{color:var(--dim)}
-.rdots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.rd{height:30px;display:grid;place-items:center;border-radius:4px;border:1px solid var(--line);font-family:var(--f-mono);font-size:11px;color:var(--faint)}
-.rd.on{background:var(--c-run);border-color:var(--c-run);color:var(--ink)}
-.rd.now{box-shadow:0 0 0 1.5px var(--blue-hi)}
 
 /* skin tab */
-.skin-grid,.sk-col{display:grid;gap:12px;align-content:start}
 .sk-box{margin-top:12px;padding:11px 12px;border-radius:var(--r);background:var(--hull-2);font-size:13px;line-height:1.45}
 .sk-box .k{display:block;margin-bottom:4px;color:var(--blue-hi)}
 .sk-box.rep{border:1px solid color-mix(in srgb,var(--hold) 45%,transparent)}
@@ -447,23 +416,11 @@ div.pick.on:hover{border-color:var(--blue-hi)}
 .inv-fly b{font-weight:600}
 .inv-fly.got{color:var(--dim)}
 
-/* levels */
+/* Plan */
 .prose{font-size:13.5px;line-height:1.5;margin:0;max-width:70ch}
 .prose + .prose{margin-top:6px}
-.mhead{display:flex;align-items:center;gap:10px}
-.mhead .L{font-size:17px;font-weight:700}
-.mtimes{font-family:var(--f-mono);font-size:11px;color:var(--dim);margin:4px 0 6px}
-.lvl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:10px 0;border-top:1px solid var(--line)}
-.lvl .nm{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:7px}
-.lvl .cur{font-family:var(--f-mono);font-weight:600;font-size:14px;text-align:right;white-space:nowrap}
-.lvl .sub{font-family:var(--f-mono);font-size:11px;color:var(--dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.lvl .right{display:flex;gap:8px;align-items:center;justify-content:flex-end}
 .trend{font-family:var(--f-mono);font-size:10.5px;font-weight:600;padding:1px 5px;border-radius:2px;white-space:nowrap}
-.t-up{color:var(--go);background:color-mix(in srgb,var(--go) 12%,transparent)}
-.t-down{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
-.t-hold{color:var(--dim);background:var(--hull-2)}
 .t-next{color:#fff;background:var(--red)}
-.spark{width:80px;height:22px;display:block}
 #programList{display:grid;gap:12px}
 
 /* record */
@@ -492,7 +449,7 @@ div.pick.on:hover{border-color:var(--blue-hi)}
 .c.h{background:var(--c-habit)}
 .c.o{background:var(--c-log)}
 .c.r{background:var(--c-run)}
-.c.rx,.legend i.rxi{background-image:radial-gradient(circle,var(--ink) 0 1.6px,transparent 2.2px)}
+.c.rx{background-image:radial-gradient(circle,var(--ink) 0 1.6px,transparent 2.2px)}
 .c.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 .c.pre{background:var(--c-pre)}
 .c.today{box-shadow:0 0 0 1.5px var(--ink)}
@@ -508,14 +465,6 @@ div.pick.on:hover{border-color:var(--blue-hi)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-family:var(--f-mono);font-size:10.5px;color:var(--dim)}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:1px;vertical-align:-1px;margin-right:5px}
 .cell-info{margin-top:10px;font-size:12.5px;min-height:18px}
-.bal{display:grid;gap:9px}
-.bal-row{display:grid;grid-template-columns:44px 1fr 66px;gap:10px;align-items:center;font-size:12.5px}
-.bal-row .nm{font-weight:600}
-.bal-row .v{font-family:var(--f-mono);font-size:11px;color:var(--dim);text-align:right}
-.bal-track{position:relative;height:6px;background:var(--hull-2)}
-.bal-track span{position:absolute;left:0;top:0;bottom:0;background:var(--blue-hi)}
-.bal-track span.low{background:var(--hold)}
-.bal-track em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
 .chart{width:100%;height:auto;display:block}
 .chart text{font-family:var(--f-mono);font-size:10px;fill:var(--dim)}
 .set-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -915,14 +864,10 @@ const MISSIONS = [
 const LENS = [{v:1,nm:'Quick'},{v:2,nm:'Regular'},{v:3,nm:'Full'}];   /* picked on the gym card each session (Dec 2026) */
 const OLD_M = {A:'push',B:'pull',C:'legs'};
 const GROUPS = ['push','pull','legs','core'];
-const GLABEL = {push:'Push',pull:'Pull',legs:'Legs',core:'Core'};
-const TARGET_SHARE = (()=>{const g={push:0,pull:0,legs:0,core:0};let t=0;for(const m of MISSIONS)for(const sl of m.slots){const e=EX[sl.id];if(g[e.g]!==undefined){g[e.g]+=sl.s;t+=sl.s;}}for(const k in g)g[k]/=t;return g;})();
-const GROUP_MISSION = {push:'push',pull:'pull',legs:'legs',core:'legs'};
 const RANKS = [[0,'Astronaut Candidate'],[6,'Basic Training Graduate'],[16,'Mission Specialist'],[32,'Flight Engineer'],[56,'Pilot'],[90,'Mission Commander']];
 const VITS = [{k:'c',nm:'Vit C',hint:'Any time'},{k:'dha',nm:'DHA',hint:'With meal'},{k:'zn',nm:'Zinc',hint:'With food'}];
 /* protein: one tap a day, no counting */
 const PQ = [{k:'hit',nm:'Hit',s:'go'},{k:'close',nm:'Close',s:'hold'},{k:'miss',nm:'Missed',s:'nogo'}];
-const PQV = {hit:1, close:0.6, miss:0};
 /* skin: what each product is for (cleanser and moisturizer go on every morning and night) */
 const SKP = {
   nia:{nm:'Niacinamide', br:'Anua 10% + TXA 3%', use:'Dark marks, uneven tone and redness; strengthens the skin barrier', where:'Whole face'},
@@ -974,8 +919,6 @@ function skDay(d){
   if (P.skBack && d>=P.skBack){ const n = dayDiff(P.skBack, d); if (n<14) pm = 'off'; else if (n<28 && pm==='ret') pm = 'off'; }
   return {am, pm, amx: d>=NIA_START && niaHave() ? 'nia' : null};
 }
-const skAM = d => skDay(d||today()).am;
-const skPM = d => skDay(d).pm;
 /* Benzac starts with 2-hour contact, then wash off, for the first 3 uses (leaflet) */
 const bpoUses = () => Object.entries(S.history.days).filter(([d,r])=>d!==T().d && r && r.skp==='bpo' && (r.sk&2)).length;
 const skNote = (k, d) => k==='bpo' && d===T().d && bpoUses()<3 ? `2 h, then wash off · use ${bpoUses()+1} of 3` : k==='bpo' ? 'Overnight' : '';
@@ -1219,25 +1162,11 @@ function groupLast(){
   for (const [d,r] of Object.entries(S.history.days)){ if (!r || !r.c || d>=t) continue; for (const g of dayMissions(r)) if ((g in last) && (!last[g] || d>last[g])) last[g] = d; }
   return last;
 }
+/* today's group (locked order), the groups done today, and whether every group is still resting */
 function plan(){
-  const t = today(), last = groupLast(), sets = {push:0,pull:0,legs:0};
-  for (const [id, arr] of Object.entries(S.lifts.x)){
-    const g = EX[id] ? EX[id].g : null; if (!(g in sets) || !Array.isArray(arr)) continue;
-    for (const e of arr){ if (e && e.d!=='base' && e.d<t && dayDiff(e.d,t)<=14) sets[g] += (e.s||3); }
-  }
-  const tot = sets.push + sets.pull + sets.legs, ssum = TARGET_SHARE.push + TARGET_SHARE.pull + TARGET_SHARE.legs;
-  const info = {}; let anyHist = false;
-  for (const m of MISSIONS){
-    const g = m.id, d = last[g] ? dayDiff(last[g], t) : null;
-    if (d!==null) anyHist = true;
-    const exp = tot*TARGET_SHARE[g]/ssum;
-    const deficit = tot>=12 ? Math.max(-1, Math.min(1, (exp - sets[g])/Math.max(1,exp))) : 0;
-    info[g] = {g, d, resting: d!==null && d<REST_DAYS, readyOn: last[g] ? addDays(last[g], REST_DAYS) : t, deficit, sets:sets[g], score:(d===null ? 30 : Math.min(d,30)) + 4*deficit};
-  }
-  const done = missionsDone();
-  for (const g in info) info[g].today = done.includes(g);
-  const open = MISSIONS.map(m=>info[m.id]).filter(x=>!x.resting && !x.today);
-  return {next:lockedGroup(), info, allResting:!open.length && !done.length, doneToday:done};
+  const t = today(), last = groupLast(), done = missionsDone();
+  const resting = g => !!last[g] && dayDiff(last[g], t) < REST_DAYS;
+  return {next:lockedGroup(), allResting:!done.length && ORDER.every(resting), doneToday:done};
 }
 const recommended = () => lockedGroup();
 function todayHas(g){ return Object.entries(T().ex).some(([id,e]) => e && e.done && EX[id] && EX[id].g===g); }
@@ -1277,7 +1206,6 @@ function statusOf(r){
   return {k:'build', label:'Building'};
 }
 const STATC = {go:'var(--go)', build:'var(--blue-hi)', pre:'var(--blue-hi)', hold:'var(--hold)', nogo:'var(--red)'};
-const STATHEX = {go:0x86D9C1, build:0x93B5FF, pre:0x93B5FF, hold:0xF3C86E, nogo:0xEC6F63};
 
 /* muscle heat: recent sets warm a muscle; it cools over ~12 days */
 function muscleState(){
@@ -1385,7 +1313,13 @@ function mergeAI(R, L){
 }
 function mergeStates(remote, local){
   const R = normalize(clone(docsOf(remote))), L = normalize(clone(docsOf(local))), out = R;
-  if (stampOf(L.state.profile) > stampOf(R.state.profile)) out.state.profile = L.state.profile;
+  const [win, lose] = stampOf(L.state.profile) > stampOf(R.state.profile) ? [L.state.profile, R.state.profile] : [R.state.profile, L.state.profile];
+  out.state.profile = win;
+  /* settings follow the newer copy, but the logs kept in the profile (skin check-ins, stage moves) keep both copies' days; the newer copy wins a shared day */
+  for (const k of ['skc','skHist']){
+    const days = new Map([...(lose[k]||[]), ...(win[k]||[])].filter(x => x && x.d).map(x => [x.d, x]));
+    if (days.size) win[k] = [...days.values()].sort((a, b) => a.d < b.d ? -1 : 1);
+  }
   out.state.aib = mergeAI(R.state.aib, L.state.aib);
   for (const [d, r] of Object.entries(L.history.days)) if (richness(r) > richness(out.history.days[d])) out.history.days[d] = r;
   const bw = new Map(R.body.w.map(e => [e.d, e]));
@@ -1566,108 +1500,27 @@ const Gh = (() => {
   return {on, init, sync, schedule, touched, flush, fill, save, disconnect, importText, copyText, msg, reload, status:() => [state, reason]};
 })();
 
-/* ---------- persistence: private per-person docs, device cache as fallback ---------- */
-let db = null, uid = null, pending = 0, touchedBeforeSync = false, connected = false;
-const dirty = new Set(); let saveTimer = null; const chains = {};
-const pathOf = k => `data/users/${uid}/${k}`;
-let cloud = 'local';   /* sync with your Claude account (only inside the Claude app) */
-function setSync(m){ cloud = m; paintSync(); }
+/* ---------- persistence: every change is saved on this device, then GitHub sync (above) sends it to data.json ---------- */
 /* one status line in Settings + the dot on the settings button + a banner only when you need to act */
 function paintSync(){
-  let k, txt;
+  let k = 'local', txt = 'Saved on this device only';
   if (Gh.on()){
     const [st, why] = Gh.status();
     k = st;
     txt = {ok:'Synced to GitHub', busy:'Syncing…', wait:'Offline · saved here, will sync', fix:`Sync paused · ${why}`}[st] || 'Syncing…';
-  } else {
-    k = {cloud:'ok', syncing:'busy', error:'wait'}[cloud] || 'local';
-    txt = {cloud:'Synced to your Claude account', syncing:'Syncing…', error:'Offline · saved on this device'}[cloud] || 'Saved on this device only';
   }
   const el = $('syncLine'); if (el){ el.className = 'sync k-' + k; el.querySelector('span').textContent = txt; }
   const d = $('pdot'); if (d) d.className = 'dot k-' + k;
   /* a banner only when you need to act: sync paused, or this copy isn't syncing at all (a new home-screen icon starts with empty storage) */
   const bn = $('banner');
   if (bn){
-    const fix = Gh.on() && k==='fix', setup = !Gh.on() && cloud==='local';
+    const fix = Gh.on() && k==='fix', setup = !Gh.on();
     bn.hidden = !(fix || setup); bn.classList.toggle('info', setup);
     if (fix) bn.querySelector('span').textContent = `Sync paused: ${Gh.status()[1].toLowerCase()}. Tap to fix.`;
     else if (setup) bn.querySelector('span').textContent = 'This copy saves on this device only. Tap to connect GitHub sync.';
   }
 }
-function markDirty(...keys){
-  if (!connected) touchedBeforeSync = true;
-  keys.forEach(k=>dirty.add(k));
-  saveLocal();
-  clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700);
-  Gh.touched();
-}
-async function flush(){
-  if (!db || !uid) return;
-  const keys = [...dirty]; dirty.clear();
-  await Promise.all(keys.map(writeDoc));
-}
-function writeDoc(k){
-  pending++;
-  const run = async () => {
-    const body = clone(S[k]);
-    try { await db.doc(pathOf(k)).set(body); setSync('cloud'); }
-    catch(e){
-      if (e && e.code==='unavailable'){
-        await new Promise(r=>setTimeout(r, 600+Math.random()*900));
-        try { await db.doc(pathOf(k)).set(body); setSync('cloud'); return; } catch(e2){}
-      }
-      dirty.add(k); setSync('error');
-      if (e && e.code==='quota_exceeded') toast('Cloud storage full. Saved on this device.');
-    }
-  };
-  chains[k] = (chains[k] || Promise.resolve()).then(run).finally(()=>{ pending--; });
-  return chains[k];
-}
-async function connect(){
-  const c = window.claude;
-  if (!c || typeof c.use !== 'function'){ setSync('local'); return; }
-  setSync('syncing');
-  let d = null, user = null;
-  try { [d, user] = await Promise.all([c.use('db'), c.use('user')]); } catch(e){}
-  let id = null;
-  if (user) { try { id = await user.id(); } catch(e){} }
-  if (!d || !id){ setSync('local'); return; }
-  db = d; uid = id;
-  await pull(true);
-}
-async function pull(initial){
-  if (!db || !uid) return;
-  let res;
-  try {
-    res = await Promise.race([
-      Promise.all(DOCS.map(k=>db.doc(pathOf(k)).get())),
-      new Promise(r=>setTimeout(()=>r('timeout'), 10000)),
-    ]);
-  } catch(e){ setSync('error'); connected = true; return; }
-  if (res==='timeout'){ setSync('error'); connected = true; return; }
-  connected = true;
-  if (res.some(s=>s.exists)){
-    if (!initial && (pending>0 || dirty.size>0)) return;
-    const localToday = clone(T());
-    const next = {};
-    res.forEach((s,i)=>{ next[DOCS[i]] = s.exists ? clone(s.data()) : clone(S[DOCS[i]]); });
-    S = normalize(next);
-    if (initial && touchedBeforeSync && S.state.today.d===localToday.d){
-      const rt = S.state.today;
-      for (const [id,e] of Object.entries(localToday.ex)) { rt.ex[id] = e; if (EX[id]) syncLift(id); }
-      rt.p = Math.max(rt.p||0, localToday.p||0);
-      for (const k of ['c','dha','zn']) rt.vit[k] = rt.vit[k] || localToday.vit[k];
-      DOCS.forEach(k=>dirty.add(k));
-    }
-    if (rollover()) { dirty.add('state'); dirty.add('history'); }
-    lastCounted = null; lastFull = null;
-    saveLocal(); render(); setSync('cloud');
-    if (dirty.size) flush();
-  } else if (initial){
-    DOCS.forEach(k=>dirty.add(k));
-    await flush();
-  }
-}
+function markDirty(){ saveLocal(); Gh.touched(); }   /* callers name the parts they changed; the whole copy is saved and synced either way */
 
 /* ---------- cosmic tree ---------- */
 const Tree = (() => {
@@ -1700,8 +1553,7 @@ const Tree = (() => {
     grow(0.004,0.6, Math.PI*0.31, 0.44, 0.044, 1, 'legs', 0.1, 1);
     const L = [];
     B.forEach((br,i)=>{ if (br.depth<2) return; const n = br.depth===2 ? 1 : br.depth - 1;
-      for (let k=0;k<n;k++){ const rr = 0.015 + r()*(br.depth>=6 ? 0.095 : 0.06), a = r()*Math.PI*2, along = 0.55 + r()*0.45;
-        const bx = br.xm + (br.x2-br.xm)*along*2 - (br.x2-br.xm)*(2-2*along)*0, by = br.ym + (br.y2-br.ym)*along*2;
+      for (let k=0;k<n;k++){ const rr = 0.015 + r()*(br.depth>=6 ? 0.095 : 0.06), a = r()*Math.PI*2; r();   /* the r() keeps the seeded tree's shape (it fed a removed variable) */
         L.push({bi:i, g:br.g, x:(r()<0.6 ? br.x2 : (br.xm+br.x2)/2) + Math.cos(a)*rr, y:(r()<0.6 ? br.y2 : (br.ym+br.y2)/2) + Math.sin(a)*rr*0.85, s:0.6+r()*0.9, big:r()<0.12, tr:r(), red:r()<0.08, ph:r()*6.283, sp:0.5+r()*1.3}); } });
     const roots = []; for (let k=0;k<6;k++) roots.push({a:Math.PI*1.5 + (k-2.5)*0.36 + (r()-0.5)*0.15, len:0.07+r()*0.09});
     const fallen = []; for (let k=0;k<70;k++) fallen.push({x:(r()-0.5)*1.5, s:0.5+r()*0.7, tr:r(), dy:r()});
@@ -1849,7 +1701,7 @@ function setParams(open){
   if (open){ renderParams(); paintSync(); $('params').scrollTop = 0; }
   else if (document.activeElement && $('params').contains(document.activeElement)) document.activeElement.blur();
 }
-let recView = 'month', recMonth = null, recYear = null, hudBuilt = false;
+let recView = 'month', recMonth = null, recYear = null;
 
 function renderTree(r, st){
   const {H, last} = muscleState(), t = today(), n = missionTotal(), ds = daysSinceLast();
@@ -1895,25 +1747,11 @@ function renderHero(){
   lastCounted = ms; lastFull = full;
 }
 
-/* this week, from Monday (or from the day skin/run tracking began, if later) */
-function weekPast(){ const mon = mondayOf(today()), ns = S.state.profile.ns, t = today(), out = []; for (let d = ns>mon ? ns : mon; d<t; d = addDays(d,1)) out.push(d); return out; }
 const daysLeftInWeek = () => 7 - ((parseD(today()).getDay()+6)%7);   /* today included */
 function renderPoll(){   /* one quiet line under the alert */
   $('poll').textContent = `This week: gym ${weekCount()}/${S.state.profile.target} · runs ${runWeek()}/${runMin()}`;
 }
 
-function coolingGroup(){
-  const {last} = muscleState(), t = today();
-  const groups = [['push',['pecs','delts','triceps']],['pull',['lats','traps','biceps']],['legs',['quads','hams','calves']]];
-  let worst = null;
-  for (const [g,ms] of groups){
-    const d = ms.map(m=>last[m]).filter(Boolean).sort().pop();
-    if (!d) continue;
-    const days = dayDiff(d,t);
-    if (days>=10 && (!worst || days>worst.days)) worst = {g, days};
-  }
-  return worst;
-}
 const QUOTES = [
  ["That's one small step for man, one giant leap for mankind.","Neil Armstrong"],
  ["We choose to go to the Moon… not because they are easy, but because they are hard.","John F. Kennedy"],
@@ -2331,7 +2169,7 @@ function renderAI(){
   $('aiPlan').innerHTML = `<div class="ph"><span class="k">Months<i class="ko" lang="ko">계획</i></span><span class="aside">${T.max} Max · ${T.pro} Pro</span></div>${rows}
     <p class="ai-note">Tap Pro or Max for a month; tap it again to clear. ${priced ? `Pro ${money(A.plans.pro)} · Max ${money(A.plans.max)}` : '<b>Add the prices in Setup.</b>'}</p>`;
   const set = (lab, sub, f, v) => `<label class="ai-set"><span>${lab}${sub ? `<small>${sub}</small>` : ''}</span><input class="ai-in ai-set-in" data-f="${f}" inputmode="decimal" value="${v}" autocomplete="off"></label>`;
-  $('aiSetup').innerHTML = qh('Setup', 'pesos · saved as you go') +
+  if (!$('aiSetup').contains(document.activeElement)) $('aiSetup').innerHTML = qh('Setup', 'pesos · saved as you go') +   /* not while you're typing in it */
     set('Yearly budget', span, 'budget', A.budget || '') +
     set('Pro price', 'Per month', 'pro', A.plans.pro || '') +
     set('Max price', 'Per month', 'max', A.plans.max || '') +
@@ -2633,7 +2471,7 @@ document.addEventListener('change', ev=>{
     else if (f==='pro' || f==='max') A.plans[f] = Math.max(0, Math.round(v*100)/100);
     else if (f==='budget') A.budget = Math.max(0, Math.round(v*100)/100);
     if (!A.start) A.start = aiNow();
-    A.at = Date.now(); markDirty('state'); render(); return;
+    A.at = Date.now(); markDirty('state'); setTimeout(render); return;   /* after the tap lands, so the field you moved to keeps focus */
   }
   if (el.classList && el.classList.contains('inv-br')){ const p = S.state.profile, k = el.dataset.k, v = invOf(k); v.br = String(el.value).trim().slice(0,60); p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); return; }
   if (el.id==='bwIn'){
@@ -2667,12 +2505,12 @@ function setBody(kg){
 S = normalize(loadLocal() || defaults());
 if (rollover()) markDirty('state','history'); else saveLocal();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});   /* ask the phone not to clear Altair's storage */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});   /* opens with no signal (sw.js) */
 Tree.init(); render();
 document.addEventListener('visibilitychange', ()=>{
   if (document.visibilityState!=='visible'){ Gh.flush(); return; }
   if (Quote.check()) renderAlert();
   if (rollover()) { markDirty('state','history'); render(); }
-  if (db && uid && pending===0 && dirty.size===0) pull(false);
   Gh.sync();
 });
 window.addEventListener('pagehide', ()=>Gh.flush());
@@ -2689,7 +2527,6 @@ setInterval(()=>{
 }, 60000);
 ['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, {passive:false});
-connect();
 Gh.init();
 </script>
 </body>

@@ -12,7 +12,7 @@ Phone first, three tabs (Today, Skin, AI), in a **Korean space** look (Dec 2026)
 
 **Settings** (the weight button, top right) holds GitHub sync, body weight with its trend, gym days and runs a week, and Reset. If this copy isn't syncing at all (for example a new home-screen icon, which starts with empty storage), a blue banner says so; tap it to connect.
 
-The whole app is one file, `index.html`. Your data does not live in this repo. It lives in a separate **private** repo as `data.json`, and the app commits to it every time you log something.
+The whole app is one file, `index.html`; `sw.js` keeps a copy of it on the phone so it opens with no signal. Your data does not live in this repo. It lives in a separate **private** repo as `data.json`, and the app commits to it every time you log something.
 
 ## Setup (about 5 minutes)
 
@@ -23,7 +23,7 @@ The whole app is one file, `index.html`. Your data does not live in this repo. I
 
 ### 2. App repo (this one)
 1. Create a repository named `altair` and upload all of these files together (drag them in at once):
-   `index.html`, `manifest.json`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `README.md`
+   `index.html`, `sw.js`, `manifest.json`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `README.md`
 2. Go to **Settings → Pages**. Under Source, choose **Deploy from a branch**, then pick `main` and `/ (root)`, and save.
 3. After a minute the app is live at `https://<your-username>.github.io/altair/`.
 
@@ -38,13 +38,13 @@ GitHub Pages on a free account needs this repo to be **public**. That's fine, be
 
 ### 4. Connect
 1. Open your Pages URL.
-2. Tap **Parameters** (top right), then **GitHub sync → Configure**.
+2. Tap the weight button (top right) to open **Settings**, then **GitHub sync → Configure**.
 3. Fill in:
    - **Data repository:** `<your-username>/altair-data`
    - **Branch:** `main`
    - **File:** `data.json`
    - **Access token:** the token from step 3
-4. Tap **Save and sync**. The status should read **Saved to GitHub**.
+4. Tap **Save and sync**. The status should read **Synced to GitHub**.
 
 Repeat step 4 on each phone or laptop. Every device then reads and writes the same `data.json`.
 
@@ -53,16 +53,10 @@ Repeat step 4 on each phone or laptop. Every device then reads and writes the sa
 2. If you added it before the moon icon (6 Dec 2026), delete the old icon first, then add it again. iPhone saves the icon only when you add it. Your data stays.
 3. Set up **GitHub sync inside the home-screen app**. On iPhone it keeps its own storage, separate from Safari, so a token saved in Safari won't carry over. Until you do, a blue banner at the top says this copy saves on this device only.
 
-## Moving your data from the Claude version
-1. In the Claude-hosted Altair, open **Parameters → GitHub sync → Copy my data**.
-2. In your Pages copy, open the same dialog, tap **Paste data from another device**, paste, and tap **Import**.
-
-If copying is blocked there, use the Pages copy from the start. Nothing has been logged yet beyond today.
-
 ## How sync works
 - Every tap is saved on the device first, then sent to GitHub about 4 seconds later, or right away when you switch apps. Commit messages look like `altair: 2026-11-29 18:40`.
-- No signal at the gym? Logs stay on the phone, marked as not synced yet, even if you close the app. They go up by themselves once you're back online.
-- If another device saved first, Altair combines both copies instead of overwriting, so neither device loses logs.
+- No signal at the gym? The app still opens (the phone keeps a copy from your last visit), and logs stay on the phone, marked as not synced yet, even if you close the app. They go up by themselves once you're back online.
+- If another device saved first, Altair combines both copies instead of overwriting, so neither device loses logs (skin check-ins included). Settings follow whichever copy changed them last.
 - Open devices check GitHub every minute, so a laptop left open catches up on its own.
 - A day runs from 3am to 3am, so a late session or meal counts for the day you started it.
 - The token is stored only in that browser's local storage. **Disconnect** removes it. The data stays in the repo.
@@ -74,5 +68,8 @@ If copying is blocked there, use the Pages copy from the start. Nothing has been
 | Token rejected | The token expired or was mistyped. Make a new one. |
 | No access | The token is missing **Contents: Read and write**, or `altair-data` wasn't selected. |
 | Repository, branch or file path not found | Check the spelling of `owner/name`, and confirm the repo has a `main` branch (step 1.2). |
-| Offline · saved here, will sync | Nothing to do. It retries on its own. (In the Claude-hosted copy it never can, so use your Pages URL.) |
+| Offline · saved here, will sync | Nothing to do. It retries on its own. |
 | Sync paused (red banner) | Tap it and fix the token, repo or branch. Logs made meanwhile are kept and sent once it's fixed. |
+
+## Check
+`node test/merge.test.mjs` checks that merging two devices' copies keeps both sides' logs. It needs only Node, nothing to install. Run it after changing the sync or merge code.
