@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&text=%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%98%88%EC%82%B0&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: phone first. One column, two tabs (Today, Skin) in a bottom bar; laptop shows the same column, centred, with the tabs in the header.
@@ -73,7 +74,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
     radial-gradient(1px 1px at 55% 32%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 93% 76%,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1px 1px at 4% 52%,rgba(207,220,255,.7) 50%,transparent 51%);
   background-size:260px 260px,260px 260px,260px 260px,260px 260px,260px 260px,173px 173px,173px 173px,173px 173px}
 body.skin::after{display:none}
-.ko{font-style:normal;font-size:11.5px;font-weight:500;color:var(--faint);margin-left:7px;letter-spacing:.02em}
+.ko{font-style:normal;font-size:11.5px;font-weight:500;color:var(--faint);margin-left:7px;letter-spacing:.02em;white-space:nowrap}
 .app{position:relative;z-index:1;overflow-x:clip;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(96px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
@@ -512,7 +513,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 
 /* tab bar (phone) */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--space) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr)}
+.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
 .tab{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px 0 14px;font-size:14px;font-weight:600;color:var(--faint)}
 .tab svg{width:20px;height:20px}
 .tab .ko{margin-left:6px;font-size:12px;color:inherit;opacity:.7}
@@ -573,17 +574,128 @@ body.skin .ex.dchk.done .chk svg{stroke:#fff}
 body.skin .scrim,body.skin .modal{background:rgba(70,50,55,.22)}
 body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60px rgba(122,84,90,.18)}
 
+body.skin .seg button[aria-pressed="true"]{background:var(--blue-hi);color:#fff}   /* white on the pale pink was unreadable */
+.banner.info{border-color:color-mix(in srgb,var(--blue-hi) 45%,var(--line));background:color-mix(in srgb,var(--blue-hi) 8%,var(--hull))}
+.banner.info i{background:var(--blue-hi)}
+.hint{color:var(--blue-hi)}
+.buy-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.buy-c .chip{min-height:32px;font-size:12.5px;text-align:left}
+.sk-box.buy .k small{font-weight:500;color:var(--dim);margin-left:6px;font-size:11.5px}
+
+/* AI tab: Korean retro-future pop (Dec 2026). Cream paper with halftone dots, navy ink outlines and hard offset shadows,
+   a cobalt hero with a perspective grid and a ringed planet (Expo-era space-age optimism), pop stickers: D-day countdowns
+   and plan badges. Hangul display type is Black Han Sans, loaded for the six letters it draws. Nothing moves. */
+body.ai{
+  --space:#FFF4DE;
+  --hull:#FFFDF7;
+  --hull-2:#FFEFC9;
+  --line:#E6D9BC;
+  --ink:#1C1D4E;
+  --dim:#5A5C86;
+  --faint:#9D98BC;
+  --blue:#2B4BF2;
+  --blue-hi:#2B4BF2;
+  --red:#FF5FA2;
+  --go:#0E8F74;
+  --hold:#A86F00;
+  --nogo:#C9301B;
+  --pop-cobalt:#2B4BF2;
+  --pop-pink:#FF5FA2;
+  --pop-sun:#FFD23F;
+  --pop-mint:#3ED6B0;
+  --pop-tomato:#FF5A3C;
+  color-scheme:light;
+  background:var(--space);
+}
+body.ai::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#2B4BF2;z-index:50}   /* iPhone status bar text is white */
+body.ai::after{opacity:1;background-image:radial-gradient(circle,rgba(255,95,162,.32) 1.4px,transparent 1.9px);background-size:14px 14px;
+  -webkit-mask-image:radial-gradient(460px 340px at 100% 0%,#000,transparent 72%);mask-image:radial-gradient(460px 340px at 100% 0%,#000,transparent 72%)}
+body.ai .panel{background:var(--hull);border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
+body.ai .k{color:var(--ink);font-size:15px;font-weight:700}
+body.ai .pbtn,body.ai .topnav{background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+body.ai .topnav .tab[aria-selected="true"]{background:var(--pop-sun)}
+body.ai .tabs{border-top:2px solid var(--ink)}
+body.ai .qw-b[aria-expanded="true"]::after{background:var(--pop-pink)}
+body.ai .scrim,body.ai .modal{background:rgba(28,29,78,.3)}
+body.ai .params,body.ai .sheet{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+body.ai .seg button[aria-pressed="true"]{background:var(--pop-cobalt);color:#fff}
+.ai-hero{position:relative;overflow:hidden;isolation:isolate;padding:16px 16px 18px;border-radius:22px;border:2.5px solid var(--ink);background:linear-gradient(180deg,#2B4BF2 0%,#3653FF 55%,#5A3BD8 100%);color:#fff;box-shadow:6px 6px 0 var(--ink)}
+.ai-hero::before{content:"";position:absolute;z-index:-1;left:-40%;right:-40%;bottom:-4px;height:60%;
+  background-image:linear-gradient(rgba(255,210,63,.5) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,210,63,.5) 1.5px,transparent 1.5px);
+  background-size:36px 24px;background-position:50% 100%;transform:perspective(170px) rotateX(58deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 15%,transparent 90%);mask-image:linear-gradient(to top,#000 15%,transparent 90%)}
+.ai-orb{position:absolute;z-index:-1;right:-18px;top:34px;width:128px;height:128px}
+.ai-h1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ai-kr{font-family:"Black Han Sans","Outfit",var(--f-display);font-size:23px;line-height:1;letter-spacing:.02em;color:var(--pop-sun);text-shadow:2px 2px 0 var(--ink)}
+.ai-kr small{display:block;margin-top:6px;font-family:var(--f-body);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#DCE3FF;text-shadow:none}
+.ai-dday{flex-shrink:0;display:grid;justify-items:center;padding:6px 9px 5px;border-radius:10px;border:2px solid var(--ink);background:var(--pop-sun);color:var(--ink);font-family:"Outfit",var(--f-display);font-weight:700;font-size:17px;line-height:1;box-shadow:3px 3px 0 var(--ink);transform:rotate(3deg)}
+.ai-dday small{font-family:var(--f-body);font-size:10px;font-weight:800;margin-top:3px}
+.ai-big{margin-top:22px;font-family:"Outfit",var(--f-display);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.01em;text-shadow:3px 3px 0 var(--pop-pink);overflow-wrap:anywhere}
+.ai-big em{display:inline-block;font-style:normal;font-family:var(--f-body);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;padding:4px 9px 3px;border-radius:999px;border:2px solid var(--ink);vertical-align:9px;text-shadow:none;box-shadow:2px 2px 0 var(--ink)}
+.ai-big em.left{background:var(--pop-mint);color:var(--ink)}
+.ai-big em.over{background:var(--pop-tomato);color:#fff}
+.ai-sub{margin-top:9px;font-size:13px;font-weight:600;color:#E4E9FF}
+.ai-math{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+.ai-math span{display:grid;gap:3px;min-width:0;padding:8px 9px;border-radius:12px;background:rgba(28,29,78,.6);border:1.5px solid rgba(255,255,255,.2);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#C9D2FF}
+.ai-math b{font-family:"Outfit",var(--f-display);font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 8px;padding-top:6px}
+.ai-tile{position:relative;display:grid;gap:5px;justify-items:start;min-width:0;text-align:left;padding:9px 10px 8px;border-radius:14px;border:2px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.ai-tile:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ai-tm{font-size:11.5px;font-weight:700;color:var(--dim);white-space:nowrap}
+.ai-pl{font-family:"Outfit",var(--f-display);font-weight:700;font-size:12.5px;letter-spacing:.08em;padding:3px 8px 2px;border-radius:999px;border:1.5px solid var(--ink)}
+.ai-tile.p-max{background:#FFE6F1}
+.ai-tile.p-max .ai-pl{background:var(--pop-pink);color:#fff}
+.ai-tile.p-pro .ai-pl{background:var(--pop-cobalt);color:#fff}
+.ai-tile.p-free .ai-pl{background:#fff;color:var(--ink)}
+.ai-tb{font-family:var(--f-mono);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ai-tb.neg{color:var(--nogo)}
+.ai-now{position:absolute;top:-10px;right:8px;font-size:9.5px;font-weight:800;letter-spacing:.08em;padding:2px 6px 1px;border-radius:6px;border:1.5px solid var(--ink);background:var(--pop-sun);color:var(--ink);transform:rotate(4deg)}
+.ai-say{margin-bottom:14px;padding:11px 12px;border-radius:14px;border:2px dashed var(--ink);font-size:13.5px;line-height:1.45;background:#EFFFF8}
+.ai-say.short{background:#FFF0EC}
+.ai-say + .ai-say{margin-top:-6px}
+.ai-say .ai-btn{margin-top:9px}
+.ai-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 15px;border-radius:999px;border:2px solid var(--ink);background:var(--pop-sun);color:var(--ink);font-weight:800;font-size:13px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.ai-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ai-btn.pink{background:var(--pop-pink);color:#fff}
+.ai-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1.5px dashed var(--line);font-size:14px}
+.ph + .ai-row{border-top:0}
+.ai-row > span:first-child{min-width:0}
+.ai-row small{display:block;font-size:11.5px;color:var(--dim)}
+.ai-v{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+.ai-rt{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ai-x{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-weight:800;line-height:1;color:var(--ink)}
+.ai-form{display:grid;grid-template-columns:1fr 104px auto;gap:8px;margin-top:12px}
+.ai-in{width:100%;height:40px;padding:0 10px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--f-body);font-size:16px}
+.ai-in:focus{outline:none;box-shadow:3px 3px 0 var(--pop-pink)}
+select.ai-in{padding:0 6px}
+.ai-set{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:center;padding:9px 0;border-top:1.5px dashed var(--line);font-size:14px}
+.ph + .ai-set{border-top:0}
+.ai-set small{display:block;font-size:11.5px;color:var(--dim)}
+.ai-seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden;height:40px}
+.ai-seg button{font-weight:700;font-size:13px;color:var(--dim)}
+.ai-seg button + button{border-left:2px solid var(--ink)}
+.ai-seg button[aria-pressed="true"]{background:var(--pop-cobalt);color:#fff}
+.ai-hist{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1.5px dashed var(--line);font-size:13px}
+.ph + .ai-hist{border-top:0}
+.ai-hist .ai-pl{cursor:pointer}
+.ai-hist .p-max{background:var(--pop-pink);color:#fff}.ai-hist .p-pro{background:var(--pop-cobalt);color:#fff}.ai-hist .p-free{background:#fff}
+.ai-note{margin:10px 0 0;font-size:12px;color:var(--dim);line-height:1.45}
+@media (max-width:360px){.ai-orb{width:96px;height:96px;right:-30px;top:44px}.ai-big{font-size:38px}}
+
 /* laptop: Altair is phone-first, so a laptop shows the same single column, centred, with the tabs in the header */
 @media (min-width:760px){
-  .app{max-width:600px;padding:28px 24px 48px}
+  .app{max-width:640px;padding:28px 24px 48px}   /* 640 (was 600) so three tabs fit beside the wordmark */
   .top{align-items:center}
   .topnav{display:flex;gap:2px;margin-left:auto;padding:4px;border-radius:14px;background:var(--hull)}
-  .topnav .tab{padding:9px 14px;border-radius:10px;font-size:13px}
+  .topnav .tab{padding:9px 11px;border-radius:10px;font-size:13px}
+  .topnav .tab .ko{display:none}   /* three tabs: the Hangul stays on the phone tab bar and the page headings */
+  .brand > div{min-width:0;overflow:hidden}
+  .tagline{overflow:hidden;text-overflow:ellipsis}
   .topnav .tab svg{width:15px;height:15px}
   .topnav .tab[aria-selected="true"]{background:var(--hull-2)}
   .topnav .tab:hover{color:var(--ink)}
   .tabs{display:none}
-  .params{left:auto;right:max(24px, calc((100vw - 600px) / 2 + 24px));top:84px;width:390px;margin:0;max-height:calc(100vh - 104px)}
+  .params{left:auto;right:max(24px, calc((100vw - 640px) / 2 + 24px));top:84px;width:390px;margin:0;max-height:calc(100vh - 104px)}
   .scrim{background:rgba(10,14,34,.38);-webkit-backdrop-filter:none;backdrop-filter:none}
   .view{margin-top:20px}
   .toast{bottom:28px}
@@ -618,6 +730,7 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
     <nav class="topnav" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" aria-selected="true" data-act="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Today<i class="ko" lang="ko">오늘</i></span></button>
       <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="skin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg><span>Skin<i class="ko" lang="ko">피부</i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="14" r="1.3"/></svg><span>AI<i class="ko" lang="ko">예산</i></span></button>
     </nav>
     <button class="pbtn" id="pbtn" data-act="params" aria-expanded="false" aria-controls="params" aria-label="Parameters">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
@@ -704,6 +817,20 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
     <div class="qwp" id="skq-miles" data-g="skin" data-k="miles" hidden><div class="panel" id="skMiles"></div></div>
     <div class="qwp" id="skq-react" data-g="skin" data-k="react" hidden><div class="panel" id="skReact"></div></div>
   </section>
+
+  <!-- AI: a monthly fund for AI subscriptions and a plan per billing period -->
+  <section class="view" id="v-ai" aria-label="AI fund">
+    <div class="ai-hero" id="aiHero"></div>
+    <div class="panel" id="aiPlan"></div>
+    <div class="qw" role="group" aria-label="More AI">
+      <button class="qw-b" data-act="qw" data-g="ai" data-k="spend" aria-expanded="false" aria-controls="aiq-spend">Spending</button>
+      <button class="qw-b" data-act="qw" data-g="ai" data-k="hist" aria-expanded="false" aria-controls="aiq-hist" id="aiHistB">History</button>
+      <button class="qw-b" data-act="qw" data-g="ai" data-k="setup" aria-expanded="false" aria-controls="aiq-setup">Setup</button>
+    </div>
+    <div class="qwp" id="aiq-spend" data-g="ai" data-k="spend" hidden><div class="panel" id="aiSpend"></div></div>
+    <div class="qwp" id="aiq-hist" data-g="ai" data-k="hist" hidden><div class="panel" id="aiHist"></div></div>
+    <div class="qwp" id="aiq-setup" data-g="ai" data-k="setup" hidden><div class="panel" id="aiSetup"></div></div>
+  </section>
 </div>
 
 <nav class="tabs" aria-label="Sections">
@@ -712,6 +839,8 @@ body.skin .params,body.skin .sheet{border-color:transparent;box-shadow:0 24px 60
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Today<i class="ko" lang="ko">오늘</i></span></button>
     <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="skin">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11.2A6 6 0 0 1 6 14.2C6 9.6 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4"/></svg><span>Skin<i class="ko" lang="ko">피부</i></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-act="tab" data-tab="ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V7a2 2 0 0 1 2-2h11v3"/><rect x="3" y="8" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="14" r="1.3"/></svg><span>AI<i class="ko" lang="ko">예산</i></span></button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -991,7 +1120,7 @@ const DOCS = ['state','history','lifts','body'];
 const LS_KEY = 'ascan-campaign-v1';
 let S = null;
 
-function freshToday(d, m, len){ return {d, m:m||'push', len:len||3, lm:{}, ex:{}, vit:{c:false,dha:false,zn:false}, p:0, pl:[], fc:{}, pq:null, sk:{am:false,pm:false}, run:{d:false,min:0}}; }
+function freshToday(d, m, len){ return {d, m:m||'push', len:len||3, lm:{}, ex:{}, vit:{c:false,dha:false,zn:false}, p:0, pl:[], fc:{}, pq:null, sk:{am:false,pm:false}, run:{d:false,min:0}, force:null}; }
 function defaults(){
   const t = today(), x = {};
   for (const [id,e] of Object.entries(EX)) if (e.b) x[id] = [{d:'base', w:e.b[0], u:e.b[1], h:0}];
@@ -1023,6 +1152,8 @@ function normalize(s){
   if (!PQ.some(q=>q.k===st.today.pq)) st.today.pq = null;
   if (![1,2,3].includes(st.profile.runs)) st.profile.runs = 2;
   if (!st.profile.ns) st.profile.ns = today();   /* the day skin, run and one-tap protein began: weeks before it aren't judged on them */
+  st.ai = normAI(st.ai);   /* AI fund (Dec 2026) */
+  if (!MISSIONS.some(m=>m.id===st.today.force)) st.today.force = null;
   st.today.m = mapM(st.today.m);
   if (!MISSIONS.some(m=>m.id===st.today.m)) st.today.m = 'push';
   s.history.days = s.history.days && typeof s.history.days==='object' ? s.history.days : {};
@@ -1132,7 +1263,7 @@ function plan(){
 const recommended = () => plan().next;
 function todayHas(g){ return Object.entries(T().ex).some(([id,e]) => e && e.done && EX[id] && EX[id].g===g); }
 function blockReason(g, P){
-  if (todayHas(g)) return null;   /* started today: keep going */
+  if (todayHas(g) || T().force===g) return null;   /* started today, or you chose it anyway: keep going */
   const inf = P.info[g];
   if (inf.resting) return `Cooldown · ready ${DOW[parseD(inf.readyOn).getDay()]}`;
   if (P.due && g!==P.next) return `After ${missionOf(P.next).name}`;
@@ -1140,7 +1271,7 @@ function blockReason(g, P){
 }
 function whyLong(g, P){
   const inf = P.info[g];
-  return inf.resting ? `${missionOf(g).name} is in cooldown until ${DOW[parseD(inf.readyOn).getDay()]}.` : `${missionOf(P.next).name} is due. Do it first.`;
+  return inf.resting ? `${missionOf(g).name} rests until ${DOW[parseD(inf.readyOn).getDay()]}. Tap again to train it anyway.` : `${missionOf(P.next).name} is due first. Tap again to do ${missionOf(g).name} anyway.`;
 }
 const weekCount = () => { const mon = mondayOf(today()); return sessions().filter(s=>s.d>=mon).length; };
 /* a week counts when gym and runs both hit their minimum (runs only from the week tracking began) */
@@ -1274,12 +1405,22 @@ function mergeToday(a, b){   /* a = GitHub's copy, b = this device's */
   if ((b.pat||0) > (a.pat||0)){ t.p = b.p; t.pl = clone(b.pl); t.fc = clone(b.fc); t.pq = b.pq; t.pat = b.pat; }
   if ((b.sat||0) > (a.sat||0)){ t.sk = clone(b.sk); t.sat = b.sat; }
   if ((b.rat||0) > (a.rat||0)){ t.run = clone(b.run); t.rat = b.rat; }
-  if ((b.mat||0) > (a.mat||0)){ t.m = b.m; t.len = b.len; t.lm = clone(b.lm); t.mat = b.mat; }
+  if ((b.mat||0) > (a.mat||0)){ t.m = b.m; t.len = b.len; t.lm = clone(b.lm); t.force = b.force || null; t.mat = b.mat; }
   return t;
+}
+/* AI fund: newer settings win; each period's plan and each extra keep their own newest edit (a removed extra stays as a tombstone) */
+function mergeAI(R, L){
+  if (stampOf(L) > stampOf(R)) for (const f of ['cur','budget','day','start','open','base','plans','at']) R[f] = clone(L[f]);
+  for (const [k, at] of Object.entries(L.mat)) if (at > (R.mat[k]||0)){ R.mat[k] = at; if (L.months[k]) R.months[k] = L.months[k]; else delete R.months[k]; }
+  const xm = new Map(R.extra.map(x => [x.id, x]));
+  for (const x of L.extra){ const o = xm.get(x.id); if (!o || stampOf(x) > stampOf(o)) xm.set(x.id, x); }
+  R.extra = [...xm.values()].sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+  return R;
 }
 function mergeStates(remote, local){
   const R = normalize(clone(docsOf(remote))), L = normalize(clone(docsOf(local))), out = R;
   if (stampOf(L.state.profile) > stampOf(R.state.profile)) out.state.profile = L.state.profile;
+  out.state.ai = mergeAI(R.state.ai, L.state.ai);
   for (const [d, r] of Object.entries(L.history.days)) if (richness(r) > richness(out.history.days[d])) out.history.days[d] = r;
   const bw = new Map(R.body.w.map(e => [e.d, e]));
   for (const e of L.body.w){ const o = bw.get(e.d); if (!o || stampOf(e) > stampOf(o)) bw.set(e.d, e); }
@@ -1360,7 +1501,7 @@ const Gh = (() => {
     if (!r.ok) throw {status:r.status};
     return (await r.json()).content.sha;
   }
-  const typing = () => { const a = document.activeElement; return !!(a && a.matches && a.matches('.w-in, #bwIn')); };   /* a weight field is being edited */
+  const typing = () => { const a = document.activeElement; return !!(a && a.matches && a.matches('.w-in, #bwIn, .inv-br, .ai-in')); };   /* a field is being edited */
   function adopt(data){
     S = normalize(clone(docsOf(data)));
     if (rollover()) touched();
@@ -1478,8 +1619,14 @@ function paintSync(){
   }
   const el = $('syncLine'); if (el){ el.className = 'sync k-' + k; el.querySelector('span').textContent = txt; }
   const d = $('pdot'); if (d) d.className = 'dot k-' + k;
+  /* a banner only when you need to act: sync paused, or this copy isn't syncing at all (a new home-screen icon starts with empty storage) */
   const bn = $('banner');
-  if (bn){ const show = Gh.on() && k==='fix'; bn.hidden = !show; if (show) bn.querySelector('span').textContent = `Sync paused: ${Gh.status()[1].toLowerCase()}. Tap to fix.`; }
+  if (bn){
+    const fix = Gh.on() && k==='fix', setup = !Gh.on() && cloud==='local';
+    bn.hidden = !(fix || setup); bn.classList.toggle('info', setup);
+    if (fix) bn.querySelector('span').textContent = `Sync paused: ${Gh.status()[1].toLowerCase()}. Tap to fix.`;
+    else if (setup) bn.querySelector('span').textContent = 'This copy saves on this device only. Tap to connect GitHub sync.';
+  }
 }
 function markDirty(...keys){
   if (!connected) touchedBeforeSync = true;
@@ -1920,7 +2067,7 @@ function alertMsg(){
   if (ds===null) return {k:'build', t:'Day 1. Train to grow the tree.'};
   const rneed = runMin()-runWeek(), dl = daysLeftInWeek();
   if (!T().run.d && rneed>0 && rneed>=dl) return {k:'hold', t: rneed===1 ? `One run left to make ${runMin()} this week. Today works.` : `${rneed} runs left, ${dl} days. Run today.`};
-  if (ds>=14) return {k:'nogo', t:`${ds} days off. Regression risk: weights start at 90%.`};
+  if (ds>=14) return {k:'hold', t:`${ds} days since your last session. Weights start a little lighter today, so ease back in.`};
   if (P.allResting) return {k:'hold', t:'Push, Pull and Legs are in cooldown. Rest day.'};
   if (P.due) return {k:'hold', t: inf.d===null ? `${nm} not trained yet. ${nm} today.` : inf.d>=7 ? `${nm} overdue: ${inf.d} days. ${nm} today.` : `${nm} is behind on sets. ${nm} today.`};
   if (ds>=7) return {k:'hold', t:`${ds} days off. Do a Short session today.`};
@@ -1940,6 +2087,7 @@ function renderAlert(){
 function metaHtml(id){
   const row = rowState(id), L = lastEntry(id), sg = suggest(id), parts = [`<span>${slotSpec(T().m,id).rx.replace(/ × /,'×')}</span>`];
   if (L) parts.push(`<span>last ${fmt(L.w)} ${L.u}</span>`);
+  else if (EX[id].hint) parts.push(`<span class="hint">${EX[id].hint}</span>`);   /* first time: a starting point */
   if (sg && sg.why!=='hold' && !(row.w===sg.w && row.u===sg.u)) parts.push(`<button class="try" data-act="try" data-id="${id}">→ ${sg.why==='up'?'try':'re-entry'} ${fmt(sg.w)} ${sg.u}</button>`);
   if (row.w>0 && L && toKg(row.w,row.u) < toKg(L.w,L.u)-0.1 && !(sg && sg.why==='re-entry')) parts.push(`<span class="warn">below last</span>`);
   return parts.join('');
@@ -1964,7 +2112,7 @@ function renderMission(){
   $('lens').hidden = !!blocked; $('tally').hidden = !!blocked;
   if (blocked){
     const rows = MISSIONS.map(x=>{ const inf = P.info[x.id]; const st = P.doneToday.includes(x.id) ? 'Done today' : inf.resting ? `Ready ${DOW[parseD(inf.readyOn).getDay()]}` : (blockReason(x.id,P) || 'Open'); return `<div class="cool-r"><span>${x.name}</span><span>${st}</span></div>`; }).join('');
-    $('list').innerHTML = `<li class="cool"><b>${P.allResting ? 'Rest day' : `${m.name} is in cooldown`}</b><p>Every group is still recovering from its last session. Rest today.</p>${rows}</li>`;
+    $('list').innerHTML = `<li class="cool"><b>${P.allResting ? 'Rest day' : `${m.name} is in cooldown`}</b><p>Every group is still recovering from its last session. Rest today, or tap a group twice to train it anyway.</p>${rows}</li>`;
     return;
   }
   $('lens').innerHTML = LENS.map(l=>`<button data-act="len" data-v="${l.v}" aria-pressed="${t.len===l.v}">${l.nm}<small>${fmtMin(estMinutes(m,l.v))}</small></button>`).join('');
@@ -2079,7 +2227,7 @@ function renderSkin(){
     const v = invOf(it.k), need = invNeed(it.k), nm = invName(it);
     const short = need && (v.o==='none' || v.o==='low') && v.sp===0;
     const nx = INV_NEXT[it.k];
-    if (short) buy.push(nm + (nx ? ` (next: ${nx.br})` : '') + (need.from ? ` (by ${niceDate(need.from)})` : ''));
+    if (short) buy.push({k:it.k, t:nm + (nx ? ` (next: ${nx.br})` : '') + (need.from ? ` · by ${niceDate(need.from)}` : '')});
     const tag = !need ? `<span class="sk-st">${it.k==='vitc' ? 'Stage 2' : 'Not in use'}</span>` : need.from ? `<span class="sk-st">From ${niceDate(need.from)}</span>` : `<span class="sk-st on">${need.spot ? 'New pimples' : 'In use'}</span>`;
     return `<div class="inv${short?' short':''}">
       <div class="inv-h"><span class="gd-n">${SK_COL[it.k] ? `<i class="skd on" style="--c:${SK_COL[it.k]}"></i>` : '<i class="skd on" style="--c:var(--faint)"></i>'}${nm}</span>${tag}</div>
@@ -2104,7 +2252,7 @@ function renderSkin(){
     <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Stage ${stn} · ${ST.nm}`}</span></div>
     <ul class="list day-list">${skRows()}${dayRow('vitall', vitCount()===3, 'Vitamins', VITS.map(v=>v.nm).join(' · '))}</ul>
     ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
-    ${buy.length || flyLeft().length ? `<div class="sk-box buy"><span class="k">To buy</span>${flyLeft().length ? `<div class="fly-top"><b>Before you fly:</b> ${flyLeft().map(f=>`${f.n} × ${f.nm}`).join(' · ')}</div>` : ''}${buy.join(' · ')}</div>` : ''}
+    ${buy.length || flyLeft().length ? `<div class="sk-box buy"><span class="k">To buy<small>tap what you've bought</small></span>${flyLeft().length ? `<div class="fly-top"><b>Before you fly:</b> ${flyLeft().map(f=>`${f.n} × ${f.nm}`).join(' · ')}</div>` : ''}${buy.length ? `<div class="buy-c">${buy.map(x=>`<button class="chip" data-act="gotit" data-k="${x.k}">${x.t}</button>`).join('')}</div>` : ''}</div>` : ''}
     ${rep
       ? `<div class="sk-box rep"><b>Repair mode since ${niceDate(rep)}.</b> Cleanser and moisturizer only until your skin is calm. Ending it brings products back in steps: mornings first, then the nights, retinol last.<button class="chip" data-act="skrep">Skin is calm · end repair mode</button></div>`
       : `${next ? `<div class="sk-box"><span class="k">Next · ${niceDate(addDays(SK_START,next.at))}</span>${next.t}</div>` : ''}
@@ -2165,6 +2313,121 @@ function renderSkin(){
     <p class="small muted" style="margin:10px 0 0">See the dermatologist sooner for new dents, irritation that won't settle, itchy same-size bumps on the forehead or hairline, or greasy yellow flakes beside the nose.</p>`;
 }
 
+/* ---------- AI fund (Dec 2026) ----------
+   A monthly budget for AI subscriptions that rolls over. Each billing period starts on the renewal day (ai.day) and adds ai.budget;
+   that period's plan (ai.months[key], else the usual plan ai.base) and any other AI spending (ai.extra) come out of it. What's left
+   carries into the next period, so a run of Pro periods saves up for a Max one. A period's key is the month it starts in ('2026-12').
+   Lives in state.ai so older copies of the app keep it when they save. Stamps for merging: ai.at (settings), ai.mat[key], extra[].at. */
+const AI_NM = {pro:'Pro', max:'Max', free:'Free'}, AI_CYCLE = ['pro','max','free'];
+const AI_CURS = ['PHP','USD','TWD','KRW','JPY','SGD','EUR'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function normAI(a){
+  const o = x => x && typeof x==='object' && !Array.isArray(x) ? x : {}, n = (x, d) => isFinite(parseFloat(x)) ? Math.round(parseFloat(x)*100)/100 : d;
+  a = o(a);
+  const out = {v:1, cur:/^[A-Z]{3}$/.test(a.cur||'') ? a.cur : 'USD', budget:Math.max(0, n(a.budget, 0)), day:Math.min(31, Math.max(1, Math.round(n(a.day, 1)))),
+    start:/^\d{4}-\d{2}$/.test(a.start||'') ? a.start : '', open:n(a.open, 0), base:AI_NM[a.base] ? a.base : 'pro',
+    plans:{pro:Math.max(0, n(o(a.plans).pro, 0)), max:Math.max(0, n(o(a.plans).max, 0)), free:0}, months:{}, mat:{}, extra:[], at:+a.at||0};
+  for (const [k, v] of Object.entries(o(a.months))) if (/^\d{4}-\d{2}$/.test(k) && AI_NM[v]) out.months[k] = v;
+  for (const [k, v] of Object.entries(o(a.mat))) if (/^\d{4}-\d{2}$/.test(k) && +v) out.mat[k] = +v;
+  out.extra = (Array.isArray(a.extra) ? a.extra : []).filter(x => x && x.id && /^\d{4}-\d{2}-\d{2}$/.test(x.d||''))
+    .map(x => Object.assign({id:String(x.id), d:x.d, nm:String(x.nm||'').slice(0,40), amt:Math.max(0, n(x.amt, 0)), at:+x.at||0}, x.del ? {del:1} : {}));
+  return out;
+}
+const AI = () => S.state.ai;
+const aiYM = k => [+k.slice(0,4), +k.slice(5,7)-1];
+const aiKey = (y, m) => `${y}-${pad(m+1)}`;
+const aiShift = (k, n) => { const [y, m] = aiYM(k), d = new Date(y, m+n, 1); return aiKey(d.getFullYear(), d.getMonth()); };
+const aiStartOf = k => { const [y, m] = aiYM(k); return `${k}-${pad(Math.min(AI().day, new Date(y, m+1, 0).getDate()))}`; };   /* the 31st becomes the 28th in February */
+const aiNow = () => { const t = today(), k = t.slice(0,7); return t >= aiStartOf(k) ? k : aiShift(k, -1); };
+const aiFirst = () => { const A = AI(), n = aiNow(); return A.start && A.start <= n ? A.start : n; };
+const aiPlanOf = k => AI().months[k] || AI().base;
+const md = s => { const d = parseD(s); return `${MON[d.getMonth()]} ${d.getDate()}`; };   /* 'Jan 8', as the periods read */
+const aiLabel = k => { const d = parseD(aiStartOf(k)); return `${MON[d.getMonth()]} ${d.getDate()}${d.getMonth()===0 ? ` ’${String(d.getFullYear()).slice(2)}` : ''}`; };
+const aiRange = k => { const a = parseD(aiStartOf(k)), b = parseD(addDays(aiStartOf(aiShift(k,1)), -1)); return `${MON[a.getMonth()]} ${a.getDate()} – ${MON[b.getMonth()]} ${b.getDate()}`; };
+const aiExtras = k => { const a = aiStartOf(k), b = aiStartOf(aiShift(k,1)); return AI().extra.filter(x => !x.del && x.d>=a && x.d<b); };
+function money(v){
+  const a = Math.abs(v), dp = Math.round(a*100)%100 ? 2 : 0;
+  let s; try { s = new Intl.NumberFormat('en-US', {style:'currency', currency:AI().cur, minimumFractionDigits:dp, maximumFractionDigits:dp}).format(a); } catch(e){ s = `${AI().cur} ${a.toFixed(dp)}`; }
+  return (v<0 ? '−' : '') + s;
+}
+/* every period from the first through `until`: plan, cost, other spending and the balance left at its end. alt = what-if plans */
+function aiLedger(until, alt){
+  const A = AI(), out = []; let bal = A.open;
+  for (let k = aiFirst(), i = 0; k <= until && i < 400; k = aiShift(k, 1), i++){
+    const plan = (alt && alt[k]) || aiPlanOf(k), cost = A.plans[plan] || 0, ext = aiExtras(k).reduce((s, x) => s + x.amt, 0);
+    bal = Math.round((bal + A.budget - cost - ext)*100)/100;
+    out.push({k, plan, cost, ext, bal});
+  }
+  return out;
+}
+/* the next Max: the one already planned, else the first period it fits without the fund going below zero */
+function aiNextMax(){
+  const now = aiNow(), A = AI();
+  if (!A.plans.max) return null;
+  const planned = aiLedger(aiShift(now, 24)).find(r => r.k > now && r.plan==='max');
+  if (planned) return {k:planned.k, bal:planned.bal, planned:true};
+  for (let i = 1; i <= 24; i++){ const k = aiShift(now, i), r = aiLedger(k, {[k]:'max'}).pop(); if (r && r.bal >= 0) return {k, bal:r.bal, planned:false}; }
+  return null;
+}
+let aiDraft = {};   /* the "other spending" form, kept across redraws */
+const aiOrb = `<svg class="ai-orb" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="aiPg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF5FA2"/></linearGradient></defs>
+  <g transform="rotate(-18 60 60)"><ellipse cx="60" cy="60" rx="54" ry="14" fill="none" stroke="#1C1D4E" stroke-width="5"/></g>
+  <circle cx="60" cy="60" r="30" fill="url(#aiPg)" stroke="#1C1D4E" stroke-width="3"/><path d="M38 52c10 4 30 4 44-2M36 66c14 5 34 4 47-3" stroke="#1C1D4E" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/>
+  <g transform="rotate(-18 60 60)"><path d="M6 60a54 14 0 0 0 108 0" fill="none" stroke="#1C1D4E" stroke-width="5"/><path d="M6 60a54 14 0 0 0 108 0" fill="none" stroke="#3ED6B0" stroke-width="2.4"/></g>
+  <path d="M14 22l2.2 5.8 5.8 2.2-5.8 2.2L14 38l-2.2-5.8L6 30l5.8-2.2z" fill="#FFD23F"/><path d="M102 98l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff"/></svg>`;
+function renderAI(){
+  const A = AI(), t = today(), now = aiNow(), ready = A.budget>0 || A.plans.max>0 || A.plans.pro>0;
+  const L = aiLedger(aiShift(now, 11)), i = L.findIndex(r => r.k===now), cur = L[i], before = i>0 ? L[i-1].bal : A.open;
+  const nextAt = aiStartOf(aiShift(now, 1)), renewed = t===aiStartOf(now);
+  /* hero: what's left this period */
+  $('aiHero').innerHTML = aiOrb + `<div class="ai-h1"><span class="ai-kr" lang="ko">인공지능 예산<small>AI fund</small></span>
+      <span class="ai-dday" title="Next charge">${renewed ? 'D-DAY' : `D-${dayDiff(t, nextAt)}`}<small>${renewed ? 'Renewed today' : md(nextAt)}</small></span></div>` +
+    (ready ? `<div class="ai-big">${money(Math.abs(cur.bal))} <em class="${cur.bal<0 ? 'over' : 'left'}">${cur.bal<0 ? 'over' : 'left'}</em></div>
+      <div class="ai-sub">This period · ${aiRange(now)} · ${AI_NM[cur.plan]}</div>
+      <div class="ai-math"><span>${i>0 ? 'Carried in' : 'Saved'}<b>${money(before)}</b></span><span>Added<b>+${money(A.budget)}</b></span><span>Spent<b>${cur.cost + cur.ext ? '−' : ''}${money(cur.cost + cur.ext)}</b></span></div>`
+    : `<div class="ai-big" style="font-size:30px">Set your budget</div><div class="ai-sub">Add a monthly budget and your plan prices. What you don't spend rolls over.</div>
+      <div style="margin-top:14px"><button class="ai-btn" data-act="qw" data-g="ai" data-k="setup">Open Setup</button></div>`);
+  /* plan: this period and the next eleven; tap one to switch Pro, Max, Free */
+  const nm = aiNextMax(), tiles = L.slice(i, i+12).map(r => `<button class="ai-tile p-${r.plan}" data-act="aiplan" data-k="${r.k}" aria-label="${aiRange(r.k)}: ${AI_NM[r.plan]}, ${r.bal<0 ? money(-r.bal)+' short' : money(r.bal)+' left'}. Tap to change.">${r.k===now ? '<span class="ai-now">NOW</span>' : ''}<span class="ai-tm">${aiLabel(r.k)}</span><span class="ai-pl">${AI_NM[r.plan].toUpperCase()}</span><span class="ai-tb${r.bal<0 ? ' neg' : ''}">${money(r.bal)}</span></button>`).join('');
+  let say = '';
+  if (nm){
+    const ok = nm.bal >= 0;
+    say += nm.planned
+      ? `<div class="ai-say${ok ? '' : ' short'}">Next Max: <b>${aiRange(nm.k)}</b> · ${ok ? `fits, ${money(nm.bal)} left after.` : `<b>${money(-nm.bal)} short</b>. A later period would fit.`}</div>`
+      : `<div class="ai-say">Next Max that fits: <b>${aiRange(nm.k)}</b>, with ${money(nm.bal)} left after.<br><button class="ai-btn pink" data-act="aiplan" data-k="${nm.k}" data-v="max">Plan Max then</button></div>`;
+  }
+  if (ready && cur.plan!=='max' && A.plans.max > cur.cost){
+    const more = A.plans.max - cur.cost, after = cur.bal - more;
+    say += `<div class="ai-say${after<0 ? ' short' : ''}">Work spike now? Max this period costs about ${money(more)} more and ${after>=0 ? `leaves ${money(after)}.` : `puts you <b>${money(-after)} over</b>.`}<br><button class="ai-btn" data-act="aiplan" data-k="${now}" data-v="max">Switch this period to Max</button></div>`;
+  }
+  const noPrice = L.slice(i, i+12).some(r => r.plan!=='free' && !A.plans[r.plan]);
+  $('aiPlan').innerHTML = `<div class="ph"><span class="k">Claude plan<i class="ko" lang="ko">계획</i></span><span class="aside">Left at period end</span></div>
+    ${say}<div class="ai-tiles">${tiles}</div>
+    <p class="ai-note">Tap a period to switch Pro, Max or Free.${noPrice ? ' <b>Set your plan prices in Setup.</b>' : ''}</p>`;
+  /* the parts behind the quiet words */
+  $('aiHistB').hidden = i < 1;
+  if (QW.ai==='hist' && i < 1) QW.ai = null;
+  const ex = aiExtras(now);
+  $('aiSpend').innerHTML = qh('This period', aiRange(now)) +
+    (cur.cost ? `<div class="ai-row"><span>Claude ${AI_NM[cur.plan]}<small>Charged ${md(aiStartOf(now))}</small></span><span class="ai-v">${money(cur.cost)}</span></div>` : '') +
+    ex.map(x => `<div class="ai-row"><span>${esc(x.nm)}<small>${md(x.d)}</small></span><span class="ai-rt"><span class="ai-v">${money(x.amt)}</span><button class="ai-x" data-act="aixdel" data-k="${esc(x.id)}" aria-label="Remove ${esc(x.nm)}">×</button></span></div>`).join('') +
+    `<div class="ai-form"><input class="ai-in" data-x="nm" placeholder="What for" value="${esc(aiDraft.nm||'')}" autocomplete="off" aria-label="What it was">
+      <input class="ai-in" data-x="amt" inputmode="decimal" placeholder="Amount" value="${esc(aiDraft.amt||'')}" autocomplete="off" aria-label="Amount">
+      <button class="ai-btn" data-act="aixadd">Add</button></div>
+    <p class="ai-note">API credits, another app, a one-off top-up: it comes out of this period's fund.</p>`;
+  $('aiHist').innerHTML = qh('History', `${i} period${i===1 ? '' : 's'}`) + L.slice(0, i).reverse().map(r => `<div class="ai-hist"><span>${aiRange(r.k)}${r.ext ? `<small class="muted"> · +${money(r.ext)} other</small>` : ''}</span>
+      <button class="ai-pl p-${r.plan}" data-act="aiplan" data-k="${r.k}" aria-label="${aiRange(r.k)} plan: ${AI_NM[r.plan]}. Tap to change.">${AI_NM[r.plan].toUpperCase()}</button><span class="ai-v${r.bal<0 ? ' c-nogo' : ''}">${money(r.bal)}</span></div>`).join('');
+  const set = (lab, sub, f, v) => `<label class="ai-set"><span>${lab}${sub ? `<small>${sub}</small>` : ''}</span><input class="ai-in ai-set-in" data-f="${f}" inputmode="decimal" value="${v}" autocomplete="off"></label>`;
+  $('aiSetup').innerHTML = qh('Setup', 'Saved as you go') +
+    set('Monthly budget', 'Added at the start of each period', 'budget', A.budget || '') +
+    set('Renews on day', 'Periods run from this day to the day before it', 'day', A.day) +
+    `<div class="ai-set"><span>Usual plan<small>Between Max periods</small></span><div class="ai-seg">${['pro','free'].map(k => `<button data-act="aibase" data-v="${k}" aria-pressed="${A.base===k}">${AI_NM[k]}</button>`).join('')}</div></div>` +
+    set('Pro price', 'Per period', 'pro', A.plans.pro || '') +
+    set('Max price', 'Per period', 'max', A.plans.max || '') +
+    set('Saved at the start', `Before ${md(aiStartOf(aiFirst()))}`, 'open', A.open || '') +
+    `<label class="ai-set"><span>Currency</span><select class="ai-in ai-set-in" data-f="cur">${(AI_CURS.includes(A.cur) ? AI_CURS : [A.cur, ...AI_CURS]).map(c => `<option${c===A.cur ? ' selected' : ''}>${c}</option>`).join('')}</select></label>`;
+}
+
 function liveRecord(){ const r = recFields(T()); r.len = T().len; return r; }
 function recordFor(d){ return d===today() ? liveRecord() : S.history.days[d]; }
 function dayClass(r){
@@ -2212,8 +2475,8 @@ function renderRecord(){
       <div class="mstats">
         <div><div class="k">Sessions</div><div class="v">${st.s} <small>PU ${st.push} · PL ${st.pull} · LG ${st.legs}</small></div></div>
         <div><div class="k">Runs</div><div class="v">${st.rn}</div></div>
-        <div><div class="k">Skin AM + PM</div><div class="v">${st.sd} <small>days</small></div></div>
-        <div><div class="k">Vitamins</div><div class="v">${st.vd} <small>days</small></div></div>
+        <div><div class="k">Skin AM + PM</div><div class="v">${st.sd} <small>${st.sd===1 ? 'day' : 'days'}</small></div></div>
+        <div><div class="k">Vitamins</div><div class="v">${st.vd} <small>${st.vd===1 ? 'day' : 'days'}</small></div></div>
       </div></div>`;
   } else {
     const y = recYear;
@@ -2275,7 +2538,7 @@ function renderBodyChart(){
 }
 
 /* quiet words (like Polaris's Note and Later): each opens its part in place; one open per tab; all start closed */
-const QW = {today:null, skin:null};
+const QW = {today:null, skin:null, ai:null};
 function qwSync(){
   document.querySelectorAll('.qw-b').forEach(x=>x.setAttribute('aria-expanded', QW[x.dataset.g]===x.dataset.k));
   document.querySelectorAll('.qwp').forEach(x=>{ x.hidden = QW[x.dataset.g]!==x.dataset.k; });
@@ -2283,6 +2546,7 @@ function qwSync(){
 function render(){
   renderHero(); renderPoll(); renderAlert(); renderDay(); renderMission(); renderParams(); qwSync();
   if (tab==='skin') renderSkin();
+  if (tab==='ai') renderAI();
   if (tab==='today' && QW.today==='protein') renderProtein();
   if (tab==='today' && QW.today==='plan') renderProgram();
   if (tab==='today' && QW.today==='record') renderLog();
@@ -2293,7 +2557,7 @@ let toastTimer = null;
 function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2400); }
 
 /* ---------- actions ---------- */
-let resetArmed = null;
+let resetArmed = null, forceArm = null;
 document.addEventListener('click', ev=>{
   if (ev.target.id==='ghModal'){ $('ghModal').hidden = true; return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
@@ -2304,8 +2568,8 @@ document.addEventListener('click', ev=>{
       tab = b.dataset.tab; if (paramsOpen) setParams(false);
       document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x.dataset.tab===tab));
       document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id==='v-'+tab));
-      document.body.classList.toggle('skin', tab==='skin');
-      document.querySelector('meta[name="theme-color"]').content = tab==='skin' ? '#FBF6F3' : '#0A0E22';
+      document.body.classList.toggle('skin', tab==='skin'); document.body.classList.toggle('ai', tab==='ai');
+      document.querySelector('meta[name="theme-color"]').content = tab==='skin' ? '#FBF6F3' : tab==='ai' ? '#FFF4DE' : '#0A0E22';
       render(); window.scrollTo({top:0}); return;
     }
     case 'qw': {
@@ -2329,7 +2593,10 @@ document.addEventListener('click', ev=>{
     case 'params': setParams(!paramsOpen); return;
     case 'params-close': setParams(false); return;
     case 'mission': {
-      if (b.getAttribute('aria-disabled')==='true'){ toast(b.dataset.why); return; }
+      if (b.getAttribute('aria-disabled')==='true'){   /* resting or not next: a second tap trains it anyway (guide, don't block) */
+        if (!forceArm || forceArm.g!==id || Date.now()-forceArm.t > 5000){ forceArm = {g:id, t:Date.now()}; toast(b.dataset.why); return; }
+        forceArm = null; t.force = id;
+      }
       t.m = id; const L = (t.lm||{})[id] || doneLen(t, id); if (L) t.len = L;
       t.mat = Date.now(); markDirty('state'); break;
     }
@@ -2383,6 +2650,12 @@ document.addEventListener('click', ev=>{
       if (o==='ok' && v.o!=='ok' && v.sp>0){ v.sp--; toast(`Opened a spare ${invName(INV.find(i=>i.k===k)).toLowerCase()}. ${v.sp} left.`); }
       v.o = o; p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); break;
     }
+    case 'gotit': {   /* from To buy: an empty one becomes the open one; a low one gets a spare */
+      const p = S.state.profile, k = b.dataset.k, v = invOf(k);
+      if (v.o==='none') v.o = 'ok'; else v.sp = Math.min(20, v.sp + 1);
+      p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state');
+      toast(`${invName(INV.find(i=>i.k===k))}: in stock.`); break;
+    }
     case 'invsp': { const p = S.state.profile, k = b.dataset.k, v = invOf(k); v.sp = Math.max(0, Math.min(20, v.sp + Number(b.dataset.n))); p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); break; }
     case 'ck': ck[b.dataset.k] = b.dataset.v; render(); return;
     case 'cksave': {
@@ -2394,6 +2667,23 @@ document.addEventListener('click', ev=>{
     case 'derm': { const p = S.state.profile; p.derm = p.derm ? null : today(); p.at = Date.now(); markDirty('state'); break; }
     case 'vitall': { const on = vitCount()!==3; for (const v of VITS) t.vit[v.k] = on; t.vat = Date.now(); markDirty('state'); break; }
     case 'gym': { gymOpen = !gymOpenNow(); renderMission(); return; }
+    case 'aiplan': {   /* tap a period: Pro, Max, Free in turn (or the plan the button names) */
+      const A = AI(), k = b.dataset.k, v = b.dataset.v || AI_CYCLE[(AI_CYCLE.indexOf(aiPlanOf(k)) + 1) % AI_CYCLE.length];
+      if (v===A.base) delete A.months[k]; else A.months[k] = v;
+      A.mat[k] = Date.now(); if (!A.start) A.start = aiNow();
+      markDirty('state');
+      const r = aiLedger(k).pop();
+      if (r) toast(`${aiLabel(k)}: ${AI_NM[v]} · ${r.bal>=0 ? `${money(r.bal)} left` : `${money(-r.bal)} short`}`);
+      break;
+    }
+    case 'aibase': { const A = AI(); A.base = b.dataset.v; A.at = Date.now(); if (!A.start) A.start = aiNow(); markDirty('state'); break; }
+    case 'aixadd': {
+      const amt = parseFloat(String(aiDraft.amt||'').replace(/[^0-9.\-]/g,''));
+      if (!(amt>0)){ toast('Enter an amount.'); const el = document.querySelector('.ai-in[data-x="amt"]'); if (el) el.focus(); return; }
+      AI().extra.push({id:Date.now().toString(36) + Math.random().toString(36).slice(2,6), d:today(), nm:String(aiDraft.nm||'').trim().slice(0,40) || 'Other AI', amt:Math.round(amt*100)/100, at:Date.now()});
+      aiDraft = {}; markDirty('state'); toast(`Added ${money(amt)} to this period.`); break;
+    }
+    case 'aixdel': { const x = AI().extra.find(e=>e.id===b.dataset.k); if (x){ x.del = 1; x.at = Date.now(); markDirty('state'); toast(`Removed ${x.nm}.`); } break; }
     case 'bw': setBody(S.state.profile.kg + Number(b.dataset.n)); break;
     case 'target': S.state.profile.target = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
     case 'runs': S.state.profile.runs = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
@@ -2412,7 +2702,8 @@ document.addEventListener('click', ev=>{
     case 'reset': {
       if (!resetArmed){ b.classList.add('armed'); b.textContent = 'Tap again to erase all'; resetArmed = setTimeout(()=>{ b.classList.remove('armed'); b.textContent = 'Reset'; resetArmed = null; }, 4000); return; }
       clearTimeout(resetArmed); resetArmed = null; b.classList.remove('armed'); b.textContent = 'Reset';
-      S = normalize(defaults()); lastCounted = null; lastFull = null; selectedCell = null; recMonth = null; recYear = null;
+      const keepAI = S.state.ai;   /* the AI fund isn't a training log */
+      S = normalize(defaults()); S.state.ai = keepAI; lastCounted = null; lastFull = null; selectedCell = null; recMonth = null; recYear = null;
       markDirty(...DOCS); toast(Gh.on() ? 'Campaign reset. Old logs stay in your GitHub history.' : 'Campaign reset.'); break;
     }
   }
@@ -2420,6 +2711,7 @@ document.addEventListener('click', ev=>{
 });
 document.addEventListener('input', ev=>{
   const el = ev.target;
+  if (el.classList.contains('ai-in') && el.dataset.x){ aiDraft[el.dataset.x] = el.value; return; }
   if (el.classList.contains('w-in')){
     const id = el.dataset.id, r = ensureRow(id);
     const v = parseFloat(String(el.value).replace(',', '.'));
@@ -2434,13 +2726,28 @@ document.addEventListener('input', ev=>{
   }
 });
 document.addEventListener('keydown', ev=>{
-  if (ev.key==='Enter' && (ev.target.classList.contains('w-in') || ev.target.classList.contains('inv-br') || ev.target.id==='bwIn')) ev.target.blur();
+  if (ev.key==='Enter' && ev.target.matches && ev.target.matches('.ai-in[data-x]')){ const add = document.querySelector('[data-act="aixadd"]'); if (add) add.click(); return; }
+  if (ev.key==='Enter' && (ev.target.classList.contains('w-in') || ev.target.classList.contains('inv-br') || ev.target.classList.contains('ai-in') || ev.target.id==='bwIn')) ev.target.blur();
   if (ev.key==='Escape' && !$('ghModal').hidden){ $('ghModal').hidden = true; return; }
   if (ev.key==='Escape' && paramsOpen){ setParams(false); return; }
   if (ev.key==='Escape' && QW[tab] && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)){ QW[tab] = null; render(); }
 });
 document.addEventListener('change', ev=>{
   const el = ev.target;
+  if (el.classList && el.classList.contains('ai-set-in')){   /* AI setup: saved when you leave the field */
+    const A = AI(), f = el.dataset.f;
+    if (f==='cur') A.cur = el.value;
+    else {
+      const v = el.value.trim()==='' && f!=='day' ? 0 : parseFloat(String(el.value).replace(/[^0-9.\-]/g,''));   /* empty = 0 */
+      if (!isFinite(v)){ toast('Enter a number, like 20'); render(); return; }
+      if (f==='day') A.day = Math.min(31, Math.max(1, Math.round(v)));
+      else if (f==='pro' || f==='max') A.plans[f] = Math.max(0, Math.round(v*100)/100);
+      else if (f==='budget') A.budget = Math.max(0, Math.round(v*100)/100);
+      else if (f==='open') A.open = Math.round(v*100)/100;
+    }
+    if (!A.start) A.start = aiNow();
+    A.at = Date.now(); markDirty('state'); render(); return;
+  }
   if (el.classList && el.classList.contains('inv-br')){ const p = S.state.profile, k = el.dataset.k, v = invOf(k); v.br = String(el.value).trim().slice(0,60); p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); return; }
   if (el.id==='bwIn'){
     const v = parseFloat(String(el.value).replace(',', '.'));
@@ -2452,7 +2759,7 @@ document.addEventListener('change', ev=>{
 let selectOnUp = null;
 document.addEventListener('focusin', ev=>{
   const el = ev.target;
-  if (!el.matches || !el.matches('.w-in, #bwIn')) return;
+  if (!el.matches || !el.matches('.w-in, #bwIn, input.ai-set-in, .ai-in[data-x="amt"]')) return;
   selectOnUp = el;
   const v0 = el.value, all = ()=>{ if (document.activeElement===el && el.value===v0) try { el.setSelectionRange(0, el.value.length); } catch(e){} };
   all(); setTimeout(all, 0); setTimeout(all, 60);   /* again after the tap places the cursor, unless you've started typing */
