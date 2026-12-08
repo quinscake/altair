@@ -226,8 +226,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 .pick .L{font-size:14px;font-weight:600}
 .pick .nm{font-size:11px;line-height:1.25;color:var(--dim)}
 .pick .rec{position:absolute;top:-7px;right:6px;font-family:var(--f-display);font-size:11px;color:#fff;background:var(--red);border-radius:2px;padding:3px 5px 2px}
-.pick[aria-pressed="true"]{border-color:var(--blue-hi);background:var(--blue)}
-.pick[aria-pressed="true"] .nm{color:#CFE7E6}
+.pick[aria-pressed="true"],.pick.on{border-color:var(--blue-hi);background:var(--blue)}
+.pick[aria-pressed="true"] .nm,.pick.on .nm{color:#CFE7E6}
+div.pick:hover{border-color:var(--line)}
+div.pick.on:hover{border-color:var(--blue-hi)}
 .pick[aria-disabled="true"]{opacity:.42;cursor:not-allowed}
 .pick[aria-disabled="true"]:hover{border-color:var(--line)}
 .pick .rec.due{background:var(--hold);color:#1a1300}
@@ -400,7 +402,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-hi);outlin
 
 .inv{padding:10px 0;border-top:1px solid var(--line)}
 .k + .inv{border-top:0}
-.inv-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.inv-h{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;padding:2px 0;min-height:30px}
+.inv-b{display:block;margin:1px 0 0 15px;font-size:11.5px;font-weight:400;color:var(--dim)}
+.inv-h .gd-n{display:block}
 .inv-br{width:100%;margin-top:2px;height:26px;padding:0 6px 0 15px;border-radius:4px;border:1px solid transparent;background:transparent;color:var(--dim);font-size:12.5px}
 .inv-br:focus{border-color:var(--line);background:var(--hull-2);color:var(--ink);outline:none}
 .inv-br::placeholder{color:var(--faint)}
@@ -622,41 +626,27 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
 .ai-big em.over{background:#FFD3E3;color:#8C1446}
 .ai-sub{margin-top:10px;font-size:13px;color:#D6DDFF;line-height:1.45}
 .ai-sub b{color:#fff;font-weight:600}
-.ai-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ai-tile{display:grid;gap:4px;justify-items:start;min-width:0;padding:9px 10px;border-radius:14px;border:1.5px solid transparent;background:var(--hull-2);text-align:left}
-.ai-tile:active{opacity:.75}
-.ai-tile.p-max{background:#FDE4EF}
-.ai-tile.now{border-color:var(--cobalt)}
-.ai-tm{font-size:11.5px;font-weight:600;color:var(--dim);white-space:nowrap}
-.ai-tile.now .ai-tm{color:var(--cobalt)}
-.ai-pl{font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:999px;background:#fff;color:var(--ink)}
-.p-pro .ai-pl,.ai-pl.p-pro{background:var(--cobalt);color:#fff}
-.p-max .ai-pl,.ai-pl.p-max{background:var(--pink);color:#fff}
-.ai-tb{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
-.ai-tb.neg{color:var(--nogo)}
-.ai-say{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:#E9F6F1;font-size:13.5px;line-height:1.4}
-.ai-say.short{background:#FCEAEA}
-.ai-go{flex-shrink:0;font-weight:700;font-size:13px;color:var(--cobalt);padding:8px 0}
-.ai-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
-.ph + .ai-row{border-top:0}
-.ai-row > span:first-child{min-width:0}
-.ai-row small{display:block;font-size:11.5px;color:var(--dim)}
-.ai-v{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
-.ai-rt{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.ai-x{width:34px;height:34px;border-radius:50%;color:var(--dim);font-size:18px;line-height:1}
-.ai-x:active{background:var(--hull-2)}
-.ai-form{display:grid;grid-template-columns:1fr 104px auto;gap:8px;margin-top:12px}
+.ai-bar{height:8px;margin-top:14px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+.ai-bar i{display:block;height:100%;border-radius:inherit;background:#fff}
+.ai-first{display:flex;align-items:center;gap:8px;margin:10px 0 8px;padding:0 12px;border-radius:12px;background:#fff}
+.ai-first span{font-family:"Outfit",var(--f-display);font-weight:700;font-size:20px;color:var(--ink)}
+.ai-first .ai-in{border:0;padding:0;height:48px;font-size:20px}
+.ai-m{display:grid;grid-template-columns:1fr auto 92px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.ph + .ai-m{border-top:0}
+.ai-m.past .ai-ml{color:var(--faint)}
+.ai-ml{font-size:14px;font-weight:600;white-space:nowrap}
+.ai-ml small{margin-left:7px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
+.ai-tg{display:flex;gap:6px}
+.ai-t{min-width:52px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--dim);background:#fff}
+.ai-t.t-pro[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.ai-t.t-max[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ai-v{font-family:var(--f-mono);font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+@media (max-width:350px){.ai-m{grid-template-columns:1fr auto 74px;gap:6px}.ai-t{min-width:44px;padding:0 9px}.ai-ml small{display:block;margin:2px 0 0}.ai-v{font-size:12px}}
 .ai-in{width:100%;height:40px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:var(--f-body);font-size:16px}
 .ai-in:focus{outline:none;border-color:var(--cobalt)}
 .ai-set{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .ph + .ai-set{border-top:0}
 .ai-set small{display:block;font-size:11.5px;color:var(--dim)}
-.ai-seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;height:40px}
-.ai-seg button{font-weight:600;font-size:13px;color:var(--dim)}
-.ai-seg button + button{border-left:1.5px solid var(--line)}
-.ai-seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
-.ai-hist{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
-.ph + .ai-hist{border-top:0}
 .ai-note{margin:10px 0 0;font-size:12px;color:var(--dim);line-height:1.45}
 
 /* laptop: Altair is phone-first, so a laptop shows the same single column, centred, with the tabs in the header */
@@ -730,7 +720,6 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
       <button class="gym-go" id="gymGo" data-act="gym"></button>
       <div id="gymBody">
         <div class="picker" id="picker"></div>
-        <div class="lens" id="lens"></div>
         <ul class="list" id="list"></ul>
         <div class="tally" id="tally"><span id="tallyText"></span><div class="bar" style="width:38%"><span id="tallyBar" style="width:0%"></span></div></div>
       </div>
@@ -782,30 +771,22 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
     <div class="panel" id="skToday"></div>
     <div class="panel" id="skWeek"></div>
     <div class="qw" role="group" aria-label="More skin">
-      <button class="qw-b" data-act="qw" data-g="skin" data-k="stage" aria-expanded="false" aria-controls="skq-stage">Stage</button>
+      <button class="qw-b" data-act="qw" data-g="skin" data-k="stage" aria-expanded="false" aria-controls="skq-stage">Routine</button>
       <button class="qw-b" data-act="qw" data-g="skin" data-k="inv" aria-expanded="false" aria-controls="skq-inv">Inventory</button>
       <button class="qw-b" data-act="qw" data-g="skin" data-k="guide" aria-expanded="false" aria-controls="skq-guide">Guide</button>
-      <button class="qw-b" data-act="qw" data-g="skin" data-k="miles" aria-expanded="false" aria-controls="skq-miles">Timeline</button>
-      <button class="qw-b" data-act="qw" data-g="skin" data-k="react" aria-expanded="false" aria-controls="skq-react">Reactions</button>
     </div>
-    <div class="qwp" id="skq-stage" data-g="skin" data-k="stage" hidden><div class="panel" id="skStages"></div></div>
+    <div class="qwp" id="skq-stage" data-g="skin" data-k="stage" hidden><div class="panel" id="skStages"></div><div class="panel" id="skMiles"></div></div>
     <div class="qwp" id="skq-inv" data-g="skin" data-k="inv" hidden><div class="panel" id="skInv"></div></div>
-    <div class="qwp" id="skq-guide" data-g="skin" data-k="guide" hidden><div class="panel" id="skGuide"></div></div>
-    <div class="qwp" id="skq-miles" data-g="skin" data-k="miles" hidden><div class="panel" id="skMiles"></div></div>
-    <div class="qwp" id="skq-react" data-g="skin" data-k="react" hidden><div class="panel" id="skReact"></div></div>
+    <div class="qwp" id="skq-guide" data-g="skin" data-k="guide" hidden><div class="panel" id="skGuide"></div><div class="panel" id="skReact"></div></div>
   </section>
 
-  <!-- AI: a monthly fund for AI subscriptions and a plan per billing period -->
-  <section class="view" id="v-ai" aria-label="AI fund">
+  <!-- AI: a yearly budget; pick Pro or Max for each month and it comes off -->
+  <section class="view" id="v-ai" aria-label="AI budget">
     <div class="ai-hero" id="aiHero"></div>
     <div class="panel" id="aiPlan"></div>
     <div class="qw" role="group" aria-label="More AI">
-      <button class="qw-b" data-act="qw" data-g="ai" data-k="spend" aria-expanded="false" aria-controls="aiq-spend">Spending</button>
-      <button class="qw-b" data-act="qw" data-g="ai" data-k="hist" aria-expanded="false" aria-controls="aiq-hist" id="aiHistB">History</button>
       <button class="qw-b" data-act="qw" data-g="ai" data-k="setup" aria-expanded="false" aria-controls="aiq-setup">Setup</button>
     </div>
-    <div class="qwp" id="aiq-spend" data-g="ai" data-k="spend" hidden><div class="panel" id="aiSpend"></div></div>
-    <div class="qwp" id="aiq-hist" data-g="ai" data-k="hist" hidden><div class="panel" id="aiHist"></div></div>
     <div class="qwp" id="aiq-setup" data-g="ai" data-k="setup" hidden><div class="panel" id="aiSetup"></div></div>
   </section>
 </div>
@@ -846,6 +827,10 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
   <div class="prm">
     <div class="prm-h"><b>Runs / week</b><span>minimum, any days</span></div>
     <div class="seg" id="runSeg"></div>
+  </div>
+  <div class="prm">
+    <div class="prm-h"><b>Gym session</b><span>how much of each list</span></div>
+    <div class="seg" id="lenSeg"></div>
   </div>
   <div class="prm">
     <div class="set-row">
@@ -1097,7 +1082,7 @@ const DOCS = ['state','history','lifts','body'];
 const LS_KEY = 'ascan-campaign-v1';
 let S = null;
 
-function freshToday(d, m, len){ return {d, m:m||'push', len:len||3, lm:{}, ex:{}, vit:{c:false,dha:false,zn:false}, p:0, pl:[], fc:{}, pq:null, sk:{am:false,pm:false}, run:{d:false,min:0}, force:null}; }
+function freshToday(d, m, len){ return {d, m:m||'push', len:len||3, lm:{}, ex:{}, vit:{c:false,dha:false,zn:false}, p:0, pl:[], fc:{}, pq:null, sk:{am:false,pm:false}, run:{d:false,min:0}}; }
 function defaults(){
   const t = today(), x = {};
   for (const [id,e] of Object.entries(EX)) if (e.b) x[id] = [{d:'base', w:e.b[0], u:e.b[1], h:0}];
@@ -1129,8 +1114,9 @@ function normalize(s){
   if (!PQ.some(q=>q.k===st.today.pq)) st.today.pq = null;
   if (![1,2,3].includes(st.profile.runs)) st.profile.runs = 2;
   if (!st.profile.ns) st.profile.ns = today();   /* the day skin, run and one-tap protein began: weeks before it aren't judged on them */
-  st.ai = normAI(st.ai);   /* AI fund (Dec 2026) */
-  if (!MISSIONS.some(m=>m.id===st.today.force)) st.today.force = null;
+  /* AI budget (Dec 2026) in state.aib; the first version (state.ai, a monthly fund) hands over its prices and picked months */
+  st.aib = normAI(st.aib || (st.ai && {plans:st.ai.plans, months:st.ai.months, mat:st.ai.mat, start:st.ai.start, at:st.ai.at}));
+  delete st.ai;
   st.today.m = mapM(st.today.m);
   if (!MISSIONS.some(m=>m.id===st.today.m)) st.today.m = 'push';
   s.history.days = s.history.days && typeof s.history.days==='object' ? s.history.days : {};
@@ -1202,7 +1188,23 @@ const missionTotal = () => sessions().reduce((a,s)=>a + Math.max(1, s.ms.length)
 const rankTotal = () => missionTotal() + runDays().length;
 function daysSinceLast(){ const s = sessions(); return s.length ? dayDiff(s[s.length-1].d, today()) : null; }
 function gapBeforeToday(){ const s = sessions().filter(x=>x.d<today()); return s.length ? dayDiff(s[s.length-1].d, today()) : null; }
-/* planner: the most-behind group that has had two full rest days */
+/* the gym order is locked (Dec 2026): Push → Pull → Legs, picking up after the group you trained last */
+const ORDER = ['push','pull','legs'];
+function lastTrained(){
+  const s = sessions().filter(x => x.d < today());
+  if (!s.length) return null;
+  const ms = s[s.length-1].ms.filter(g => ORDER.includes(g));
+  if (ms.length < 2) return ms[0] || null;
+  /* a double day: the later one in the order (Push + Pull → Pull) */
+  return ms.find(g => ms.includes(ORDER[(ORDER.indexOf(g) + 2) % 3])) || ms[ms.length-1];
+}
+function lockedGroup(){
+  const started = ORDER.find(g => todayHas(g));   /* already training today: stay on it */
+  if (started) return started;
+  const last = lastTrained();
+  return last ? ORDER[(ORDER.indexOf(last) + 1) % 3] : 'push';
+}
+/* when each group last trained (for rest info and the Record) */
 function groupLast(){
   const last = {push:null,pull:null,legs:null}, t = today();
   for (const [id, arr] of Object.entries(S.lifts.x)){
@@ -1227,29 +1229,13 @@ function plan(){
     const deficit = tot>=12 ? Math.max(-1, Math.min(1, (exp - sets[g])/Math.max(1,exp))) : 0;
     info[g] = {g, d, resting: d!==null && d<REST_DAYS, readyOn: last[g] ? addDays(last[g], REST_DAYS) : t, deficit, sets:sets[g], score:(d===null ? 30 : Math.min(d,30)) + 4*deficit};
   }
-  /* groups already done today drop out, so NEXT points at an open group for a second session */
   const done = missionsDone();
   for (const g in info) info[g].today = done.includes(g);
-  const order = MISSIONS.map(m=>info[m.id]), open = order.filter(x=>!x.resting && !x.today);
-  let best;
-  if (open.length){ best = open[0]; for (const x of open) if (x.score > best.score + 1e-9) best = x; }
-  else best = order.find(x=>x.today) || order.slice().sort((a,b)=> a.readyOn<b.readyOn ? -1 : a.readyOn>b.readyOn ? 1 : 0)[0];
-  const due = open.length>0 && anyHist && (best.d===null || best.d>=7 || best.deficit>=0.5);
-  return {next:best.g, info, due, allResting:!open.length && !done.length, doneToday:done};
+  const open = MISSIONS.map(m=>info[m.id]).filter(x=>!x.resting && !x.today);
+  return {next:lockedGroup(), info, allResting:!open.length && !done.length, doneToday:done};
 }
-const recommended = () => plan().next;
+const recommended = () => lockedGroup();
 function todayHas(g){ return Object.entries(T().ex).some(([id,e]) => e && e.done && EX[id] && EX[id].g===g); }
-function blockReason(g, P){
-  if (todayHas(g) || T().force===g) return null;   /* started today, or you chose it anyway: keep going */
-  const inf = P.info[g];
-  if (inf.resting) return `Cooldown · ready ${DOW[parseD(inf.readyOn).getDay()]}`;
-  if (P.due && g!==P.next) return `After ${missionOf(P.next).name}`;
-  return null;
-}
-function whyLong(g, P){
-  const inf = P.info[g];
-  return inf.resting ? `${missionOf(g).name} rests until ${DOW[parseD(inf.readyOn).getDay()]}. Tap again to train it anyway.` : `${missionOf(P.next).name} is due first. Tap again to do ${missionOf(g).name} anyway.`;
-}
 const weekCount = () => { const mon = mondayOf(today()); return sessions().filter(s=>s.d>=mon).length; };
 /* a week counts when gym and runs both hit their minimum (runs only from the week tracking began) */
 function weekStreak(){
@@ -1382,22 +1368,19 @@ function mergeToday(a, b){   /* a = GitHub's copy, b = this device's */
   if ((b.pat||0) > (a.pat||0)){ t.p = b.p; t.pl = clone(b.pl); t.fc = clone(b.fc); t.pq = b.pq; t.pat = b.pat; }
   if ((b.sat||0) > (a.sat||0)){ t.sk = clone(b.sk); t.sat = b.sat; }
   if ((b.rat||0) > (a.rat||0)){ t.run = clone(b.run); t.rat = b.rat; }
-  if ((b.mat||0) > (a.mat||0)){ t.m = b.m; t.len = b.len; t.lm = clone(b.lm); t.force = b.force || null; t.mat = b.mat; }
+  if ((b.mat||0) > (a.mat||0)){ t.m = b.m; t.len = b.len; t.lm = clone(b.lm); t.mat = b.mat; }
   return t;
 }
-/* AI fund: newer settings win; each period's plan and each extra keep their own newest edit (a removed extra stays as a tombstone) */
+/* AI budget: newer settings win; each month keeps its own newest pick (a cleared month wins by its stamp too) */
 function mergeAI(R, L){
-  if (stampOf(L) > stampOf(R)) for (const f of ['cur','budget','day','start','open','base','plans','at']) R[f] = clone(L[f]);
+  if (stampOf(L) > stampOf(R)) for (const f of ['budget','day','start','plans','at']) R[f] = clone(L[f]);
   for (const [k, at] of Object.entries(L.mat)) if (at > (R.mat[k]||0)){ R.mat[k] = at; if (L.months[k]) R.months[k] = L.months[k]; else delete R.months[k]; }
-  const xm = new Map(R.extra.map(x => [x.id, x]));
-  for (const x of L.extra){ const o = xm.get(x.id); if (!o || stampOf(x) > stampOf(o)) xm.set(x.id, x); }
-  R.extra = [...xm.values()].sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
   return R;
 }
 function mergeStates(remote, local){
   const R = normalize(clone(docsOf(remote))), L = normalize(clone(docsOf(local))), out = R;
   if (stampOf(L.state.profile) > stampOf(R.state.profile)) out.state.profile = L.state.profile;
-  out.state.ai = mergeAI(R.state.ai, L.state.ai);
+  out.state.aib = mergeAI(R.state.aib, L.state.aib);
   for (const [d, r] of Object.entries(L.history.days)) if (richness(r) > richness(out.history.days[d])) out.history.days[d] = r;
   const bw = new Map(R.body.w.map(e => [e.d, e]));
   for (const e of L.body.w){ const o = bw.get(e.d); if (!o || stampOf(e) > stampOf(o)) bw.set(e.d, e); }
@@ -2039,14 +2022,13 @@ const Quote = (() => {
 
 function alertMsg(){
   const ds = daysSinceLast(), wc = weekCount(), target = S.state.profile.target, P = plan();
-  const dow = parseD(today()).getDay(), nm = missionOf(P.next).name, inf = P.info[P.next];
+  const dow = parseD(today()).getDay(), nm = missionOf(P.next).name;
   if (isCounted()) return isFull() ? {k:'go', t:'Session complete. Eat, sleep, recover.'} : {k:'go', t:'Logged. Finish the list to complete it.'};
   if (ds===null) return {k:'build', t:'Day 1. Train to grow the tree.'};
   const rneed = runMin()-runWeek(), dl = daysLeftInWeek();
   if (!T().run.d && rneed>0 && rneed>=dl) return {k:'hold', t: rneed===1 ? `One run left to make ${runMin()} this week. Today works.` : `${rneed} runs left, ${dl} days. Run today.`};
   if (ds>=14) return {k:'hold', t:`${ds} days since your last session. Weights start a little lighter today, so ease back in.`};
   if (P.allResting) return {k:'hold', t:'Push, Pull and Legs are in cooldown. Rest day.'};
-  if (P.due) return {k:'hold', t: inf.d===null ? `${nm} not trained yet. ${nm} today.` : inf.d>=7 ? `${nm} overdue: ${inf.d} days. ${nm} today.` : `${nm} is behind on sets. ${nm} today.`};
   if (ds>=7) return {k:'hold', t:`${ds} days off. Do a Short session today.`};
   if (ds>=4) return {k:'hold', t:`${ds} days since last session. Go soon.`};
   if ((dow===0 || dow===6) && wc<target) return {k:'hold', t:`${wc}/${target} this week. Go today.`};
@@ -2073,26 +2055,12 @@ function metaHtml(id){
 let gymOpen = null;   /* null: opens by itself once a lift is ticked today; true/false after a tap */
 const gymOpenNow = () => gymOpen===null ? Object.values(T().ex).some(e=>e && e.done) : gymOpen;
 function renderMission(){
-  const P = plan(), t = T();
-  if (!todayHas(t.m) && blockReason(t.m, P) && !blockReason(P.next, P)){ t.m = P.next; const L = (t.lm||{})[t.m]; if (L) t.len = L; markDirty('state'); }
-  const m = missionOf(t.m), blocked = blockReason(t.m, P), open = gymOpenNow();
-  const tag = P.doneToday.includes(t.m) ? 'Done' : (t.m===P.next && !blocked) ? (P.due ? 'Due' : 'Next') : '';
+  const P = plan(), t = T(), g = P.next;
+  if (t.m!==g){ t.m = g; const L = (t.lm||{})[g]; if (L) t.len = L; markDirty('state'); }
+  const m = missionOf(g), open = gymOpenNow(), doneT = P.doneToday.includes(g), after = ORDER[(ORDER.indexOf(g)+1)%3];
   $('gymBody').hidden = !open; $('gymGo').hidden = open; $('gymTg').hidden = !open; $('gymTg').textContent = 'Hide';
-  $('gymGo').innerHTML = blocked
-    ? `<span class="gg-t">${P.allResting ? 'Rest day' : `${m.name} is cooling down`}</span><span class="gg-s">See when each group is ready</span><span class="gg-go">See</span>`
-    : `<span class="gg-t">${m.name}${tag ? ` <em>${tag}</em>` : ''}</span><span class="gg-s">${LENS.find(l=>l.v===t.len).nm} · ${fmtMin(estMinutes(m,t.len))}</span><span class="gg-go">${tag==='Done' ? 'Open' : 'Start'}</span>`;
-  $('picker').innerHTML = MISSIONS.map(x=>{
-    const why = blockReason(x.id, P), doneT = P.doneToday.includes(x.id);
-    const tag = doneT ? '<span class="rec done">Done</span>' : (x.id===P.next && !why) ? `<span class="rec${P.due?' due':''}">${P.due?'Due':'Next'}</span>` : '';
-    return `<button class="pick" data-act="mission" data-id="${x.id}" aria-pressed="${x.id===t.m && !blocked}"${why?` aria-disabled="true" data-why="${whyLong(x.id,P)}"`:''}>${tag}<span class="L">${x.name}</span><span class="nm">${why || x.sub}</span></button>`;
-  }).join('');
-  $('lens').hidden = !!blocked; $('tally').hidden = !!blocked;
-  if (blocked){
-    const rows = MISSIONS.map(x=>{ const inf = P.info[x.id]; const st = P.doneToday.includes(x.id) ? 'Done today' : inf.resting ? `Ready ${DOW[parseD(inf.readyOn).getDay()]}` : (blockReason(x.id,P) || 'Open'); return `<div class="cool-r"><span>${x.name}</span><span>${st}</span></div>`; }).join('');
-    $('list').innerHTML = `<li class="cool"><b>${P.allResting ? 'Rest day' : `${m.name} is in cooldown`}</b><p>Every group is still recovering from its last session. Rest today, or tap a group twice to train it anyway.</p>${rows}</li>`;
-    return;
-  }
-  $('lens').innerHTML = LENS.map(l=>`<button data-act="len" data-v="${l.v}" aria-pressed="${t.len===l.v}">${l.nm}<small>${fmtMin(estMinutes(m,l.v))}</small></button>`).join('');
+  $('gymGo').innerHTML = `<span class="gg-t">${m.name}${doneT ? ' <em>Done</em>' : ''}</span><span class="gg-s">${LENS.find(l=>l.v===t.len).nm} · ${fmtMin(estMinutes(m,t.len))} · then ${missionOf(after).name}</span><span class="gg-go">${doneT ? 'Open' : 'Start'}</span>`;
+  $('picker').innerHTML = [g, after, ORDER[(ORDER.indexOf(g)+2)%3]].map((x, i) => `<div class="pick${i===0 ? ' on' : ''}"${i===0 ? ' aria-current="step"' : ''}><span class="L">${missionOf(x).name}</span><span class="nm">${i===0 ? (doneT ? 'Done today' : 'Today') : i===1 ? 'Next' : 'After that'}</span></div>`).join('');   /* the order from today, locked */
   const items = missionItems(m, t.len);
   $('list').innerHTML = items.map(id=>{
     const e = EX[id], r = rowState(id), pri = isPri(m,id), done = !!r.done;
@@ -2112,7 +2080,6 @@ function renderMission(){
   const doneN = items.filter(id=>t.ex[id] && t.ex[id].done).length;
   $('tallyText').textContent = `${doneN}/${items.length} done`;
   $('tallyBar').style.width = `${Math.round(doneN/items.length*100)}%`;
-
 }
 
 const RUN_MINS = [20,30,45,60];
@@ -2158,6 +2125,9 @@ function renderParams(skipInput){
   const rs = $('runSeg');
   if (!rs.children.length) rs.innerHTML = [1,2,3].map(n=>`<button data-act="runs" data-n="${n}">${n} run${n>1?'s':''}</button>`).join('');
   for (const x of rs.children) x.setAttribute('aria-pressed', runMin()===Number(x.dataset.n));
+  const ls = $('lenSeg');
+  if (!ls.children.length) ls.innerHTML = LENS.map(l=>`<button data-act="len" data-v="${l.v}">${l.nm}</button>`).join('');
+  for (const x of ls.children) x.setAttribute('aria-pressed', T().len===Number(x.dataset.v));
   if (paramsOpen) renderBodyChart();
 }
 
@@ -2173,11 +2143,11 @@ function renderProgram(){
       }).join('');
       return `<div class="pl-g"><div class="pl-h">${m.name}${m.id===rec ? '<span class="trend t-next">Next</span>' : ''}</div>${rows}</div>`;
     }).join('')}
-    <p class="small muted" style="margin:14px 0 0">Next is the group most behind that has rested 2 days. Tap <b>Top</b> when every set hits the top reps; it goes heavier next time. <span class="pri"></span> = in Short.</p></div>`;
+    <p class="small muted" style="margin:14px 0 0">Groups go in a fixed order, Push → Pull → Legs, picking up after your last session. Tap <b>Top</b> when every set hits the top reps; it goes heavier next time. <span class="pri"></span> = in Short.</p></div>`;
 }
 
 /* ---------- SKIN ---------- */
-let skWk = 0, skSel = null, ck = {};   /* calendar week offset, selected day, check-in draft */
+let skWk = 0, skSel = null, ck = {}, invOpen = new Set();   /* calendar week offset, selected day, check-in draft, inventory rows opened */
 /* a panel heading for the parts behind Skin's quiet words */
 const qh = (head, aside) => `<div class="ph"><span class="k">${head}</span><span class="aside">${aside||''}</span></div>`;
 /* a day's products: what was recorded for past days, the plan otherwise */
@@ -2206,12 +2176,13 @@ function renderSkin(){
     const nx = INV_NEXT[it.k];
     if (short) buy.push({k:it.k, t:nm + (nx ? ` (next: ${nx.br})` : '') + (need.from ? ` · by ${niceDate(need.from)}` : '')});
     const tag = !need ? `<span class="sk-st">${it.k==='vitc' ? 'Stage 2' : 'Not in use'}</span>` : need.from ? `<span class="sk-st">From ${niceDate(need.from)}</span>` : `<span class="sk-st on">${need.spot ? 'New pimples' : 'In use'}</span>`;
+    const op = invOpen.has(it.k), br = v.br || it.br || (SKP[it.k] && SKP[it.k].br) || '';
     return `<div class="inv${short?' short':''}">
-      <div class="inv-h"><span class="gd-n">${SK_COL[it.k] ? `<i class="skd on" style="--c:${SK_COL[it.k]}"></i>` : '<i class="skd on" style="--c:var(--faint)"></i>'}${nm}</span>${tag}</div>
-      <input class="inv-br" data-k="${it.k}" value="${(v.br || it.br || SKP[it.k]?.br || '').replace(/"/g,'&quot;')}" placeholder="Which one? (brand)" aria-label="${nm} brand" autocomplete="off">
+      <button class="inv-h" data-act="invx" data-k="${it.k}" aria-expanded="${op}"><span class="gd-n">${SK_COL[it.k] ? `<i class="skd on" style="--c:${SK_COL[it.k]}"></i>` : '<i class="skd on" style="--c:var(--faint)"></i>'}${nm}${!op && br ? `<small class="inv-b">${esc(br)}</small>` : ''}</span>${tag}</button>
+      ${op ? `<input class="inv-br" data-k="${it.k}" value="${(v.br || it.br || SKP[it.k]?.br || '').replace(/"/g,'&quot;')}" placeholder="Which one? (brand)" aria-label="${nm} brand" autocomplete="off">
       ${FLY.filter(f=>f.k===it.k && !f.next).map(f=>`<div class="inv-fly${flyGot(f.id)?' got':''}"><b>Before you fly</b> · ${flyGot(f.id) ? 'Bought ✓' : `buy ${f.n}`}</div>`).join('')}
       ${INV_PH[it.k] ? `<div class="inv-ph ${INV_PH[it.k].l}"><b>${PH_NM[INV_PH[it.k].l]}</b> · ${INV_PH[it.k].t}</div>` : ''}
-      ${nx ? `<div class="inv-nx"><b>Next:</b> ${nx.br}<span>${nx.when}</span>${NEXT_PH[it.k] ? `<span class="inv-ph ${nx.ph||'easy'}" style="padding:0">${NEXT_PH[it.k]}</span>` : ''}${FLY.filter(f=>f.k===it.k && f.next).map(f=>`<span class="inv-fly${flyGot(f.id)?' got':''}" style="padding:0"><b>Before you fly</b> · ${flyGot(f.id) ? 'Bought ✓' : `buy ${f.n}`}</span>`).join('')}</div>` : ''}
+      ${nx ? `<div class="inv-nx"><b>Next:</b> ${nx.br}<span>${nx.when}</span>${NEXT_PH[it.k] ? `<span class="inv-ph ${nx.ph||'easy'}" style="padding:0">${NEXT_PH[it.k]}</span>` : ''}${FLY.filter(f=>f.k===it.k && f.next).map(f=>`<span class="inv-fly${flyGot(f.id)?' got':''}" style="padding:0"><b>Before you fly</b> · ${flyGot(f.id) ? 'Bought ✓' : `buy ${f.n}`}</span>`).join('')}</div>` : ''}` : ''}
       <div class="inv-c"><span class="lab">Open</span><div class="invseg">${INV_O.map(([o,l])=>`<button data-act="invo" data-k="${it.k}" data-v="${o}" aria-pressed="${v.o===o}">${l}</button>`).join('')}</div>
         <span class="lab">Spares</span><span class="ctl"><button class="sq" data-act="invsp" data-k="${it.k}" data-n="-1" aria-label="One fewer spare ${nm}">−</button><b class="mono">${v.sp}</b><button class="sq" data-act="invsp" data-k="${it.k}" data-n="1" aria-label="One more spare ${nm}">+</button></span></div>
     </div>`;
@@ -2290,111 +2261,74 @@ function renderSkin(){
     <p class="small muted" style="margin:10px 0 0">See the dermatologist sooner for new dents, irritation that won't settle, itchy same-size bumps on the forehead or hairline, or greasy yellow flakes beside the nose.</p>`;
 }
 
-/* ---------- AI fund (Dec 2026) ----------
-   A monthly budget for AI subscriptions that rolls over. Each billing period starts on the renewal day (ai.day) and adds ai.budget;
-   that period's plan (ai.months[key], else the usual plan ai.base) and any other AI spending (ai.extra) come out of it. What's left
-   carries into the next period, so a run of Pro periods saves up for a Max one. A period's key is the month it starts in ('2026-12').
-   Lives in state.ai so older copies of the app keep it when they save. Stamps for merging: ai.at (settings), ai.mat[key], extra[].at. */
-const AI_NM = {pro:'Pro', max:'Max', free:'Free'};
+/* ---------- AI budget (Dec 2026) ----------
+   One yearly budget. For each month you pick Pro or Max (or nothing) and its price comes off the budget; what's left is
+   what you can still plan. Months run from the charge day (ai.day) to the day before it; a month's key is the month its
+   charge falls in ('2026-12'). The budget year is the twelve months from ai.start and then starts over. Pesos only.
+   Lives in state.aib, a key older copies of the app don't know and so leave alone. Stamps for merging: at (settings), mat[key]. */
+const AI_NM = {pro:'Pro', max:'Max'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function normAI(a){
   const o = x => x && typeof x==='object' && !Array.isArray(x) ? x : {}, n = (x, d) => isFinite(parseFloat(x)) ? Math.round(parseFloat(x)*100)/100 : d;
   a = o(a);
-  const out = {v:1, cur:'PHP', budget:Math.max(0, n(a.budget, 0)), day:Math.min(31, Math.max(1, Math.round(n(a.day, 1)))),
-    start:/^\d{4}-\d{2}$/.test(a.start||'') ? a.start : '', open:n(a.open, 0), base:AI_NM[a.base] ? a.base : 'pro',
-    plans:{pro:Math.max(0, n(o(a.plans).pro, 0)), max:Math.max(0, n(o(a.plans).max, 0)), free:0}, months:{}, mat:{}, extra:[], at:+a.at||0};
+  const v1 = a.v!==2;   /* the first version (a monthly fund, 8 Dec) meant budget and day differently: keep its prices and picked months */
+  const out = {v:2, budget:v1 ? 0 : Math.max(0, n(a.budget, 0)), day:v1 ? 7 : Math.min(31, Math.max(1, Math.round(n(a.day, 7)))),
+    start:/^\d{4}-\d{2}$/.test(a.start||'') ? a.start : '', plans:{pro:Math.max(0, n(o(a.plans).pro, 0)), max:Math.max(0, n(o(a.plans).max, 0))},
+    months:{}, mat:{}, at:+a.at||0};
   for (const [k, v] of Object.entries(o(a.months))) if (/^\d{4}-\d{2}$/.test(k) && AI_NM[v]) out.months[k] = v;
   for (const [k, v] of Object.entries(o(a.mat))) if (/^\d{4}-\d{2}$/.test(k) && +v) out.mat[k] = +v;
-  out.extra = (Array.isArray(a.extra) ? a.extra : []).filter(x => x && x.id && /^\d{4}-\d{2}-\d{2}$/.test(x.d||''))
-    .map(x => Object.assign({id:String(x.id), d:x.d, nm:String(x.nm||'').slice(0,40), amt:Math.max(0, n(x.amt, 0)), at:+x.at||0}, x.del ? {del:1} : {}));
   return out;
 }
-const AI = () => S.state.ai;
+const AI = () => S.state.aib;
 const aiYM = k => [+k.slice(0,4), +k.slice(5,7)-1];
 const aiKey = (y, m) => `${y}-${pad(m+1)}`;
 const aiShift = (k, n) => { const [y, m] = aiYM(k), d = new Date(y, m+n, 1); return aiKey(d.getFullYear(), d.getMonth()); };
 const aiStartOf = k => { const [y, m] = aiYM(k); return `${k}-${pad(Math.min(AI().day, new Date(y, m+1, 0).getDate()))}`; };   /* the 31st becomes the 28th in February */
 const aiNow = () => { const t = today(), k = t.slice(0,7); return t >= aiStartOf(k) ? k : aiShift(k, -1); };
-const aiFirst = () => { const A = AI(), n = aiNow(); return A.start && A.start <= n ? A.start : n; };
-const aiPlanOf = k => AI().months[k] || AI().base;
-const md = s => { const d = parseD(s); return `${MON[d.getMonth()]} ${d.getDate()}`; };   /* 'Jan 8', as the periods read */
+/* the current budget year: twelve months from ai.start, then the next twelve */
+const aiYear = () => { const A = AI(), n = aiNow(); let y = A.start && A.start <= n ? A.start : n; while (aiShift(y, 12) <= n) y = aiShift(y, 12); return y; };
+const md = s => { const d = parseD(s); return `${MON[d.getMonth()]} ${d.getDate()}`; };   /* 'Jan 7' */
 const aiLabel = k => { const d = parseD(aiStartOf(k)); return `${MON[d.getMonth()]} ${d.getDate()}${d.getMonth()===0 ? ` ’${String(d.getFullYear()).slice(2)}` : ''}`; };
-const aiRange = k => { const a = parseD(aiStartOf(k)), b = parseD(addDays(aiStartOf(aiShift(k,1)), -1)); return `${MON[a.getMonth()]} ${a.getDate()} – ${MON[b.getMonth()]} ${b.getDate()}`; };
-const aiExtras = k => { const a = aiStartOf(k), b = aiStartOf(aiShift(k,1)); return AI().extra.filter(x => !x.del && x.d>=a && x.d<b); };
 function money(v){
   const a = Math.abs(v), dp = Math.round(a*100)%100 ? 2 : 0;
   let s; try { s = new Intl.NumberFormat('en-US', {style:'currency', currency:'PHP', minimumFractionDigits:dp, maximumFractionDigits:dp}).format(a); } catch(e){ s = `₱${a.toFixed(dp)}`; }
   return (v<0 ? '−' : '') + s;
 }
-/* every period from the first through `until`: plan, cost, other spending and the balance left at its end. alt = what-if plans */
-function aiLedger(until, alt){
-  const A = AI(), out = []; let bal = A.open;
-  for (let k = aiFirst(), i = 0; k <= until && i < 400; k = aiShift(k, 1), i++){
-    const plan = (alt && alt[k]) || aiPlanOf(k), cost = A.plans[plan] || 0, ext = aiExtras(k).reduce((s, x) => s + x.amt, 0);
-    bal = Math.round((bal + A.budget - cost - ext)*100)/100;
-    out.push({k, plan, cost, ext, bal});
-  }
-  return out;
+function aiTotals(){
+  const A = AI(), y = aiYear(), r = {y, spent:0, pro:0, max:0};
+  for (let i = 0; i < 12; i++){ const p = A.months[aiShift(y, i)]; if (p){ r.spent += A.plans[p] || 0; r[p]++; } }
+  r.left = Math.round((A.budget - r.spent)*100)/100;
+  return r;
 }
-/* the next Max already planned (if any); if it doesn't fit, or none is planned, the first period one would fit without going below zero */
-function aiNextMax(){
-  const now = aiNow(), A = AI();
-  if (!A.plans.max) return {};
-  const planned = aiLedger(aiShift(now, 24)).find(r => r.k > now && r.plan==='max') || null;
-  if (planned && planned.bal >= 0) return {planned};
-  const skip = planned ? {[planned.k]: A.base} : {};
-  for (let i = 1; i <= 24; i++){
-    const k = aiShift(now, i), r = aiLedger(k, Object.assign({}, skip, {[k]:'max'})).pop();
-    if (r && r.bal >= 0) return {planned, fit:{k, bal:r.bal}};
-  }
-  return {planned};
-}
-let aiDraft = {};   /* the "other spending" form, kept across redraws */
 function renderAI(){
-  const A = AI(), t = today(), now = aiNow(), ready = A.budget>0 || A.plans.max>0 || A.plans.pro>0;
-  const L = aiLedger(aiShift(now, 11)), i = L.findIndex(r => r.k===now), cur = L[i], before = i>0 ? L[i-1].bal : A.open;
-  const nextAt = aiStartOf(aiShift(now, 1)), renewed = t===aiStartOf(now), other = A.base==='free' ? 'Free' : 'Pro';
-  /* the card: what's left this period */
-  $('aiHero').innerHTML = `<div class="ai-top"><span>AI fund<i class="ko" lang="ko">예산</i></span><span class="ai-dd">${renewed ? 'Renewed today' : `Next charge ${md(nextAt)} · D-${dayDiff(t, nextAt)}`}</span></div>` +
-    (ready ? `<div class="ai-big">${money(Math.abs(cur.bal))}<em class="${cur.bal<0 ? 'over' : 'left'}">${cur.bal<0 ? 'over' : 'left'}</em></div>
-      <div class="ai-sub"><b>${aiRange(now)} · ${AI_NM[cur.plan]}</b><br>${i>0 ? 'Carried in' : 'Saved'} ${money(before)} · added ${money(A.budget)} · spent ${money(cur.cost + cur.ext)}</div>`
-    : `<div class="ai-big" style="font-size:28px">Set your budget</div><div class="ai-sub">Add your monthly budget and plan prices in Setup. What you don't spend carries over.</div>`);
-  /* plan: the answer first, then this period and the next eleven; tap one to switch it to Max and back */
-  const {planned, fit} = aiNextMax();
-  let say = '';
-  if (planned && planned.bal >= 0) say = `<div class="ai-say"><span>Next Max <b>${aiRange(planned.k)}</b> · ${money(planned.bal)} left after</span></div>`;
-  else if (planned) say = `<div class="ai-say short"><span>Next Max <b>${aiRange(planned.k)}</b> · ${money(-planned.bal)} short${fit ? `. Fits from ${md(aiStartOf(fit.k))}` : ''}</span>${fit ? `<button class="ai-go" data-act="aimove" data-k="${planned.k}" data-v="${fit.k}">Move it</button>` : ''}</div>`;
-  else if (fit) say = `<div class="ai-say"><span>Max fits from <b>${aiRange(fit.k)}</b> · ${money(fit.bal)} left after</span><button class="ai-go" data-act="aiplan" data-k="${fit.k}" data-v="max">Plan it</button></div>`;
-  if (ready && cur.plan!=='max' && A.plans.max > cur.cost){
-    const after = cur.bal - (A.plans.max - cur.cost);
-    say += `<div class="ai-say${after<0 ? ' short' : ''}"><span>Max now: +${money(A.plans.max - cur.cost)} · ${after>=0 ? `${money(after)} left` : `${money(-after)} short`}</span><button class="ai-go" data-act="aiplan" data-k="${now}" data-v="max">Switch</button></div>`;
-  }
-  const tiles = L.slice(i, i+12).map(r => `<button class="ai-tile p-${r.plan}${r.k===now ? ' now' : ''}" data-act="aiplan" data-k="${r.k}" aria-label="${aiRange(r.k)}: ${AI_NM[r.plan]}, ${r.bal<0 ? money(-r.bal)+' short' : money(r.bal)+' left'}. Tap to switch.">
-      <span class="ai-tm">${r.k===now ? 'Now · ' : ''}${aiLabel(r.k)}</span><span class="ai-pl">${AI_NM[r.plan].toUpperCase()}</span><span class="ai-tb${r.bal<0 ? ' neg' : ''}">${money(r.bal)}</span></button>`).join('');
-  const noPrice = L.slice(i, i+12).some(r => r.plan!=='free' && !A.plans[r.plan]);
-  $('aiPlan').innerHTML = `<div class="ph"><span class="k">Claude plan<i class="ko" lang="ko">계획</i></span><span class="aside">left at period end</span></div>
-    ${say}<div class="ai-tiles">${tiles}</div>
-    <p class="ai-note">Tap a month to switch ${other} ↔ Max.${noPrice ? ' <b>Add your plan prices in Setup.</b>' : ''}</p>`;
-  /* the parts behind the quiet words */
-  $('aiHistB').hidden = i < 1;
-  const ex = aiExtras(now);
-  $('aiSpend').innerHTML = qh('This period', aiRange(now)) +
-    (cur.cost ? `<div class="ai-row"><span>Claude ${AI_NM[cur.plan]}<small>Charged ${md(aiStartOf(now))}</small></span><span class="ai-v">${money(cur.cost)}</span></div>` : '') +
-    ex.map(x => `<div class="ai-row"><span>${esc(x.nm)}<small>${md(x.d)}</small></span><span class="ai-rt"><span class="ai-v">${money(x.amt)}</span><button class="ai-x" data-act="aixdel" data-k="${esc(x.id)}" aria-label="Remove ${esc(x.nm)}">×</button></span></div>`).join('') +
-    `<div class="ai-form"><input class="ai-in" data-x="nm" placeholder="What for" value="${esc(aiDraft.nm||'')}" autocomplete="off" aria-label="What it was">
-      <input class="ai-in" data-x="amt" inputmode="decimal" placeholder="₱" value="${esc(aiDraft.amt||'')}" autocomplete="off" aria-label="Amount in pesos">
-      <button class="btn primary" data-act="aixadd">Add</button></div>
-    <p class="ai-note">Other AI spending this period (API credits, another app). It comes out of the fund.</p>`;
-  $('aiHist').innerHTML = qh('History', `${i} period${i===1 ? '' : 's'}`) + L.slice(0, i).reverse().map(r => `<div class="ai-hist"><span>${aiRange(r.k)}${r.ext ? `<small class="muted"> · +${money(r.ext)} other</small>` : ''}</span>
-      <button class="ai-pl p-${r.plan}" data-act="aiplan" data-k="${r.k}" aria-label="${aiRange(r.k)} plan: ${AI_NM[r.plan]}. Tap to switch.">${AI_NM[r.plan].toUpperCase()}</button><span class="ai-v${r.bal<0 ? ' c-nogo' : ''}">${money(r.bal)}</span></div>`).join('');
+  const A = AI(), t = today(), now = aiNow(), T = aiTotals(), y = T.y, end = aiShift(y, 11);
+  const nextAt = aiStartOf(aiShift(now, 1)), charged = t===aiStartOf(now);
+  const span = `<span style="white-space:nowrap">${MON[aiYM(y)[1]]} ${aiYM(y)[0]} – ${MON[aiYM(end)[1]]} ${aiYM(end)[0]}</span>`;
+  /* the card: what's left of the year's budget */
+  $('aiHero').innerHTML = `<div class="ai-top"><span>AI budget<i class="ko" lang="ko">예산</i></span><span class="ai-dd">${charged ? 'Charged today' : `Next charge ${md(nextAt)} · D-${dayDiff(t, nextAt)}`}</span></div>` +
+    (A.budget
+      ? `<div class="ai-big">${money(Math.abs(T.left))}<em class="${T.left<0 ? 'over' : 'left'}">${T.left<0 ? 'over' : 'left'}</em></div>
+         <div class="ai-bar"><i style="width:${Math.min(100, Math.round(T.spent/A.budget*100))}%"></i></div>
+         <div class="ai-sub">${money(T.spent)} planned of <b>${money(A.budget)}</b> · ${span}</div>`
+      : `<div class="ai-sub" style="margin-top:12px">Your AI budget for ${span}</div>
+         <label class="ai-first"><span>₱</span><input class="ai-in ai-set-in" data-f="budget" inputmode="decimal" placeholder="Yearly budget" autocomplete="off" aria-label="Yearly budget in pesos"></label>
+         <div class="ai-sub">Then pick Pro or Max for each month below.</div>`);
+  /* the twelve months: tap Pro or Max; tap it again to clear */
+  const rows = Array.from({length:12}, (_, i) => {
+    const k = aiShift(y, i), p = A.months[k];
+    return `<div class="ai-m${k===now ? ' now' : ''}${k<now ? ' past' : ''}"><span class="ai-ml">${aiLabel(k)}${k===now ? '<small>now</small>' : ''}</span>
+      <span class="ai-tg">${['pro','max'].map(x => `<button class="ai-t t-${x}" data-act="aipick" data-k="${k}" data-v="${x}" aria-pressed="${p===x}" aria-label="${aiLabel(k)}: ${AI_NM[x]}">${AI_NM[x]}</button>`).join('')}</span>
+      <span class="ai-v">${p ? money(-(A.plans[p]||0)) : '—'}</span></div>`;
+  }).join('');
+  const priced = A.plans.pro && A.plans.max;
+  $('aiPlan').innerHTML = `<div class="ph"><span class="k">Months<i class="ko" lang="ko">계획</i></span><span class="aside">${T.max} Max · ${T.pro} Pro</span></div>${rows}
+    <p class="ai-note">Tap Pro or Max for a month; tap it again to clear. ${priced ? `Pro ${money(A.plans.pro)} · Max ${money(A.plans.max)}` : '<b>Add the prices in Setup.</b>'}</p>`;
   const set = (lab, sub, f, v) => `<label class="ai-set"><span>${lab}${sub ? `<small>${sub}</small>` : ''}</span><input class="ai-in ai-set-in" data-f="${f}" inputmode="decimal" value="${v}" autocomplete="off"></label>`;
-  $('aiSetup').innerHTML = qh('Setup', 'in pesos · saved as you go') +
-    set('Monthly budget', 'Added at the start of each period', 'budget', A.budget || '') +
-    set('Renews on day', 'Each period runs to the day before it', 'day', A.day) +
-    set('Pro price', 'Per period', 'pro', A.plans.pro || '') +
-    set('Max price', 'Per period', 'max', A.plans.max || '') +
-    `<div class="ai-set"><span>Between Max months</span><div class="ai-seg">${['pro','free'].map(k => `<button data-act="aibase" data-v="${k}" aria-pressed="${A.base===k}">${AI_NM[k]}</button>`).join('')}</div></div>` +
-    set('Saved at the start', `Before ${md(aiStartOf(aiFirst()))}`, 'open', A.open || '');
+  $('aiSetup').innerHTML = qh('Setup', 'pesos · saved as you go') +
+    set('Yearly budget', span, 'budget', A.budget || '') +
+    set('Pro price', 'Per month', 'pro', A.plans.pro || '') +
+    set('Max price', 'Per month', 'max', A.plans.max || '') +
+    set('Charge day', 'Day of the month', 'day', A.day);
 }
 
 function liveRecord(){ const r = recFields(T()); r.len = T().len; return r; }
@@ -2526,7 +2460,7 @@ let toastTimer = null;
 function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2400); }
 
 /* ---------- actions ---------- */
-let resetArmed = null, forceArm = null;
+let resetArmed = null;
 document.addEventListener('click', ev=>{
   if (ev.target.id==='ghModal'){ $('ghModal').hidden = true; return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
@@ -2561,22 +2495,12 @@ document.addEventListener('click', ev=>{
     case 'ghimport': Gh.importText($('ghPasteTxt').value); return;
     case 'params': setParams(!paramsOpen); return;
     case 'params-close': setParams(false); return;
-    case 'mission': {
-      if (b.getAttribute('aria-disabled')==='true'){   /* resting or not next: a second tap trains it anyway (guide, don't block) */
-        if (!forceArm || forceArm.g!==id || Date.now()-forceArm.t > 5000){ forceArm = {g:id, t:Date.now()}; toast(b.dataset.why); return; }
-        forceArm = null; t.force = id;
-      }
-      t.m = id; const L = (t.lm||{})[id] || doneLen(t, id); if (L) t.len = L;
-      t.mat = Date.now(); markDirty('state'); break;
-    }
     case 'len': {
       t.len = Number(b.dataset.v); t.lm = Object.assign({}, t.lm, {[t.m]: t.len}); t.mat = Date.now();
       if (!missionsDone().some(x=>x!==t.m)){ S.state.profile.len = t.len; S.state.profile.at = Date.now(); }   /* a short second session doesn't change your default */
       markDirty('state'); break;
     }
     case 'check': {
-      const P = plan(), why = blockReason(t.m, P);
-      if (why){ toast(whyLong(t.m, P)); return; }
       const r = ensureRow(id);
       if (!r.done && !EX[id].nw && !(r.w>0)){ toast('Enter the weight first.'); const inp = $('w-'+id); if (inp) inp.focus(); return; }
       r.done = !r.done; r.at = Date.now(); syncLift(id); markDirty('state','lifts');
@@ -2619,6 +2543,7 @@ document.addEventListener('click', ev=>{
       if (o==='ok' && v.o!=='ok' && v.sp>0){ v.sp--; toast(`Opened a spare ${invName(INV.find(i=>i.k===k)).toLowerCase()}. ${v.sp} left.`); }
       v.o = o; p.inv = Object.assign({}, p.inv||{}, {[k]: v}); p.at = Date.now(); markDirty('state'); break;
     }
+    case 'invx': { const k = b.dataset.k; if (invOpen.has(k)) invOpen.delete(k); else invOpen.add(k); break; }   /* show or hide a product's brand and notes */
     case 'gotit': {   /* from To buy: an empty one becomes the open one; a low one gets a spare */
       const p = S.state.profile, k = b.dataset.k, v = invOf(k);
       if (v.o==='none') v.o = 'ok'; else v.sp = Math.min(20, v.sp + 1);
@@ -2636,28 +2561,14 @@ document.addEventListener('click', ev=>{
     case 'derm': { const p = S.state.profile; p.derm = p.derm ? null : today(); p.at = Date.now(); markDirty('state'); break; }
     case 'vitall': { const on = vitCount()!==3; for (const v of VITS) t.vit[v.k] = on; t.vat = Date.now(); markDirty('state'); break; }
     case 'gym': { gymOpen = !gymOpenNow(); renderMission(); return; }
-    case 'aiplan': {   /* tap a period: Pro, Max, Free in turn (or the plan the button names) */
-      const A = AI(), k = b.dataset.k, v = b.dataset.v || (aiPlanOf(k)==='max' ? A.base : 'max');
-      if (v===A.base) delete A.months[k]; else A.months[k] = v;
+    case 'aipick': {   /* a month: Pro or Max; the same one again clears it */
+      const A = AI(), k = b.dataset.k, v = b.dataset.v;
+      if (A.months[k]===v) delete A.months[k]; else A.months[k] = v;
       A.mat[k] = Date.now(); if (!A.start) A.start = aiNow();
       markDirty('state');
-      const r = aiLedger(k).pop();
-      if (r) toast(`${aiLabel(k)}: ${AI_NM[v]} · ${r.bal>=0 ? `${money(r.bal)} left` : `${money(-r.bal)} short`}`);
+      if (A.budget){ const T = aiTotals(); toast(`${aiLabel(k)}: ${A.months[k] ? AI_NM[A.months[k]] : 'cleared'} · ${T.left<0 ? `${money(-T.left)} over` : `${money(T.left)} left`}`); }
       break;
     }
-    case 'aimove': {
-      const A = AI(), from = b.dataset.k, to = b.dataset.v, at = Date.now();
-      delete A.months[from]; A.months[to] = 'max'; A.mat[from] = at; A.mat[to] = at; markDirty('state');
-      toast(`Max moved to ${aiRange(to)}.`); break;
-    }
-    case 'aibase': { const A = AI(); A.base = b.dataset.v; A.at = Date.now(); if (!A.start) A.start = aiNow(); markDirty('state'); break; }
-    case 'aixadd': {
-      const amt = parseFloat(String(aiDraft.amt||'').replace(/[^0-9.\-]/g,''));
-      if (!(amt>0)){ toast('Enter an amount.'); const el = document.querySelector('.ai-in[data-x="amt"]'); if (el) el.focus(); return; }
-      AI().extra.push({id:Date.now().toString(36) + Math.random().toString(36).slice(2,6), d:today(), nm:String(aiDraft.nm||'').trim().slice(0,40) || 'Other AI', amt:Math.round(amt*100)/100, at:Date.now()});
-      aiDraft = {}; markDirty('state'); toast(`Added ${money(amt)} to this period.`); break;
-    }
-    case 'aixdel': { const x = AI().extra.find(e=>e.id===b.dataset.k); if (x){ x.del = 1; x.at = Date.now(); markDirty('state'); toast(`Removed ${x.nm}.`); } break; }
     case 'bw': setBody(S.state.profile.kg + Number(b.dataset.n)); break;
     case 'target': S.state.profile.target = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
     case 'runs': S.state.profile.runs = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
@@ -2676,8 +2587,8 @@ document.addEventListener('click', ev=>{
     case 'reset': {
       if (!resetArmed){ b.classList.add('armed'); b.textContent = 'Tap again to erase all'; resetArmed = setTimeout(()=>{ b.classList.remove('armed'); b.textContent = 'Reset'; resetArmed = null; }, 4000); return; }
       clearTimeout(resetArmed); resetArmed = null; b.classList.remove('armed'); b.textContent = 'Reset';
-      const keepAI = S.state.ai;   /* the AI fund isn't a training log */
-      S = normalize(defaults()); S.state.ai = keepAI; lastCounted = null; lastFull = null; selectedCell = null; recMonth = null; recYear = null;
+      const keepAI = S.state.aib;   /* the AI budget isn't a training log */
+      S = normalize(defaults()); S.state.aib = keepAI; lastCounted = null; lastFull = null; selectedCell = null; recMonth = null; recYear = null;
       markDirty(...DOCS); toast(Gh.on() ? 'Campaign reset. Old logs stay in your GitHub history.' : 'Campaign reset.'); break;
     }
   }
@@ -2685,7 +2596,6 @@ document.addEventListener('click', ev=>{
 });
 document.addEventListener('input', ev=>{
   const el = ev.target;
-  if (el.classList.contains('ai-in') && el.dataset.x){ aiDraft[el.dataset.x] = el.value; return; }
   if (el.classList.contains('w-in')){
     const id = el.dataset.id, r = ensureRow(id);
     const v = parseFloat(String(el.value).replace(',', '.'));
@@ -2700,7 +2610,6 @@ document.addEventListener('input', ev=>{
   }
 });
 document.addEventListener('keydown', ev=>{
-  if (ev.key==='Enter' && ev.target.matches && ev.target.matches('.ai-in[data-x]')){ const add = document.querySelector('[data-act="aixadd"]'); if (add) add.click(); return; }
   if (ev.key==='Enter' && (ev.target.classList.contains('w-in') || ev.target.classList.contains('inv-br') || ev.target.classList.contains('ai-in') || ev.target.id==='bwIn')) ev.target.blur();
   if (ev.key==='Escape' && !$('ghModal').hidden){ $('ghModal').hidden = true; return; }
   if (ev.key==='Escape' && paramsOpen){ setParams(false); return; }
@@ -2715,7 +2624,6 @@ document.addEventListener('change', ev=>{
     if (f==='day') A.day = Math.min(31, Math.max(1, Math.round(v)));
     else if (f==='pro' || f==='max') A.plans[f] = Math.max(0, Math.round(v*100)/100);
     else if (f==='budget') A.budget = Math.max(0, Math.round(v*100)/100);
-    else if (f==='open') A.open = Math.round(v*100)/100;
     if (!A.start) A.start = aiNow();
     A.at = Date.now(); markDirty('state'); render(); return;
   }
@@ -2730,7 +2638,7 @@ document.addEventListener('change', ev=>{
 let selectOnUp = null;
 document.addEventListener('focusin', ev=>{
   const el = ev.target;
-  if (!el.matches || !el.matches('.w-in, #bwIn, input.ai-set-in, .ai-in[data-x="amt"]')) return;
+  if (!el.matches || !el.matches('.w-in, #bwIn, input.ai-set-in')) return;
   selectOnUp = el;
   const v0 = el.value, all = ()=>{ if (document.activeElement===el && el.value===v0) try { el.setSelectionRange(0, el.value.length); } catch(e){} };
   all(); setTimeout(all, 0); setTimeout(all, 60);   /* again after the tap places the cursor, unless you've started typing */
