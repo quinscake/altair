@@ -1,4 +1,5 @@
-// Checks that merging two devices' copies of data.json keeps both sides' logs. Run: node test/merge.test.mjs
+// Checks the parts that could lose or miscount your data: merging two devices' copies, and the AI budget's prices.
+// Run: node test/data.test.mjs (Node only, nothing to install)
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert';
@@ -11,7 +12,7 @@ const mem = {};
 const ctx = vm.createContext({document:page, window:page, navigator:{}, performance:{now:() => 0}, matchMedia:() => ({matches:false}),
   localStorage:{getItem:k => mem[k] ?? null, setItem:(k, v) => { mem[k] = String(v); }, removeItem:k => { delete mem[k]; }},
   setTimeout:() => 0, clearTimeout:() => {}, setInterval:() => 0, requestAnimationFrame:() => 0, Intl, TextEncoder, TextDecoder, btoa, atob, console});
-vm.runInContext(js + '\n;globalThis.app = {defaults, mergeStates, today, addDays, get S(){ return S; }};', ctx);
+vm.runInContext(js + '\n;globalThis.app = {defaults, normalize, mergeStates, mergeAI, aiSetPrice, aiPrice, aiTotals, aiNow, aiShift, today, addDays, get S(){ return S; }, set S(v){ S = v; }};', ctx);
 const {app} = ctx, t = app.today(), day = n => app.addDays(t, n);
 
 // The laptop synced first: a skin check-in, a stage move, a run two days ago, vitamins today.
@@ -53,4 +54,25 @@ app.mergeStates(a, b);
 assert.equal(app.S.state.profile.skc.length, 1, 'one check-in per day');
 assert.equal(app.S.state.profile.skc[0].f, 'better', 'the newer check-in wins a shared day');
 
-console.log('merge: all checks passed');
+
+// AI budget: a new price counts from next month; months already charged keep what they cost.
+app.S = app.normalize(app.defaults());
+const A = app.S.state.aib, m = n => app.aiShift(app.aiNow(), n);
+Object.assign(A, {budget:30000, start:m(-1), plans:{pro:1100, max:8000}, months:{[m(-1)]:'max', [m(0)]:'max', [m(1)]:'max', [m(2)]:'pro'}});
+app.aiSetPrice('max', 8500);
+assert.equal(app.aiPrice(m(-1), 'max'), 8000, 'last month keeps what it cost');
+assert.equal(app.aiPrice(m(0), 'max'), 8000, 'this month was charged at the old price too');
+assert.equal(app.aiPrice(m(1), 'max'), 8500, 'next month uses the new price');
+assert.equal(app.aiTotals().spent, 8000 + 8000 + 8500 + 1100, 'the year adds up');
+A.months[m(-1)] = 'pro';
+assert.equal(app.aiPrice(m(-1), 'pro'), 1100, 'a month switched to Pro costs Pro');
+
+// Entering a price for the first time freezes nothing at 0.
+A.plans.pro = 0; app.aiSetPrice('pro', 1200);
+assert.equal(app.aiPrice(m(-1), 'pro'), 1200, 'a first price applies to every month');
+
+// Frozen prices survive a merge with a copy that never saw the change.
+const other = app.normalize(app.defaults()).state.aib;
+assert.equal(app.mergeAI(other, A).paid[`${m(0)}:max`], 8000, 'the merged copy keeps the frozen price');
+
+console.log('data checks: all passed');

@@ -1308,6 +1308,7 @@ function mergeToday(a, b){   /* a = GitHub's copy, b = this device's */
 /* AI budget: newer settings win; each month keeps its own newest pick (a cleared month wins by its stamp too) */
 function mergeAI(R, L){
   if (stampOf(L) > stampOf(R)) for (const f of ['budget','day','start','plans','at']) R[f] = clone(L[f]);
+  R.paid = Object.assign({}, L.paid, R.paid);   /* what charged months cost (aiSetPrice): keep both copies' */
   for (const [k, at] of Object.entries(L.mat)) if (at > (R.mat[k]||0)){ R.mat[k] = at; if (L.months[k]) R.months[k] = L.months[k]; else delete R.months[k]; }
   return R;
 }
@@ -2110,7 +2111,8 @@ function renderSkin(){
    One yearly budget. For each month you pick Pro or Max (or nothing) and its price comes off the budget; what's left is
    what you can still plan. Months run from the charge day (ai.day) to the day before it; a month's key is the month its
    charge falls in ('2026-12'). The budget year is the twelve months from ai.start and then starts over. Pesos only.
-   Lives in state.aib, a key older copies of the app don't know and so leave alone. Stamps for merging: at (settings), mat[key]. */
+   Lives in state.aib, a key older copies of the app don't know and so leave alone. Stamps for merging: at (settings), mat[key];
+   paid['2026-12:max'] (what a charged month cost, frozen when its price changes) keeps both copies'. */
 const AI_NM = {pro:'Pro', max:'Max'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function normAI(a){
@@ -2119,12 +2121,21 @@ function normAI(a){
   const v1 = a.v!==2;   /* the first version (a monthly fund, 8 Dec) meant budget and day differently: keep its prices and picked months */
   const out = {v:2, budget:v1 ? 0 : Math.max(0, n(a.budget, 0)), day:v1 ? 7 : Math.min(31, Math.max(1, Math.round(n(a.day, 7)))),
     start:/^\d{4}-\d{2}$/.test(a.start||'') ? a.start : '', plans:{pro:Math.max(0, n(o(a.plans).pro, 0)), max:Math.max(0, n(o(a.plans).max, 0))},
-    months:{}, mat:{}, at:+a.at||0};
+    months:{}, mat:{}, paid:{}, at:+a.at||0};
   for (const [k, v] of Object.entries(o(a.months))) if (/^\d{4}-\d{2}$/.test(k) && AI_NM[v]) out.months[k] = v;
   for (const [k, v] of Object.entries(o(a.mat))) if (/^\d{4}-\d{2}$/.test(k) && +v) out.mat[k] = +v;
+  for (const [k, v] of Object.entries(o(a.paid))) if (/^\d{4}-\d{2}:(pro|max)$/.test(k) && n(v, -1) >= 0) out.paid[k] = n(v, 0);
   return out;
 }
 const AI = () => S.state.aib;
+/* a month's cost: what it was charged, if a price changed since (aiSetPrice), else today's price */
+const aiPrice = (k, p) => { const f = AI().paid[`${k}:${p}`]; return f!==undefined ? f : AI().plans[p] || 0; };
+/* a new Pro or Max price counts from next month on; months already charged (this one too) keep what they cost */
+function aiSetPrice(p, v){
+  const A = AI(), now = aiNow();
+  if (A.plans[p] > 0) for (const [k, x] of Object.entries(A.months)) if (x===p && k<=now && A.paid[`${k}:${p}`]===undefined) A.paid[`${k}:${p}`] = A.plans[p];
+  A.plans[p] = v;
+}
 const aiYM = k => [+k.slice(0,4), +k.slice(5,7)-1];
 const aiKey = (y, m) => `${y}-${pad(m+1)}`;
 const aiShift = (k, n) => { const [y, m] = aiYM(k), d = new Date(y, m+n, 1); return aiKey(d.getFullYear(), d.getMonth()); };
@@ -2141,7 +2152,7 @@ function money(v){
 }
 function aiTotals(){
   const A = AI(), y = aiYear(), r = {y, spent:0, pro:0, max:0};
-  for (let i = 0; i < 12; i++){ const p = A.months[aiShift(y, i)]; if (p){ r.spent += A.plans[p] || 0; r[p]++; } }
+  for (let i = 0; i < 12; i++){ const k = aiShift(y, i), p = A.months[k]; if (p){ r.spent += aiPrice(k, p); r[p]++; } }
   r.left = Math.round((A.budget - r.spent)*100)/100;
   return r;
 }
@@ -2163,7 +2174,7 @@ function renderAI(){
     const k = aiShift(y, i), p = A.months[k];
     return `<div class="ai-m${k===now ? ' now' : ''}${k<now ? ' past' : ''}"><span class="ai-ml">${aiLabel(k)}${k===now ? '<small>now</small>' : ''}</span>
       <span class="ai-tg">${['pro','max'].map(x => `<button class="ai-t t-${x}" data-act="aipick" data-k="${k}" data-v="${x}" aria-pressed="${p===x}" aria-label="${aiLabel(k)}: ${AI_NM[x]}">${AI_NM[x]}</button>`).join('')}</span>
-      <span class="ai-v">${p ? money(-(A.plans[p]||0)) : '—'}</span></div>`;
+      <span class="ai-v">${p ? money(-aiPrice(k, p)) : '—'}</span></div>`;
   }).join('');
   const priced = A.plans.pro && A.plans.max;
   $('aiPlan').innerHTML = `<div class="ph"><span class="k">Months<i class="ko" lang="ko">계획</i></span><span class="aside">${T.max} Max · ${T.pro} Pro</span></div>${rows}
@@ -2468,7 +2479,7 @@ document.addEventListener('change', ev=>{
     const v = el.value.trim()==='' && f!=='day' ? 0 : parseFloat(String(el.value).replace(/[^0-9.\-]/g,''));   /* empty = 0 */
     if (!isFinite(v)){ toast('Enter a number, like 20'); render(); return; }
     if (f==='day') A.day = Math.min(31, Math.max(1, Math.round(v)));
-    else if (f==='pro' || f==='max') A.plans[f] = Math.max(0, Math.round(v*100)/100);
+    else if (f==='pro' || f==='max') aiSetPrice(f, Math.max(0, Math.round(v*100)/100));
     else if (f==='budget') A.budget = Math.max(0, Math.round(v*100)/100);
     if (!A.start) A.start = aiNow();
     A.at = Date.now(); markDirty('state'); setTimeout(render); return;   /* after the tap lands, so the field you moved to keeps focus */
