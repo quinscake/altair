@@ -1,4 +1,4 @@
-// Checks the parts that could lose or miscount your data: merging two devices' copies, and the AI budget's prices.
+// Checks the parts that could lose or miscount your data: merging two devices' copies, and the AI budget's prices and Paid lock.
 // Run: node test/data.test.mjs (Node only, nothing to install)
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -12,7 +12,7 @@ const mem = {};
 const ctx = vm.createContext({document:page, window:page, navigator:{}, performance:{now:() => 0}, matchMedia:() => ({matches:false}),
   localStorage:{getItem:k => mem[k] ?? null, setItem:(k, v) => { mem[k] = String(v); }, removeItem:k => { delete mem[k]; }},
   setTimeout:() => 0, clearTimeout:() => {}, setInterval:() => 0, requestAnimationFrame:() => 0, Intl, TextEncoder, TextDecoder, btoa, atob, console});
-vm.runInContext(js + '\n;globalThis.app = {defaults, normalize, mergeStates, mergeAI, aiSetPrice, aiPrice, aiTotals, aiNow, aiShift, today, addDays, get S(){ return S; }, set S(v){ S = v; }};', ctx);
+vm.runInContext(js + '\n;globalThis.app = {defaults, normalize, mergeStates, mergeAI, aiSetPrice, aiPrice, aiPaid, aiStartOf, aiTotals, aiNow, aiShift, today, addDays, get S(){ return S; }, set S(v){ S = v; }};', ctx);
 const {app} = ctx, t = app.today(), day = n => app.addDays(t, n);
 
 // The laptop synced first: a skin check-in, a stage move, a run two days ago, vitamins today.
@@ -74,5 +74,20 @@ assert.equal(app.aiPrice(m(-1), 'pro'), 1200, 'a first price applies to every mo
 // Frozen prices survive a merge with a copy that never saw the change.
 const other = app.normalize(app.defaults()).state.aib;
 assert.equal(app.mergeAI(other, A).paid[`${m(0)}:max`], 8000, 'the merged copy keeps the frozen price');
+
+// Paid: a month locks only once its charge date has come, keeps its price, and the lock survives a merge.
+app.S = app.normalize(app.defaults());
+const B = app.S.state.aib;
+Object.assign(B, {budget:30000, start:m(0), plans:{pro:1100, max:8000}, months:{[m(0)]:'max', [m(1)]:'pro'}});
+assert.ok(app.aiStartOf(m(0)) <= t && app.aiStartOf(m(1)) > t, 'this month has been charged, next month has not');
+assert.ok(!app.aiPaid(m(1)).ok && !B.lk[m(1)], 'next month cannot be marked paid before its charge date');
+assert.ok(!app.aiPaid(m(2)).ok && !B.lk[m(2)], 'a month with no pick cannot be marked paid');
+assert.ok(app.aiPaid(m(0)).ok && B.lk[m(0)] === 1, 'this month can be marked paid');
+app.aiSetPrice('max', 9000);
+assert.equal(app.aiPrice(m(0), 'max'), 8000, 'a paid month keeps what it cost');
+const older = app.normalize(app.defaults()).state.aib;
+Object.assign(older, {months:{[m(0)]:'max'}, mat:{[m(0)]:1}});
+assert.equal(app.mergeAI(older, B).lk[m(0)], 1, 'the lock survives a merge with an older copy');
+assert.ok(app.aiPaid(m(0)).ok && !B.lk[m(0)], 'tapping Paid again unlocks');
 
 console.log('data checks: all passed');

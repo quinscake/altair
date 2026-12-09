@@ -404,9 +404,7 @@ button.gym-go:active{background:var(--line)}
 .inv-ph b{font-weight:600}
 .inv-ph.hard b,.inv-nx .inv-ph.hard{color:var(--hold)}
 .inv-ph.easy b{color:var(--dim)}
-.sk-box.buy{border:1px solid color-mix(in srgb,var(--hold) 40%,transparent)}
 .sk-box.buy .k{color:var(--hold)}
-.fly-top{margin-bottom:6px}
 .fly-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 .fly-r:first-of-type{border-top:0}
 .fly-r small{display:block;color:var(--dim);font-size:11.5px}
@@ -538,8 +536,12 @@ body.skin .seg button[aria-pressed="true"]{background:var(--blue-hi);color:#fff}
 .banner.info{border-color:color-mix(in srgb,var(--blue-hi) 45%,var(--line));background:color-mix(in srgb,var(--blue-hi) 8%,var(--hull))}
 .banner.info i{background:var(--blue-hi)}
 .hint{color:var(--blue-hi)}
-.buy-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.buy-c .chip{min-height:32px;font-size:12.5px;text-align:left}
+/* To buy (Dec 2026, simplified): one quiet row per item, an empty circle to tap once bought */
+.buy-r{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:left}
+.sk-box .k + .buy-r,.buy-h + .buy-r{border-top:0}
+.buy-r::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--faint)}
+.buy-r small{margin-left:auto;padding-left:8px;color:var(--dim);font-size:11.5px;text-align:right}
+.buy-h{margin:8px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .sk-box.buy .k small{font-weight:500;color:var(--dim);margin-left:6px;font-size:11.5px}
 
 /* AI tab: a light take on Korean retro-future pop (Dec 2026, toned down the same day): warm cream paper, one flat cobalt card,
@@ -597,6 +599,10 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
 .ai-t{min-width:52px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--dim);background:#fff}
 .ai-t.t-pro[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .ai-t.t-max[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ai-pd{display:flex;align-items:center;margin-top:5px;height:28px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:11.5px;font-weight:700;color:var(--dim)}
+.ai-pd.on{background:#C9F2E4;border-color:#C9F2E4;color:#0B5B49}
+.ai-t[aria-disabled="true"]{opacity:.35}
+.ai-t[aria-disabled="true"][aria-pressed="true"]{opacity:1}
 .ai-v{font-family:var(--f-mono);font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
 @media (max-width:350px){.ai-m{grid-template-columns:1fr auto 74px;gap:6px}.ai-t{min-width:44px;padding:0 9px}.ai-ml small{display:block;margin:2px 0 0}.ai-v{font-size:12px}}
 .ai-in{width:100%;height:40px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:var(--f-body);font-size:16px}
@@ -947,10 +953,10 @@ const INV_PH = {
 };
 /* before the move home (Dec 2026): what to buy in Taiwan. k = inventory row it belongs to; Next = the lined-up replacement */
 const FLY = [
-  {id:'aza', k:'aza', nm:'Anua Azelaic Acid 10 + Hyaluron', n:'5', why:'Hardest to find; you use it every morning'},
-  {id:'spf', k:'spf', nm:'Skin Aqua Super Moisture UV Gel', n:'5', why:'PH sells a different Skin Aqua'},
-  {id:'anret', k:'ret', next:1, nm:'Anua Nano Retinol 0.3% + Niacin', n:'2', why:'For later; retinol loses strength over time'},
-  {id:'nia', k:'nia', nm:'Anua Niacinamide 10% + TXA 3%', n:'1–2', why:'Watsons PH has it, so no need to stock up'},
+  {id:'aza', k:'aza', nm:'Anua Azelaic Acid 10 + Hyaluron', s:'Anua azelaic acid', n:'3', why:'Hardest to find; you use it every morning'},
+  {id:'spf', k:'spf', nm:'Skin Aqua Super Moisture UV Gel', s:'Skin Aqua Super Moisture', n:'3', why:'PH sells a different Skin Aqua'},
+  {id:'anret', k:'ret', next:1, nm:'Anua Nano Retinol 0.3% + Niacin', s:'Anua retinol', n:'2', why:'For later; retinol loses strength over time'},
+  {id:'nia', k:'nia', nm:'Anua Niacinamide 10% + TXA 3%', s:'Anua niacinamide', n:'1–2', why:'Watsons PH has it, so no need to stock up'},
 ];
 const flyGot = id => !!(S.state.profile.fly||{})[id];
 const flyLeft = () => FLY.filter(f=>!flyGot(f.id));
@@ -1309,7 +1315,7 @@ function mergeToday(a, b){   /* a = GitHub's copy, b = this device's */
 function mergeAI(R, L){
   if (stampOf(L) > stampOf(R)) for (const f of ['budget','day','start','plans','at']) R[f] = clone(L[f]);
   R.paid = Object.assign({}, L.paid, R.paid);   /* what charged months cost (aiSetPrice): keep both copies' */
-  for (const [k, at] of Object.entries(L.mat)) if (at > (R.mat[k]||0)){ R.mat[k] = at; if (L.months[k]) R.months[k] = L.months[k]; else delete R.months[k]; }
+  for (const [k, at] of Object.entries(L.mat)) if (at > (R.mat[k]||0)){ R.mat[k] = at; if (L.months[k]) R.months[k] = L.months[k]; else delete R.months[k]; if (L.lk[k]) R.lk[k] = 1; else delete R.lk[k]; }
   return R;
 }
 function mergeStates(remote, local){
@@ -2020,7 +2026,7 @@ function renderSkin(){
     const v = invOf(it.k), need = invNeed(it.k), nm = invName(it);
     const short = need && (v.o==='none' || v.o==='low') && v.sp===0;
     const nx = INV_NEXT[it.k];
-    if (short) buy.push({k:it.k, t:nm + (nx ? ` (next: ${nx.br})` : '') + (need.from ? ` · by ${niceDate(need.from)}` : '')});
+    if (short) buy.push({k:it.k, t:nm, d:need.from ? `by ${niceDate(need.from)}` : nx ? `next: ${nx.br}` : ''});
     const tag = !need ? `<span class="sk-st">${it.k==='vitc' ? 'Stage 2' : 'Not in use'}</span>` : need.from ? `<span class="sk-st">From ${niceDate(need.from)}</span>` : `<span class="sk-st on">${need.spot ? 'New pimples' : 'In use'}</span>`;
     const op = invOpen.has(it.k), br = v.br || it.br || (SKP[it.k] && SKP[it.k].br) || '';
     return `<div class="inv${short?' short':''}">
@@ -2036,7 +2042,8 @@ function renderSkin(){
   const rowsBasics = INV.filter(i=>i.grp===0).map(invRow).join(''), rowsTreat = INV.filter(i=>i.grp===1).map(invRow).join(''), rowsVit = INV.filter(i=>i.grp===2).map(invRow).join('');
   const flyBox = `<div class="sk-box buy fly"><span class="k">Before you fly · buy in Taiwan</span>${FLY.map(f=>`<div class="fly-r${flyGot(f.id)?' got':''}"><span><b>${f.n} ×</b> ${f.nm}<small>${f.why}</small></span><button class="chip${flyGot(f.id)?' on':''}" data-act="fly" data-k="${f.id}" aria-pressed="${flyGot(f.id)}">${flyGot(f.id) ? 'Bought ✓' : 'Got it'}</button></div>`).join('')}
     <p class="small muted" style="margin:8px 0 0">Check expiry dates. Pack them in your checked bag (100 ml carry-on limit). About 1 kg of product keeps you inside the customs allowance. Add spares with + below once bought.</p></div>`;
-  $('skInv').innerHTML = qh('Inventory', (buy.length + flyLeft().length) ? `<span class="c-hold">${buy.length + flyLeft().length} to buy</span>` : 'Stocked') + flyBox +
+  const fl = flyLeft(), buyNow = buy.filter(x=>!fl.some(f=>f.k===x.k)), nBuy = buyNow.length + fl.length;   /* the fly list already covers its products */
+  $('skInv').innerHTML = qh('Inventory', nBuy ? `<span class="c-hold">${nBuy} to buy</span>` : 'Stocked') + flyBox +
     `<div class="k sub" style="margin:14px 0 2px">Daily basics</div>${rowsBasics}
     <div class="k sub" style="margin:16px 0 2px">Treatments</div>${rowsTreat}
     <div class="k sub" style="margin:16px 0 2px">Vitamins</div>${rowsVit}`;
@@ -2046,7 +2053,7 @@ function renderSkin(){
     <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Stage ${stn} · ${ST.nm}`}</span></div>
     <ul class="list day-list">${skRows()}${dayRow('vitall', vitCount()===3, 'Vitamins', VITS.map(v=>v.nm).join(' · '))}</ul>
     ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
-    ${buy.length || flyLeft().length ? `<div class="sk-box buy"><span class="k">To buy<small>tap what you've bought</small></span>${flyLeft().length ? `<div class="fly-top"><b>Before you fly:</b> ${flyLeft().map(f=>`${f.n} × ${f.nm}`).join(' · ')}</div>` : ''}${buy.length ? `<div class="buy-c">${buy.map(x=>`<button class="chip" data-act="gotit" data-k="${x.k}">${x.t}</button>`).join('')}</div>` : ''}</div>` : ''}
+    ${nBuy ? `<div class="sk-box buy"><span class="k">To buy<small>tap once bought</small></span>${buyNow.map(x=>`<button class="buy-r" data-act="gotit" data-k="${x.k}">${x.t}${x.d ? `<small>${x.d}</small>` : ''}</button>`).join('')}${fl.length ? `<div class="buy-h">Before you fly</div>${fl.map(f=>`<button class="buy-r" data-act="fly" data-k="${f.id}">${f.n} × ${f.s}</button>`).join('')}` : ''}</div>` : ''}
     ${rep
       ? `<div class="sk-box rep"><b>Repair mode since ${niceDate(rep)}.</b> Cleanser and moisturizer only until your skin is calm. Ending it brings products back in steps: mornings first, then the nights, retinol last.<button class="chip" data-act="skrep">Skin is calm · end repair mode</button></div>`
       : `${next ? `<div class="sk-box"><span class="k">Next · ${niceDate(addDays(SK_START,next.at))}</span>${next.t}</div>` : ''}
@@ -2112,7 +2119,8 @@ function renderSkin(){
    what you can still plan. Months run from the charge day (ai.day) to the day before it; a month's key is the month its
    charge falls in ('2026-12'). The budget year is the twelve months from ai.start and then starts over. Pesos only.
    Lives in state.aib, a key older copies of the app don't know and so leave alone. Stamps for merging: at (settings), mat[key];
-   paid['2026-12:max'] (what a charged month cost, frozen when its price changes) keeps both copies'. */
+   paid['2026-12:max'] (what a charged month cost, frozen when its price changes) keeps both copies'.
+   lk['2026-12'] = 1: marked paid, so its pick is locked; it travels with the month's pick and stamp. */
 const AI_NM = {pro:'Pro', max:'Max'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function normAI(a){
@@ -2121,10 +2129,11 @@ function normAI(a){
   const v1 = a.v!==2;   /* the first version (a monthly fund, 8 Dec) meant budget and day differently: keep its prices and picked months */
   const out = {v:2, budget:v1 ? 0 : Math.max(0, n(a.budget, 0)), day:v1 ? 7 : Math.min(31, Math.max(1, Math.round(n(a.day, 7)))),
     start:/^\d{4}-\d{2}$/.test(a.start||'') ? a.start : '', plans:{pro:Math.max(0, n(o(a.plans).pro, 0)), max:Math.max(0, n(o(a.plans).max, 0))},
-    months:{}, mat:{}, paid:{}, at:+a.at||0};
+    months:{}, mat:{}, paid:{}, lk:{}, at:+a.at||0};
   for (const [k, v] of Object.entries(o(a.months))) if (/^\d{4}-\d{2}$/.test(k) && AI_NM[v]) out.months[k] = v;
   for (const [k, v] of Object.entries(o(a.mat))) if (/^\d{4}-\d{2}$/.test(k) && +v) out.mat[k] = +v;
   for (const [k, v] of Object.entries(o(a.paid))) if (/^\d{4}-\d{2}:(pro|max)$/.test(k) && n(v, -1) >= 0) out.paid[k] = n(v, 0);
+  for (const [k, v] of Object.entries(o(a.lk))) if (/^\d{4}-\d{2}$/.test(k) && v) out.lk[k] = 1;
   return out;
 }
 const AI = () => S.state.aib;
@@ -2143,6 +2152,18 @@ const aiStartOf = k => { const [y, m] = aiYM(k); return `${k}-${pad(Math.min(AI(
 const aiNow = () => { const t = today(), k = t.slice(0,7); return t >= aiStartOf(k) ? k : aiShift(k, -1); };
 /* the current budget year: twelve months from ai.start, then the next twelve */
 const aiYear = () => { const A = AI(), n = aiNow(); let y = A.start && A.start <= n ? A.start : n; while (aiShift(y, 12) <= n) y = aiShift(y, 12); return y; };
+/* Paid: lock a month once its charge date has come (never before); a locked month's pick and price stay put. Tap again to unlock.
+   Returns what to tell you; ok when something changed. */
+const aiDue = k => today() >= aiStartOf(k);
+function aiPaid(k){
+  const A = AI(), p = A.months[k];
+  if (A.lk[k]) delete A.lk[k];
+  else if (!p) return {msg:'Pick Pro or Max first'};
+  else if (!aiDue(k)) return {msg:`Not yet: ${aiLabel(k)} hasn't been charged.`};
+  else { A.lk[k] = 1; if (A.paid[`${k}:${p}`]===undefined && A.plans[p] > 0) A.paid[`${k}:${p}`] = A.plans[p]; }
+  A.mat[k] = Date.now();
+  return {ok:true, msg:`${aiLabel(k)}: ${A.lk[k] ? `${AI_NM[p]} paid · locked` : 'unlocked'}`};
+}
 const md = s => { const d = parseD(s); return `${MON[d.getMonth()]} ${d.getDate()}`; };   /* 'Jan 7' */
 const aiLabel = k => { const d = parseD(aiStartOf(k)); return `${MON[d.getMonth()]} ${d.getDate()}${d.getMonth()===0 ? ` ’${String(d.getFullYear()).slice(2)}` : ''}`; };
 function money(v){
@@ -2171,9 +2192,10 @@ function renderAI(){
          <div class="ai-sub">Then pick Pro or Max for each month below.</div>`);
   /* the twelve months: tap Pro or Max; tap it again to clear */
   const rows = Array.from({length:12}, (_, i) => {
-    const k = aiShift(y, i), p = A.months[k];
-    return `<div class="ai-m${k===now ? ' now' : ''}${k<now ? ' past' : ''}"><span class="ai-ml">${aiLabel(k)}${k===now ? '<small>now</small>' : ''}</span>
-      <span class="ai-tg">${['pro','max'].map(x => `<button class="ai-t t-${x}" data-act="aipick" data-k="${k}" data-v="${x}" aria-pressed="${p===x}" aria-label="${aiLabel(k)}: ${AI_NM[x]}">${AI_NM[x]}</button>`).join('')}</span>
+    const k = aiShift(y, i), p = A.months[k], lk = !!(p && A.lk[k]);
+    const pd = lk || (p && aiDue(k)) ? `<button class="ai-pd${lk ? ' on' : ''}" data-act="aipaid" data-k="${k}" aria-pressed="${lk}">${lk ? 'Paid ✓' : 'Mark paid'}</button>` : '';   /* only once it's been charged */
+    return `<div class="ai-m${k===now ? ' now' : ''}${k<now ? ' past' : ''}"><span class="ai-ml">${aiLabel(k)}${k===now ? '<small>now</small>' : ''}${pd}</span>
+      <span class="ai-tg">${['pro','max'].map(x => `<button class="ai-t t-${x}" data-act="aipick" data-k="${k}" data-v="${x}" aria-pressed="${p===x}"${lk ? ' aria-disabled="true"' : ''} aria-label="${aiLabel(k)}: ${AI_NM[x]}">${AI_NM[x]}</button>`).join('')}</span>
       <span class="ai-v">${p ? money(-aiPrice(k, p)) : '—'}</span></div>`;
   }).join('');
   const priced = A.plans.pro && A.plans.max;
@@ -2420,12 +2442,14 @@ document.addEventListener('click', ev=>{
     case 'gym': { gymOpen = !gymOpenNow(); renderMission(); return; }
     case 'aipick': {   /* a month: Pro or Max; the same one again clears it */
       const A = AI(), k = b.dataset.k, v = b.dataset.v;
+      if (A.lk[k] && A.months[k]){ toast(`${aiLabel(k)} is paid. Tap Paid ✓ to unlock it.`); return; }
       if (A.months[k]===v) delete A.months[k]; else A.months[k] = v;
       A.mat[k] = Date.now(); if (!A.start) A.start = aiNow();
       markDirty('state');
       if (A.budget){ const T = aiTotals(); toast(`${aiLabel(k)}: ${A.months[k] ? AI_NM[A.months[k]] : 'cleared'} · ${T.left<0 ? `${money(-T.left)} over` : `${money(T.left)} left`}`); }
       break;
     }
+    case 'aipaid': { const r = aiPaid(b.dataset.k); toast(r.msg); if (!r.ok) return; markDirty('state'); break; }
     case 'bw': setBody(S.state.profile.kg + Number(b.dataset.n)); break;
     case 'target': S.state.profile.target = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
     case 'runs': S.state.profile.runs = Number(b.dataset.n); S.state.profile.at = Date.now(); markDirty('state'); break;
