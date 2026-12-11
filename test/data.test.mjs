@@ -21,7 +21,7 @@ laptop.state.profile.skc = [{d:day(-7), f:'same', n:1, i:0}, {d:day(-1), f:'bett
 laptop.state.profile.skHist = [{d:day(-1), n:2}];
 laptop.state.profile.at = 100;
 laptop.history.days[day(-2)] = {m:'push', ms:[], n:0, c:0, rn:1, v:0};
-laptop.state.today.vit = {c:true, dha:true, zn:true}; laptop.state.today.vat = 100;
+laptop.state.today.vit = {d3:true, fo:true, cr:true, zn:true}; laptop.state.today.vat = 100;
 
 // The phone was offline: body weight later than the laptop's check-in, a Pull session yesterday, skin AM and a lift today.
 const phone = app.defaults();
@@ -43,7 +43,7 @@ assert.ok(S.history.days[day(-2)] && S.history.days[day(-2)].rn, "the laptop's r
 assert.ok(S.history.days[day(-1)] && S.history.days[day(-1)].c, "the phone's session is kept");
 assert.equal(dates(S.lifts.x.row.filter(e => e.d !== 'base')), day(-1), "the phone's lift is kept");
 assert.equal(dates(S.body.w), day(-1), "the phone's body weight is kept");
-assert.ok(S.state.today.vit.c && S.state.today.sk.am, "today's ticks from both copies are kept");
+assert.ok(S.state.today.vit.d3 && S.state.today.sk.am, "today's ticks from both copies are kept");
 assert.ok(S.lifts.x.incline.some(e => e.d === t && e.w === 30), "today's lift is in the lift log");
 
 // Both copies checked in on the same day: the copy changed last wins that day.

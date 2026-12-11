@@ -871,7 +871,18 @@ const LENS = [{v:1,nm:'Quick'},{v:2,nm:'Regular'},{v:3,nm:'Full'}];   /* picked 
 const OLD_M = {A:'push',B:'pull',C:'legs'};
 const GROUPS = ['push','pull','legs','core'];
 const RANKS = [[0,'Astronaut Candidate'],[6,'Basic Training Graduate'],[16,'Mission Specialist'],[32,'Flight Engineer'],[56,'Pilot'],[90,'Mission Commander']];
-const VITS = [{k:'c',nm:'Vit C',hint:'Any time'},{k:'dha',nm:'DHA',hint:'With meal'},{k:'zn',nm:'Zinc',hint:'With food'}];
+/* daily supplements (Dec 2026 lineup): vitamin C and DHA dropped; D3, fish oil and creatine added; DHC zinc kept */
+const VITS = [{k:'d3',nm:'D3',hint:'With a meal'},{k:'fo',nm:'Fish oil',hint:'With a meal'},{k:'cr',nm:'Creatine',hint:'Any time'},{k:'zn',nm:'Zinc',hint:'With food'}];
+const VIT_N = VITS.length;
+const vitBlank = () => Object.fromEntries(VITS.map(v=>[v.k,false]));
+const vitOf = r => r ? (r.vn || 3) : VIT_N;   /* days saved before the 4-item lineup count out of 3 */
+/* each supplement in the skincare format: the actual product, what it's for, when to take it */
+const SUPP = {
+  d3:{nm:'Vitamin D3', br:'Nature Made Vitamin D3 1,000 IU', use:'Bones; covers the sun you miss indoors', when:'1 a day with a meal'},
+  fo:{nm:'Fish oil', br:'Nature Made Fish Oil 1,200 mg', use:'Heart; stands in for the fish you rarely eat', when:'With a meal, as the label says'},
+  cr:{nm:'Creatine', br:'Nature Made Creatine 5 g', use:'Gym strength and lean mass', when:'5 g a day, any time · if you can\'t find it, any creatine with an NSF Certified for Sport seal'},
+  zn:{nm:'Zinc', br:'DHC Zinc 15 mg', use:'Immunity, healing and taste', when:'1 a day with food'},
+};
 /* protein: one tap a day, no counting */
 const PQ = [{k:'hit',nm:'Hit',s:'go'},{k:'close',nm:'Close',s:'hold'},{k:'miss',nm:'Missed',s:'nogo'}];
 /* skin: what each product is for (cleanser and moisturizer go on every morning and night) */
@@ -932,19 +943,18 @@ const skNote = (k, d) => k==='bpo' && d===T().d && bpoUses()<3 ? `2 h, then wash
 const SKC_F = {better:'Clearer', same:'Same', worse:'Worse'}, SKC_N = ['0','1–2','3–5','6+'];
 /* inventory: the open one (ok / low / none) and spares on hand; brand is yours to type */
 const INV = [
-  {k:'wash', nm:'Face wash', br:'Melano CC Deep Clear Enzyme Wash', grp:0}, {k:'moi', nm:'Moisturizer', br:'CeraVe Moisturising Lotion', grp:0}, {k:'spf', nm:'Sunscreen', br:'Skin Aqua Super Moisture UV Gel', grp:0}, {k:'lip', nm:'Lip balm', br:'Vaseline Lip Therapy', grp:0},
+  {k:'wash', nm:'Face wash', br:'CeraVe Hydrating Facial Cleanser', grp:0}, {k:'moi', nm:'Moisturizer', br:'CeraVe Moisturising Lotion', grp:0}, {k:'spf', nm:'Sunscreen', br:'Skin Aqua Super Moisture UV Gel', grp:0}, {k:'lip', nm:'Lip balm', br:'Vaseline Lip Therapy', grp:0},
   {k:'nia', grp:1}, {k:'aza', grp:1}, {k:'ret', grp:1}, {k:'sal', grp:1}, {k:'bpo', grp:1}, {k:'vitc', grp:1},
-  {k:'vc', nm:'Vitamin C (supplement)', grp:2}, {k:'dha', nm:'DHA', grp:2}, {k:'zn', nm:'Zinc', grp:2},   /* supplements (Dec 2026): ticked on the Skin tab */
+  ...VITS.map(v=>({k:v.k, nm:SUPP[v.k].nm, br:SUPP[v.k].br, grp:2})),   /* supplements (Dec 2026): ticked on the Skin tab */
 ];
 const INV_O = [['ok','OK'],['low','Low'],['none','None']];
 /* lined-up replacements: buy this one when the current runs out (Dec 2026 decision) */
 const INV_NEXT = {
-  wash:{br:'CeraVe Hydrating Facial Cleanser', when:'Switch when the Melano runs out. Gentle and non-foaming, so it doesn\'t add to the dryness from retinol, Benzac and azelaic. Skip cleansers with salicylic acid or benzoyl peroxide: you already have both.'},
   ret:{br:'Anua Nano Retinol 0.3% + Niacin', when:'Switch once CeraVe stops doing anything and your skin is calm (a few months in). Start 2–3 nights a week. Has 5% niacinamide too.', ph:'hard'},
 };
 /* how easy each is to find in the Philippines (checked Dec 2026, before the move home): hard = bring spares, spotty = bring one */
 const INV_PH = {
-  wash:{l:'easy', t:'Watsons'}, moi:{l:'easy', t:'Watsons, Mercury, SM Beauty'}, lip:{l:'easy', t:'Any drugstore'},
+  wash:{l:'easy', t:'Watsons, Mercury'}, moi:{l:'easy', t:'Watsons, Mercury, SM Beauty'}, lip:{l:'easy', t:'Any drugstore'},
   spf:{l:'hard', t:'Watsons PH sells Skin Aqua UV Watery Gel, not this Super Moisture gel. Bring spares, or switch to the Watery Gel'},
   nia:{l:'easy', t:'Watsons'}, bpo:{l:'easy', t:'Watsons, Mercury, South Star'},
   aza:{l:'hard', t:'Not at Watsons; only resellers, often out of stock. Bring spares'},
@@ -961,15 +971,15 @@ const FLY = [
 const flyGot = id => !!(S.state.profile.fly||{})[id];
 const flyLeft = () => FLY.filter(f=>!flyGot(f.id));
 const PH_NM = {easy:'Easy in PH', spotty:'Spotty in PH', hard:'Hard to find in PH'};
-const NEXT_PH = {wash:'Easy in PH: Watsons, Mercury', ret:'Hard to find in PH: no store found. Buy before you fly'};
+const NEXT_PH = {ret:'Hard to find in PH: no store found. Buy before you fly'};
 function invOf(k){
-  const P = S.state.profile, d = {o: ['bpo','vitc','nia'].includes(k) ? 'none' : 'ok', sp:0, br:''};
+  const P = S.state.profile, d = {o: ['bpo','vitc','nia','d3','fo','cr'].includes(k) ? 'none' : 'ok', sp:0, br:''};
   return Object.assign(d, (P.inv||{})[k]||{});
 }
 const invName = it => it.nm || SKP[it.k].nm;
 /* in use (this past week), starting within three weeks, or not in use */
 function invNeed(k){
-  if (['wash','moi','spf','lip','vc','dha','zn'].includes(k)) return {use:true};
+  if (['wash','moi','spf','lip'].includes(k) || VITS.some(v=>v.k===k)) return {use:true};
   if (k==='bpo' && skStage()>1) return {use:true, spot:true};
   if (k==='nia') return S.state.profile.skRep ? null : today()>=NIA_START ? {use:true} : {from:NIA_START};   /* planned whether or not it's in stock */
   const t = today(), uses = d => { const x = skDay(d); return x.am===k || x.pm===k; };
@@ -1036,7 +1046,7 @@ const DOCS = ['state','history','lifts','body'];
 const LS_KEY = 'ascan-campaign-v1';
 let S = null;
 
-function freshToday(d, m, len){ return {d, m:m||'push', len:len||3, lm:{}, ex:{}, vit:{c:false,dha:false,zn:false}, p:0, pl:[], fc:{}, pq:null, sk:{am:false,pm:false}, run:{d:false,min:0}}; }
+function freshToday(d, m, len){ return {d, m:m||'push', len:len||3, lm:{}, ex:{}, vit:vitBlank(), p:0, pl:[], fc:{}, pq:null, sk:{am:false,pm:false}, run:{d:false,min:0}}; }
 function defaults(){
   const t = today(), x = {};
   for (const [id,e] of Object.entries(EX)) if (e.b) x[id] = [{d:'base', w:e.b[0], u:e.b[1], h:0}];
@@ -1058,7 +1068,7 @@ function normalize(s){
   st.today = Object.assign(freshToday(st.today.d, null, st.profile.len), st.today);
   if (!hadLen) st.today.len = st.today.ato ? 1 : st.profile.len;
   delete st.today.ato;
-  st.today.vit = Object.assign({c:false,dha:false,zn:false}, st.today.vit||{});
+  { const ov = st.today.vit||{}; st.today.vit = Object.fromEntries(VITS.map(v=>[v.k, !!ov[v.k]])); }   /* old keys (c, dha) drop out */
   st.today.ex = st.today.ex && typeof st.today.ex==='object' ? st.today.ex : {};
   st.today.pl = Array.isArray(st.today.pl) ? st.today.pl : [];
   st.today.fc = st.today.fc && typeof st.today.fc==='object' ? st.today.fc : {};
@@ -1108,7 +1118,7 @@ const isCounted = (t=T()) => missionsDone(t).length > 0;
 function isFull(t=T()){ const ms = missionsDone(t); return ms.length > 0 && ms.every(m => missionFull(t, m)); }
 const dayMissions = r => !r ? [] : Array.isArray(r.ms) ? r.ms.map(mapM) : (r.c ? [mapM(r.m)] : []);
 function groupSets(t){ const g={push:0,pull:0,legs:0,core:0}; for (const [id,e] of Object.entries(t.ex)) if (e && e.done && EX[id] && g[EX[id].g]!==undefined) g[EX[id].g] += slotSpec(t.m,id).s; return g; }
-const vitCount = (t=T()) => ['c','dha','zn'].filter(k=>t.vit[k]).length;
+const vitCount = (t=T()) => VITS.filter(v=>t.vit[v.k]).length;
 const skBits = (t=T()) => (t.sk.am?1:0) | (t.sk.pm?2:0);
 const bitsN = b => ((b||0)&1) + (((b||0)>>1)&1);
 /* protein of a day: the one-tap answer, or (older days) grams against the target */
@@ -1197,7 +1207,7 @@ function readiness(){
   let tr = ds===null ? 0 : Math.min(1, s14/(2*target));
   if (ds!==null && ds>4) tr *= Math.max(0, 1-(ds-4)/14);
   const rec = recentRecords(6), lr = liveRecord();
-  const vit = avg([...rec.map(r=>(r.v||0)/3), vitCount()/3]);
+  const vit = avg([...rec.map(r=>(r.v||0)/vitOf(r)), vitCount()/VIT_N]);
   const skin = avg([...rec.filter(r=>r.sk!==undefined), lr].map(r=>bitsN(r.sk)/2));
   const run = Math.min(1, runDays().filter(d=>dayDiff(d,t)<=13).length/(2*runMin()));
   /* gym 50 · run 20 · skin 15 · vitamins 15. Protein is an optional log since Dec 2026, so it no longer counts */
@@ -1272,7 +1282,7 @@ function syncLift(id){
 function recFields(t){
   const g = groupSets(t), ms = missionsDone(t);
   return {m:ms[0]||t.m, ms, ml:ms.map(x=>lenOf(t,x)), n:liftsDone(t), len:ms.length ? lenOf(t,ms[0]) : t.len, c:ms.length?1:0, full:isFull(t)?1:0,
-    p:t.p, pt:proteinTarget(), pq:t.pq||null, v:vitCount(t), sk:skBits(t), ska:skDay(t.d).am, skp:skDay(t.d).pm, ...(skDay(t.d).amx ? {skx:skDay(t.d).amx} : {}), rn:t.run.d?1:0, rm:t.run.d?(t.run.min||0):0, g:GROUPS.map(k=>g[k])};
+    p:t.p, pt:proteinTarget(), pq:t.pq||null, v:vitCount(t), vn:VIT_N, sk:skBits(t), ska:skDay(t.d).am, skp:skDay(t.d).pm, ...(skDay(t.d).amx ? {skx:skDay(t.d).amx} : {}), rn:t.run.d?1:0, rm:t.run.d?(t.run.min||0):0, g:GROUPS.map(k=>g[k])};
 }
 function recordOf(t){
   const any = liftsDone(t)>0 || t.p>0 || t.pq || vitCount(t)>0 || skBits(t) || t.run.d || Object.values(t.ex).some(e=>e&&e.done);
@@ -2033,6 +2043,7 @@ function renderSkin(){
       <button class="inv-h" data-act="invx" data-k="${it.k}" aria-expanded="${op}"><span class="gd-n">${SK_COL[it.k] ? `<i class="skd on" style="--c:${SK_COL[it.k]}"></i>` : '<i class="skd on" style="--c:var(--faint)"></i>'}${nm}${!op && br ? `<small class="inv-b">${esc(br)}</small>` : ''}</span>${tag}</button>
       ${op ? `<input class="inv-br" data-k="${it.k}" value="${(v.br || it.br || SKP[it.k]?.br || '').replace(/"/g,'&quot;')}" placeholder="Which one? (brand)" aria-label="${nm} brand" autocomplete="off">
       ${FLY.filter(f=>f.k===it.k && !f.next).map(f=>`<div class="inv-fly${flyGot(f.id)?' got':''}"><b>Before you fly</b> · ${flyGot(f.id) ? 'Bought ✓' : `buy ${f.n}`}</div>`).join('')}
+      ${SUPP[it.k] ? `<div class="inv-ph"><b>For</b> · ${SUPP[it.k].use} · ${SUPP[it.k].when}</div>` : ''}
       ${INV_PH[it.k] ? `<div class="inv-ph ${INV_PH[it.k].l}"><b>${PH_NM[INV_PH[it.k].l]}</b> · ${INV_PH[it.k].t}</div>` : ''}
       ${nx ? `<div class="inv-nx"><b>Next:</b> ${nx.br}<span>${nx.when}</span>${NEXT_PH[it.k] ? `<span class="inv-ph ${nx.ph||'easy'}" style="padding:0">${NEXT_PH[it.k]}</span>` : ''}${FLY.filter(f=>f.k===it.k && f.next).map(f=>`<span class="inv-fly${flyGot(f.id)?' got':''}" style="padding:0"><b>Before you fly</b> · ${flyGot(f.id) ? 'Bought ✓' : `buy ${f.n}`}</span>`).join('')}</div>` : ''}` : ''}
       <div class="inv-c"><span class="lab">Open</span><div class="invseg">${INV_O.map(([o,l])=>`<button data-act="invo" data-k="${it.k}" data-v="${o}" aria-pressed="${v.o===o}">${l}</button>`).join('')}</div>
@@ -2051,7 +2062,7 @@ function renderSkin(){
   const sug = skSuggest(), c = skChecks();
   $('skToday').innerHTML = `
     <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Stage ${stn} · ${ST.nm}`}</span></div>
-    <ul class="list day-list">${skRows()}${dayRow('vitall', vitCount()===3, 'Vitamins', VITS.map(v=>v.nm).join(' · '))}</ul>
+    <ul class="list day-list">${skRows()}${dayRow('vitall', vitCount()===VIT_N, 'Vitamins', VITS.map(v=>v.nm).join(' · '))}</ul>
     ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
     ${nBuy ? `<div class="sk-box buy"><span class="k">To buy<small>tap once bought</small></span>${buyNow.map(x=>`<button class="buy-r" data-act="gotit" data-k="${x.k}">${x.t}${x.d ? `<small>${x.d}</small>` : ''}</button>`).join('')}${fl.length ? `<div class="buy-h">Before you fly</div>${fl.map(f=>`<button class="buy-r" data-act="fly" data-k="${f.id}">${f.n} × ${f.s}</button>`).join('')}` : ''}</div>` : ''}
     ${rep
@@ -2101,7 +2112,8 @@ function renderSkin(){
   };
   const when = k => k===ST.am || k==='nia' ? '' : k==='bpo' && stn>1 ? 'That night, on the pimple only; not on retinol nights' : days(k).length ? days(k).join(' · ') + ' night' : '';
   $('skGuide').innerHTML = qh('Guide', 'What each is for') + `${(stn===1 ? ['nia','aza','ret','bpo','sal','vitc'] : ['vitc','nia','aza','ret','bpo','sal']).map(k=>{ const p = SKP[k], w = when(k); return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${w?`<div class="gd-w">${w}</div>`:''}</div>`; }).join('')}
-    <div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>Cleanser + moisturizer</span><span class="sk-st on">Always</span></div><div class="gd-u">Cushions the actives<span> · whole face, morning and night; wash again after training</span></div></div>`;
+    <div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>Cleanser + moisturizer</span><span class="sk-st on">Always</span></div><div class="gd-u">Cushions the actives<span> · whole face, morning and night; wash again after training</span></div></div>
+    <div class="k sub" style="margin:14px 0 2px">Vitamins</div>${VITS.map(v=>{ const p = SUPP[v.k], br = invOf(v.k).br || p.br; return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>${p.nm} <small>${esc(br)}</small></span><span class="sk-st on">Daily</span></div><div class="gd-u">${p.use}</div><div class="gd-w">${p.when}</div></div>`; }).join('')}`;
   /* timeline */
   $('skMiles').innerHTML = qh('Timeline', stn===1 ? `Week ${Math.max(1, Math.floor(n/7)+1)}` : `Stage ${stn}`) + `${MI.map(mm=>{ const d = addDays(SK_START,mm.at); return `<div class="ml${d<=t?' past':''}${mm===next?' next':''}"><span class="md">${niceDate(d)}</span><span class="mt">${mm.t}</span></div>`; }).join('')}
     <div class="ml derm"><span class="md">${P.derm ? niceDate(P.derm) : 'Later'}</span><span class="mt">Dermatologist: when everything's set. Scar check and Stage 3; not needed for Stages 1–2<button class="chip${P.derm?' on':''}" data-act="derm" aria-pressed="${!!P.derm}">${P.derm ? 'Booked ✓' : 'Mark booked'}</button></span></div>`;
@@ -2216,7 +2228,7 @@ function dayClass(r){
   if (r.c){ const ml = Array.isArray(r.ml) && r.ml.length ? r.ml : [r.len]; return ((ml.every(x=>x===1) || r.ato) ? 'ms' : 'm') + (r.rn ? ' rx' : ''); }
   if (r.rn) return 'r';
   if (r.n>0) return 'p';
-  if (r.v===3 && (r.sk===undefined || bitsN(r.sk)===2)) return 'h';   /* all daily checks: skin AM + PM and vitamins */
+  if (r.v>=vitOf(r) && (r.sk===undefined || bitsN(r.sk)===2)) return 'h';   /* all daily checks: skin AM + PM and vitamins */
   if (r.p>0 || r.pq || r.v>0 || r.sk) return 'o';
   return '';
 }
@@ -2231,7 +2243,7 @@ function cellBtn(d, t, cs){
 }
 function rangeStats(from, to){
   const out = {s:0, push:0, pull:0, legs:0, pd:0, vd:0, rn:0, sd:0};
-  const add = r => { if (!r) return; if (r.c) for (const m of dayMissions(r)){ out.s++; if (out[m]!==undefined) out[m]++; } if (pqOf(r)==='hit') out.pd++; if (r.v===3) out.vd++; if (r.rn) out.rn++; if (bitsN(r.sk)===2) out.sd++; };
+  const add = r => { if (!r) return; if (r.c) for (const m of dayMissions(r)){ out.s++; if (out[m]!==undefined) out[m]++; } if (pqOf(r)==='hit') out.pd++; if (r.v>=vitOf(r)) out.vd++; if (r.rn) out.rn++; if (bitsN(r.sk)===2) out.sd++; };
   for (const [d,r] of Object.entries(S.history.days)) if (d>=from && d<=to && d!==today()) add(r);
   if (today()>=from && today()<=to) add(liveRecord());
   return out;
@@ -2292,7 +2304,7 @@ function cellText(d){
   const parts = [r.c ? `${what} · ${r.n} lifts` : r.n>0 ? `${r.n} lifts (partial)` : 'No gym'];
   if (r.rn) parts.push(r.rm ? `run ${r.rm} min` : 'run');
   if (r.sk!==undefined) parts.push(`skin ${['—','AM','PM','AM + PM'][r.sk||0]}`);
-  parts.push(r.pq ? `protein ${PQN[pq]}` : r.p>0 ? `protein ${r.p}/${r.pt} g` : 'protein —', `vitamins ${r.v||0}/3`);
+  parts.push(r.pq ? `protein ${PQN[pq]}` : r.p>0 ? `protein ${r.p}/${r.pt} g` : 'protein —', `vitamins ${r.v||0}/${vitOf(r)}`);
   return `<b>${niceDate(d)}</b> · ${parts.join(' · ')}`;
 }
 function renderBodyChart(){
@@ -2438,7 +2450,7 @@ document.addEventListener('click', ev=>{
     }
     case 'fly': { const p = S.state.profile, k = b.dataset.k; p.fly = Object.assign({}, p.fly||{}); if (p.fly[k]) delete p.fly[k]; else { p.fly[k] = today(); toast('Bought. Add the spares with + in Inventory.'); } p.at = Date.now(); markDirty('state'); break; }
     case 'derm': { const p = S.state.profile; p.derm = p.derm ? null : today(); p.at = Date.now(); markDirty('state'); break; }
-    case 'vitall': { const on = vitCount()!==3; for (const v of VITS) t.vit[v.k] = on; t.vat = Date.now(); markDirty('state'); break; }
+    case 'vitall': { const on = vitCount()!==VIT_N; for (const v of VITS) t.vit[v.k] = on; t.vat = Date.now(); markDirty('state'); break; }
     case 'gym': { gymOpen = !gymOpenNow(); renderMission(); return; }
     case 'aipick': {   /* a month: Pro or Max; the same one again clears it */
       const A = AI(), k = b.dataset.k, v = b.dataset.v;
