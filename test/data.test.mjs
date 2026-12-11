@@ -90,4 +90,24 @@ Object.assign(older, {months:{[m(0)]:'max'}, mat:{[m(0)]:1}});
 assert.equal(app.mergeAI(older, B).lk[m(0)], 1, 'the lock survives a merge with an older copy');
 assert.ok(app.aiPaid(m(0)).ok && !B.lk[m(0)], 'tapping Paid again unlocks');
 
+// Monthly budget: set on its own; each month that has started adds it, a month marked paid takes off what it cost,
+// and the year projected is twelve budgets less every pick, paid or planned.
+app.S = app.normalize(app.defaults());
+const C = app.S.state.aib;
+Object.assign(C, {mo:5000, budget:1, start:m(0), plans:{pro:1100, max:8000}, months:{[m(0)]:'max', [m(1)]:'pro', [m(2)]:'max'}});
+let Tt = app.aiTotals();
+assert.equal(Tt.now, 5000, 'nothing paid yet: this month\'s budget is all left');
+assert.equal(Tt.left, 60000 - (8000 + 1100 + 8000), 'the year projected counts every pick');
+app.aiPaid(m(0)); Tt = app.aiTotals();
+assert.equal(Tt.paid, 8000, 'the paid month is an expense');
+assert.equal(Tt.now, 5000 - 8000, 'what was paid this month comes off already');
+assert.equal(Tt.bal[m(0)], -3000, 'balance after this month');
+assert.equal(Tt.bal[m(1)], -3000 + 5000 - 1100, 'balance after next month, if the plan holds');
+assert.equal(Tt.bal[m(11)], Tt.left, 'the last month ends where the year projected does');
+const picksBefore = Tt.left; C.months[m(3)] = 'pro';
+assert.equal(app.aiTotals().now, -3000, 'planning a later month does not touch what is left now');
+assert.equal(app.aiTotals().left, picksBefore - 1100, 'but it does change the year projected');
+const olderC = app.normalize(app.defaults()).state.aib; olderC.at = 1; C.at = 2;
+assert.equal(app.mergeAI(olderC, C).mo, 5000, 'the monthly budget survives a merge');
+
 console.log('data checks: all passed');
