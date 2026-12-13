@@ -917,7 +917,7 @@ const niaHave = () => { const v = invOf('nia'); return v.o!=='none' || v.sp>0; }
    the week before Benzac (on breakouts) without muddying which one caused a reaction. */
 const EYE_START = '2026-12-13';
 const eyeHave = () => { const v = invOf('eye'); return v.o!=='none' || v.sp>0; };
-const amName = x => (x.amx ? SKP[x.amx].nm + ' + ' : '') + SKP[x.am].nm + (x.amy ? ' + ' + SKP[x.amy].sh : '');
+const amName = x => (x.amx ? SKP[x.amx].nm + ' → ' : '') + SKP[x.am].nm + (x.amy ? ' → ' + SKP[x.amy].sh : '');   /* → = the order they go on */
 /* Stages (Dec 2026 research + user's history: retinol, azelaic and salicylic already tolerated; Benzac is new).
    pm[] is by weekday, Sun = 0. Stage 1 adds Benzac on day 14 of the plan (two-week rule for new products). */
 const SK_START = '2026-12-06';
@@ -2102,7 +2102,7 @@ function renderSkin(){
   }).join('');
   const x = skPlanDay(sel), m = mileOn(sel);
   const stat = bit => sel>t ? 'Planned' : (x.bits & bit) ? '<b class="ok">Done</b>' : sel===t ? 'To do' : 'Not logged';
-  const line = (lab, k, bit, pre, post) => `<div class="sk-ln"><i class="skd on" style="--c:${SK_COL[k]}"></i><span class="lab">${lab}</span><span class="pn">${pre ? SKP[pre].nm + ' + ' : ''}${SKP[k].nm}${post ? ' + ' + SKP[post].sh : ''}${k==='bpo' && skNote(k, sel) ? ` <small>${skNote(k, sel)}</small>` : ''}</span><span class="ss">${stat(bit)}</span></div>`;
+  const line = (lab, k, bit, pre, post) => `<div class="sk-ln"><i class="skd on" style="--c:${SK_COL[k]}"></i><span class="lab">${lab}</span><span class="pn">${pre ? SKP[pre].nm + ' → ' : ''}${SKP[k].nm}${post ? ' → ' + SKP[post].sh : ''}${k==='bpo' && skNote(k, sel) ? ` <small>${skNote(k, sel)}</small>` : ''}</span><span class="ss">${stat(bit)}</span></div>`;
   const legend = ['aza','ret','bpo','sal','vitc','off'].filter(k=>stn===1 ? k!=='vitc' : k!=='sal');
   $('skWeek').innerHTML = `
     <div class="ph"><span class="k">Week</span>
