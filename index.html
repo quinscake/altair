@@ -20,7 +20,7 @@
 <style>
 :root{
   /* Layout: phone first. One column, two tabs (Today, Skin) in a bottom bar; laptop shows the same column, centred, with the tabs in the header.
-     Less-used parts (Protein, Plan, Record; Skin's Stage, Inventory, Guide, Timeline, Help) are quiet words that open in place, one at a time,
+     Less-used parts (Protein, Plan, Record; Skin's Stage, Inventory, Guide, Notes, Timeline, Help) are quiet words that open in place, one at a time,
      like Polaris's Note and Later (Dec 2026). */
   /* Colour: "Korean space" (Dec 2026). Indigo night (jjok, 쪽빛) under moonlight, with faint static stars:
      taegeuk red = training, celadon (청자) = done and health, dancheong gold = hold, sky blue (하늘) = selection. Habits never turn red.
@@ -59,6 +59,7 @@
   --p-bpo:#E9867A;
   --p-sal:#6FC3AB;
   --p-vitc:#E8BE4C;
+  --p-eye:#86B3E3;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -307,6 +308,9 @@ button.gym-go:active{background:var(--line)}
 .gd-n small{font-family:var(--f-mono);font-weight:400;font-size:10.5px;color:var(--dim);margin-left:4px}
 .gd-u{font-size:12.5px;margin-top:2px}
 .gd-u span{color:var(--dim)}
+/* skin notes (Dec 2026): do and don't rows under the under-eyes and each active */
+.nt{display:grid;grid-template-columns:62px 1fr;gap:8px;margin-top:6px;font-size:12.5px;line-height:1.45}
+.nt b{font-size:11.5px;font-weight:700}
 
 /* skin tab */
 .sk-box{margin-top:12px;padding:11px 12px;border-radius:var(--r);background:var(--hull-2);font-size:13px;line-height:1.45}
@@ -744,10 +748,12 @@ body.ai .seg button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
       <button class="qw-b" data-act="qw" data-g="skin" data-k="stage" aria-expanded="false" aria-controls="skq-stage">Routine</button>
       <button class="qw-b" data-act="qw" data-g="skin" data-k="inv" aria-expanded="false" aria-controls="skq-inv">Inventory</button>
       <button class="qw-b" data-act="qw" data-g="skin" data-k="guide" aria-expanded="false" aria-controls="skq-guide">Guide</button>
+      <button class="qw-b" data-act="qw" data-g="skin" data-k="notes" aria-expanded="false" aria-controls="skq-notes">Notes</button>
     </div>
     <div class="qwp" id="skq-stage" data-g="skin" data-k="stage" hidden><div class="panel" id="skStages"></div><div class="panel" id="skMiles"></div></div>
     <div class="qwp" id="skq-inv" data-g="skin" data-k="inv" hidden><div class="panel" id="skInv"></div></div>
     <div class="qwp" id="skq-guide" data-g="skin" data-k="guide" hidden><div class="panel" id="skGuide"></div><div class="panel" id="skReact"></div></div>
+    <div class="qwp" id="skq-notes" data-g="skin" data-k="notes" hidden><div class="panel" id="skNotes"></div></div>
   </section>
 
   <!-- AI: a yearly budget; pick Pro or Max for each month and it comes off -->
@@ -899,9 +905,10 @@ const SKP = {
   bpo:{nm:'Benzac', br:'2.5% gel', use:'Red, inflamed pimples', where:'Only where you break out'},
   sal:{nm:'Salicylic acid', br:'The Ordinary 2%', use:'Raised, clogged bumps', where:'Only the bumpy areas'},
   vitc:{nm:'Vitamin C', br:'serum', use:'Brown marks; antioxidant for the day', where:'Whole face'},
+  eye:{nm:'Caffeine eye serum', br:'The Ordinary 5% + EGCG', use:'Morning puffiness and dark circles; the effect is short-lived', where:'On the bone under the eyes, kept in the fridge'},   /* Dec 2026: under-eye plan, see Notes */
   off:{nm:'Moisturizer only', br:'', use:'Cleanser and moisturizer, nothing else', where:''},
 };
-const SK_COL = {nia:'var(--p-nia)', aza:'var(--p-aza)', bpo:'var(--p-bpo)', ret:'var(--p-ret)', sal:'var(--p-sal)', vitc:'var(--p-vitc)', off:'var(--faint)'};
+const SK_COL = {nia:'var(--p-nia)', aza:'var(--p-aza)', bpo:'var(--p-bpo)', ret:'var(--p-ret)', sal:'var(--p-sal)', vitc:'var(--p-vitc)', eye:'var(--p-eye)', off:'var(--faint)'};
 /* Niacinamide (Anua): every morning in every stage, first in the AM steps, from NIA_START once it's in stock (inventory OK/Low or a spare) */
 const NIA_START = '2026-12-07';
 const niaHave = () => { const v = invOf('nia'); return v.o!=='none' || v.sp>0; };
@@ -950,7 +957,7 @@ const SKC_F = {better:'Clearer', same:'Same', worse:'Worse'}, SKC_N = ['0','1–
 /* inventory: the open one (ok / low / none) and spares on hand; brand is yours to type */
 const INV = [
   {k:'wash', nm:'Face wash', br:'CeraVe Hydrating Facial Cleanser', grp:0}, {k:'moi', nm:'Moisturizer', br:'CeraVe Moisturising Lotion', grp:0}, {k:'spf', nm:'Sunscreen', br:'Skin Aqua Super Moisture UV Gel', grp:0}, {k:'lip', nm:'Lip balm', br:'Vaseline Lip Therapy', grp:0},
-  {k:'nia', grp:1}, {k:'aza', grp:1}, {k:'ret', grp:1}, {k:'sal', grp:1}, {k:'bpo', grp:1}, {k:'vitc', grp:1},
+  {k:'nia', grp:1}, {k:'aza', grp:1}, {k:'ret', grp:1}, {k:'sal', grp:1}, {k:'bpo', grp:1}, {k:'vitc', grp:1}, {k:'eye', grp:1},
   ...VITS.map(v=>({k:v.k, nm:SUPP[v.k].nm, br:SUPP[v.k].br, grp:2})),   /* supplements (Dec 2026): ticked on the Skin tab */
 ];
 const INV_O = [['ok','OK'],['low','Low'],['none','None']];
@@ -966,6 +973,7 @@ const INV_PH = {
   aza:{l:'hard', t:'Not at Watsons; only resellers, often out of stock. Bring spares'},
   ret:{l:'spotty', t:'Watsons lists it but it was out of stock online. Bring one spare'},
   sal:{l:'spotty', t:'Online only (Zalora). One bottle lasts a long time at once a week'},
+  eye:{l:'spotty', t:'Online on The Ordinary\'s PH site. Any caffeine eye serum works'},
 };
 /* before the move home (Dec 2026): what to buy in Taiwan. k = inventory row it belongs to; Next = the lined-up replacement */
 const FLY = [
@@ -979,7 +987,7 @@ const flyLeft = () => FLY.filter(f=>!flyGot(f.id));
 const PH_NM = {easy:'Easy in PH', spotty:'Spotty in PH', hard:'Hard to find in PH'};
 const NEXT_PH = {ret:'Hard to find in PH: no store found. Buy before you fly'};
 function invOf(k){
-  const P = S.state.profile, d = {o: ['bpo','vitc','nia','d3','fo','cr'].includes(k) ? 'none' : 'ok', sp:0, br:''};
+  const P = S.state.profile, d = {o: ['bpo','vitc','nia','eye','d3','fo','cr'].includes(k) ? 'none' : 'ok', sp:0, br:''};
   return Object.assign(d, (P.inv||{})[k]||{});
 }
 const invName = it => it.nm || SKP[it.k].nm;
@@ -988,6 +996,7 @@ function invNeed(k){
   if (['wash','moi','spf','lip'].includes(k) || VITS.some(v=>v.k===k)) return {use:true};
   if (k==='bpo' && skStage()>1) return {use:true, spot:true};
   if (k==='nia') return S.state.profile.skRep ? null : today()>=NIA_START ? {use:true} : {from:NIA_START};   /* planned whether or not it's in stock */
+  if (k==='eye') return S.state.profile.skRep ? null : {use:true};   /* caffeine eye serum (Dec 2026): planned every morning, so it sits on To buy until bought */
   const t = today(), uses = d => { const x = skDay(d); return x.am===k || x.pm===k; };
   for (let i = 0; i<7; i++) if (uses(addDays(t,-i))) return {use:true};
   for (let i = 1; i<=21; i++){ const d = addDays(t,i); if (uses(d)) return {from:d}; }
@@ -2110,6 +2119,7 @@ function renderSkin(){
   const benzacFrom = addDays(SK_START, 14);
   const status = k => {
     if (rep) return '<span class="sk-st">Paused</span>';
+    if (k==='eye') return invOf('eye').o!=='none' || invOf('eye').sp>0 ? '<span class="sk-st on">Every morning</span>' : '<span class="sk-st">Once you have it</span>';
     if (k==='nia') return t>=NIA_START && niaHave() ? '<span class="sk-st on">Every morning</span>' : niaHave() ? `<span class="sk-st">From ${niceDate(NIA_START)}</span>` : '<span class="sk-st">Once you have it</span>';
     if (k===ST.am) return '<span class="sk-st on">Every morning</span>';
     if (k==='bpo') return stn>1 ? '<span class="sk-st">New pimple only</span>' : benzacFrom<=t ? '<span class="sk-st on">Active</span>' : `<span class="sk-st">From ${niceDate(benzacFrom)}</span>`;
@@ -2117,7 +2127,7 @@ function renderSkin(){
     return k==='vitc' ? '<span class="sk-st">Stage 2</span>' : k==='sal' ? '<span class="sk-st">If bumps return</span>' : '';
   };
   const when = k => k===ST.am || k==='nia' ? '' : k==='bpo' && stn>1 ? 'That night, on the pimple only; not on retinol nights' : days(k).length ? days(k).join(' · ') + ' night' : '';
-  $('skGuide').innerHTML = qh('Guide', 'What each is for') + `${(stn===1 ? ['nia','aza','ret','bpo','sal','vitc'] : ['vitc','nia','aza','ret','bpo','sal']).map(k=>{ const p = SKP[k], w = when(k); return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${w?`<div class="gd-w">${w}</div>`:''}</div>`; }).join('')}
+  $('skGuide').innerHTML = qh('Guide', 'What each is for') + `${(stn===1 ? ['nia','aza','ret','bpo','sal','vitc','eye'] : ['vitc','nia','aza','ret','bpo','sal','eye']).map(k=>{ const p = SKP[k], w = when(k); return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${SK_COL[k]}"></i>${p.nm} <small>${p.br}</small></span>${status(k)}</div><div class="gd-u">${p.use}${p.where?`<span> · ${p.where}</span>`:''}</div>${w?`<div class="gd-w">${w}</div>`:''}</div>`; }).join('')}
     <div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>Cleanser + moisturizer</span><span class="sk-st on">Always</span></div><div class="gd-u">Cushions the actives<span> · whole face, morning and night; wash again after training</span></div></div>
     <div class="k sub" style="margin:14px 0 2px">Vitamins</div>${VITS.map(v=>{ const p = SUPP[v.k], br = invOf(v.k).br || p.br; return `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:var(--faint)"></i>${p.nm} <small>${esc(br)}</small></span><span class="sk-st on">Daily</span></div><div class="gd-u">${p.use}</div><div class="gd-w">${p.when}</div></div>`; }).join('')}`;
   /* timeline */
@@ -2130,6 +2140,38 @@ function renderSkin(){
     <div class="rx2"><b class="c-hold">Irritation</b><span>Redness, flaking, tightness or stinging where it went on. Cut that product back; repair mode if it's bad.</span></div>
     <div class="rx2"><b class="c-nogo">Allergy</b><span>Swelling, blisters, hives or a rash that spreads. Stop it. Face or lip swelling or trouble breathing: urgent care.</span></div>
     <p class="small muted" style="margin:10px 0 0">See the dermatologist sooner for new dents, irritation that won't settle, itchy same-size bumps on the forehead or hairline, or greasy yellow flakes beside the nose.</p>`;
+  /* notes (Dec 2026): do and don't for the under-eyes (puffy mornings and brown-purple circles; not fat bags) and for each active.
+     The advice is fixed; each product's chip and nights come from the routine, so they follow the stage. */
+  const nt = (k, title, rows, chip) => `<div class="gd"><div class="gd-h"><span class="gd-n"><i class="skd on" style="--c:${k ? SK_COL[k] : 'var(--faint)'}"></i>${title}</span>${chip===undefined ? status(k) : chip}</div>${k && when(k) ? `<div class="gd-w">${when(k)}</div>` : ''}${rows.map(([l, c, s])=>`<div class="nt"><b class="${c}">${l}</b><span>${s}</span></div>`).join('')}</div>`;
+  const DO = 'c-go', DONT = 'c-hold';
+  $('skNotes').innerHTML = qh('Notes', 'Do and don\'t') +
+    nt(null, 'Under-eyes', [
+      ['Yours', 'muted', 'Puffy mornings and brown-purple circles at the inner corners. Not fat bags, so habits and creams help; surgery won\'t.'],
+      ['Night', DO, 'Extra pillow. Go light on salt at dinner (late instant noodles count).'],
+      ['Morning', DO, 'Cold caffeine serum, patted on the bone. Puffy day (late night, drinks): a cool wet cloth for a few minutes, sitting up.'],
+      ['Skin', DO, 'Sunscreen up to the lower lid. Niacinamide: a thin layer on the bone under the eye, not up to the lashes. Stage 2: vitamin C there too, if it doesn\'t sting.'],
+      ['Coffee', DO, 'Big cups before noon, at most one regular cup after. Last full cup about 9 h before bed; a cup of tea is fine at night.'],
+      ['Don\'t', DONT, 'Azelaic, retinol, salicylic or Benzac under the eyes. Rubbing: pat instead. Judging the color before 2–3 months.'],
+      ['Itchy?', DO, 'Itchy eyes or a stuffy nose most days: allergy medicine. Allergy circles fade in a few weeks.'],
+      ['Doctor', 'c-nogo', 'One eye swelling more and more, vision changes, a rash, or new swelling in your legs too.'],
+    ], '') +
+    nt('aza', SKP.aza.nm, [
+      ['Do', DO, 'Thin layer, whole face. Tingling or itching in the first weeks is common and usually fades.'],
+      ['Don\'t', DONT, 'Eyes, lips or inside the nose. Scrubs, astringents or peels on top.'],
+    ]) +
+    nt('ret', SKP.ret.nm, [
+      ['Do', DO, 'Pea-size for the whole face, on dry skin, then moisturizer. Flaky or stinging in the first weeks: skip a night rather than stop.'],
+      ['Don\'t', DONT, 'Eyelids, the corners of the nose and mouth, or damp skin. The same night as salicylic or Benzac; if you move a night, keep them apart.'],
+    ]) +
+    nt('bpo', SKP.bpo.nm, [
+      ['Do', DO, 'Only where you break out. First 3 uses: 2 hours, then wash off (the app counts). White pillowcase and towel.'],
+      ['Don\'t', DONT, 'Retinol nights. Colored towels, pillowcases or shirts near it: it bleaches fabric.'],
+    ]) +
+    nt('sal', SKP.sal.nm, [
+      ['Do', DO, 'A small dot or thin layer only on the bumps, then moisturizer.'],
+      ['Don\'t', DONT, 'Near the eyes. On peeling or irritated skin: skip that night. The same night as retinol or Benzac.'],
+    ]) +
+    `<p class="small muted" style="margin:10px 0 0">Stinging that won't settle: repair mode. Swelling, blisters or hives: stop that product (Guide · If something feels off).</p>`;
 }
 
 /* ---------- AI budget (Dec 2026) ----------
