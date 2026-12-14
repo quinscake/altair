@@ -907,7 +907,7 @@ const SKP = {
   bpo:{nm:'Benzac', br:'2.5% gel', use:'Red, inflamed pimples', where:'Only where you break out'},
   sal:{nm:'Salicylic acid', br:'The Ordinary 2%', use:'Raised, clogged bumps', where:'Only the bumpy areas'},
   vitc:{nm:'Vitamin C', br:'serum', use:'Brown marks; antioxidant for the day', where:'Whole face'},
-  eye:{nm:'Caffeine eye serum', sh:'Eye serum', br:'The Ordinary 5% + EGCG', use:'Morning puffiness and dark circles; the effect is short-lived', where:'On the bone under the eyes, kept in the fridge'},   /* Dec 2026: under-eye plan, see Notes */
+  eye:{nm:'Caffeine eye serum', sh:'Eye serum', br:'The Ordinary 5% + EGCG', use:'Puffiness and dark circles; the effect is short-lived', where:'On the bone under the eyes, kept in the fridge'},   /* Dec 2026: under-eye plan, see Notes */
   off:{nm:'Moisturizer only', br:'', use:'Cleanser and moisturizer, nothing else', where:''},
 };
 const SK_COL = {nia:'var(--p-nia)', aza:'var(--p-aza)', bpo:'var(--p-bpo)', ret:'var(--p-ret)', sal:'var(--p-sal)', vitc:'var(--p-vitc)', eye:'var(--p-eye)', off:'var(--faint)'};
@@ -916,10 +916,13 @@ const NIA_START = '2026-12-07';
 const niaHave = () => { const v = invOf('nia'); return v.o!=='none' || v.sp>0; };
 /* Caffeine eye serum (13 Dec 2026, under-eye plan): every morning, last of the AM treatments (after niacinamide and the AM active,
    before moisturizer), on the bone under the eyes; from EYE_START once it's in stock. It only goes under the eyes, so it can start
-   the week before Benzac (on breakouts) without muddying which one caused a reaction. */
-const EYE_START = '2026-12-13';
+   the week before Benzac (on breakouts) without muddying which one caused a reaction.
+   Nights too from EYE_PM_START (14 Dec 2026): the label says morning and evening. Same slot: after the night's product, before
+   moisturizer; on a moisturizer-only night it's the only step. Not in repair mode, nor in its mornings-only fortnight after. */
+const EYE_START = '2026-12-13', EYE_PM_START = '2026-12-14';
 const eyeHave = () => { const v = invOf('eye'); return v.o!=='none' || v.sp>0; };
 const amName = x => (x.amx ? SKP[x.amx].nm + ' → ' : '') + SKP[x.am].nm + (x.amy ? ' → ' + SKP[x.amy].sh : '');   /* → = the order they go on */
+const pmName = x => x.pmy ? (x.pm==='off' ? SKP[x.pmy].sh : SKP[x.pm].nm + ' → ' + SKP[x.pmy].sh) : SKP[x.pm].nm;
 /* Stages (Dec 2026 research + user's history: retinol, azelaic and salicylic already tolerated; Benzac is new).
    pm[] is by weekday, Sun = 0. Stage 1 adds Benzac on day 14 of the plan (two-week rule for new products). */
 const SK_START = '2026-12-06';
@@ -939,6 +942,7 @@ const SK_MILES = [   /* Stage 1 timeline, from SK_START */
   {at:0,  t:'Start · azelaic mornings; retinol Mon, Wed, Fri; salicylic Sat'},
   {at:1,  t:'Add niacinamide (Anua) · every morning, once you have it'},
   {at:7,  t:'Add the caffeine eye serum · every morning, last before moisturizer, once you have it'},
+  {at:8,  t:'Caffeine eye serum at night too, as the label says · last before moisturizer'},
   {at:14, t:'Add Benzac · Tue and Thu nights'},
   {at:70, t:'8 weeks on the full routine · first check: fewer new red pimples?'},
   {at:98, t:'12 weeks on the full routine · not clear yet? Keep going; book the dermatologist once you\'re settled'},
@@ -954,14 +958,16 @@ function skDay(d){
   let ph = st.phases[0]; for (const x of st.phases) if (dayDiff(from, d)>=x.from) ph = x;
   let am = st.am, pm = (e.n===1 && SK_OVR[d]) || ph.pm[parseD(d).getDay()];
   /* after repair mode: two weeks of mornings only, then the nights without retinol, then everything */
-  if (P.skBack && d>=P.skBack){ const n = dayDiff(P.skBack, d); if (n<14) pm = 'off'; else if (n<28 && pm==='ret') pm = 'off'; }
+  let amOnly = false;
+  if (P.skBack && d>=P.skBack){ const n = dayDiff(P.skBack, d); if (n<14){ pm = 'off'; amOnly = true; } else if (n<28 && pm==='ret') pm = 'off'; }
   /* from today on (past days keep their plan): a stopped product that's used up rests its nights; a lined-up switch waits for its date */
   let why = '';
   if (d>=today() && pm!=='off'){
     if (invStopped(pm)) pm = 'off';
     else if (nxWait(pm, d)){ why = `${SKP[pm].nm} rests until ${INV_NEXT[pm].sh} starts ${niceDate(INV_NEXT[pm].from)}`; pm = 'off'; }
   }
-  return {am, pm, why, amx: d>=NIA_START && niaHave() ? 'nia' : null, amy: d>=EYE_START && eyeHave() ? 'eye' : null};
+  return {am, pm, why, amx: d>=NIA_START && niaHave() ? 'nia' : null, amy: d>=EYE_START && eyeHave() ? 'eye' : null,
+    pmy: d>=EYE_PM_START && !amOnly && eyeHave() ? 'eye' : null};
 }
 /* Benzac starts with 2-hour contact, then wash off, for the first 3 uses (leaflet) */
 const bpoUses = () => Object.entries(S.history.days).filter(([d,r])=>d!==T().d && r && r.skp==='bpo' && (r.sk&2)).length;
@@ -1028,7 +1034,7 @@ function invNeed(k){
   if (['wash','moi','spf','lip'].includes(k) || VITS.some(v=>v.k===k)) return {use:true};
   if (k==='bpo' && skStage()>1) return {use:true, spot:true};
   if (k==='nia') return S.state.profile.skRep ? null : today()>=NIA_START ? {use:true} : {from:NIA_START};   /* planned whether or not it's in stock */
-  if (k==='eye') return S.state.profile.skRep ? null : {use:true};   /* caffeine eye serum (Dec 2026): planned every morning, so it sits on To buy until bought */
+  if (k==='eye') return S.state.profile.skRep ? null : {use:true};   /* caffeine eye serum (Dec 2026): planned every morning and night, so it sits on To buy until bought */
   const t = today(), uses = d => { const x = skDay(d); return x.am===k || x.pm===k; };
   for (let i = 0; i<7; i++) if (uses(addDays(t,-i))) return {use:true};
   for (let i = 1; i<=21; i++){ const d = addDays(t,i); if (uses(d)) return {from:d}; }
@@ -1329,7 +1335,7 @@ function syncLift(id){
 function recFields(t){
   const g = groupSets(t), ms = missionsDone(t);
   return {m:ms[0]||t.m, ms, ml:ms.map(x=>lenOf(t,x)), n:liftsDone(t), len:ms.length ? lenOf(t,ms[0]) : t.len, c:ms.length?1:0, full:isFull(t)?1:0,
-    p:t.p, pt:proteinTarget(), pq:t.pq||null, v:vitCount(t), vn:VIT_N, sk:skBits(t), ska:skDay(t.d).am, skp:skDay(t.d).pm, ...(skDay(t.d).amx ? {skx:skDay(t.d).amx} : {}), ...(skDay(t.d).amy ? {sky:skDay(t.d).amy} : {}), rn:t.run.d?1:0, rm:t.run.d?(t.run.min||0):0, g:GROUPS.map(k=>g[k])};
+    p:t.p, pt:proteinTarget(), pq:t.pq||null, v:vitCount(t), vn:VIT_N, sk:skBits(t), ska:skDay(t.d).am, skp:skDay(t.d).pm, ...(skDay(t.d).amx ? {skx:skDay(t.d).amx} : {}), ...(skDay(t.d).amy ? {sky:skDay(t.d).amy} : {}), ...(skDay(t.d).pmy ? {spy:skDay(t.d).pmy} : {}), rn:t.run.d?1:0, rm:t.run.d?(t.run.min||0):0, g:GROUPS.map(k=>g[k])};
 }
 function recordOf(t){
   const any = liftsDone(t)>0 || t.p>0 || t.pq || vitCount(t)>0 || skBits(t) || t.run.d || Object.values(t.ex).some(e=>e&&e.done);
@@ -2000,7 +2006,8 @@ const dayRow = (act, on, title, sub, extra) => `<li class="ex dchk${on?' done':'
 function skRows(){
   const t = T(), d = skDay(t.d);
   const sub = k => k==='off' ? (d.rep ? 'Repair mode · cleanser and moisturizer' : d.why || SKP.off.use) : [SKP[k].where, skNote(k, t.d)].filter(Boolean).join(' · ');
-  return dayRow('skam', t.sk.am, `AM · ${amName(d)}`, [sub(d.am), d.amy ? SKP[d.amy].where : ''].filter(Boolean).join(' · ')) + dayRow('skpm', t.sk.pm, `PM · ${SKP[d.pm].nm}`, sub(d.pm));
+  return dayRow('skam', t.sk.am, `AM · ${amName(d)}`, [sub(d.am), d.amy ? SKP[d.amy].where : ''].filter(Boolean).join(' · ')) +
+    dayRow('skpm', t.sk.pm, `PM · ${pmName(d)}`, [d.pmy && d.pm==='off' ? d.why : sub(d.pm), d.pmy ? SKP[d.pmy].where : ''].filter(Boolean).join(' · '));
 }
 function renderDay(){
   const t = T(), rw = runWeek(), rmin = runMin(), row = dayRow;
@@ -2062,7 +2069,7 @@ const qh = (head, aside) => `<div class="ph"><span class="k">${head}</span><span
 /* a day's products: what was recorded for past days, the plan otherwise */
 function skPlanDay(d){
   const r = recordFor(d), p = skDay(d);
-  return {am:(r && r.ska) || p.am, amx:r ? (r.skx||null) : p.amx, amy:r ? (r.sky||null) : p.amy, pm:(r && r.skp) || p.pm, bits:r ? (r.sk||0) : 0};
+  return {am:(r && r.ska) || p.am, amx:r ? (r.skx||null) : p.amx, amy:r ? (r.sky||null) : p.amy, pm:(r && r.skp) || p.pm, pmy:r ? (r.spy||null) : p.pmy, bits:r ? (r.sk||0) : 0};
 }
 function renderSkin(){
   const t = today(), P = S.state.profile, rep = P.skRep, stn = skStage(), ST = SK_STAGES[stn];
@@ -2135,7 +2142,7 @@ function renderSkin(){
   }).join('');
   const x = skPlanDay(sel), m = mileOn(sel);
   const stat = bit => sel>t ? 'Planned' : (x.bits & bit) ? '<b class="ok">Done</b>' : sel===t ? 'To do' : 'Not logged';
-  const line = (lab, k, bit, pre, post) => `<div class="sk-ln"><i class="skd on" style="--c:${SK_COL[k]}"></i><span class="lab">${lab}</span><span class="pn">${pre ? SKP[pre].nm + ' → ' : ''}${SKP[k].nm}${post ? ' → ' + SKP[post].sh : ''}${k==='bpo' && skNote(k, sel) ? ` <small>${skNote(k, sel)}</small>` : ''}</span><span class="ss">${stat(bit)}</span></div>`;
+  const line = (lab, k, bit, nm) => `<div class="sk-ln"><i class="skd on" style="--c:${SK_COL[k]}"></i><span class="lab">${lab}</span><span class="pn">${nm}${k==='bpo' && skNote(k, sel) ? ` <small>${skNote(k, sel)}</small>` : ''}</span><span class="ss">${stat(bit)}</span></div>`;
   const legend = ['aza','ret','bpo','sal','vitc','off'].filter(k=>(stn===1 ? k!=='vitc' : k!=='sal') && !invStopped(k));
   $('skWeek').innerHTML = `
     <div class="ph"><span class="k">Week</span>
@@ -2143,7 +2150,7 @@ function renderSkin(){
     <div class="skcal">${cells}</div>
     <div class="sk-det">
       <div class="sk-dh">${niceDate(sel)}${m ? `<span class="tag">${m.t}</span>` : ''}</div>
-      ${sel<SK_START ? '<p class="small muted" style="margin:6px 0 0">Before the plan started.</p>' : line('AM', x.am, 1, x.amx, x.amy) + line('PM', x.pm, 2)}
+      ${sel<SK_START ? '<p class="small muted" style="margin:6px 0 0">Before the plan started.</p>' : line('AM', x.am, 1, amName(x)) + line('PM', x.pm, 2, pmName(x))}
     </div>
     <div class="sk-leg">${legend.map(k=>`<span><i class="skd on" style="--c:${SK_COL[k]}"></i>${SKP[k].nm}</span>`).join('')}<span class="muted">Filled = done</span></div>`;
   /* stages + suggestion + recent check-ins */
@@ -2158,7 +2165,7 @@ function renderSkin(){
   const benzacFrom = addDays(SK_START, 14);
   const status = k => {
     if (rep) return '<span class="sk-st">Paused</span>';
-    if (k==='eye') return eyeHave() ? '<span class="sk-st on">Every morning</span>' : '<span class="sk-st">Once you have it</span>';
+    if (k==='eye') return eyeHave() ? '<span class="sk-st on">Morning and night</span>' : '<span class="sk-st">Once you have it</span>';
     if (k==='nia') return t>=NIA_START && niaHave() ? '<span class="sk-st on">Every morning</span>' : niaHave() ? `<span class="sk-st">From ${niceDate(NIA_START)}</span>` : '<span class="sk-st">Once you have it</span>';
     if (k===ST.am) return '<span class="sk-st on">Every morning</span>';
     if (k==='bpo') return stn>1 ? '<span class="sk-st">New pimple only</span>' : benzacFrom<=t ? '<span class="sk-st on">Active</span>' : `<span class="sk-st">From ${niceDate(benzacFrom)}</span>`;
@@ -2187,7 +2194,7 @@ function renderSkin(){
   $('skNotes').innerHTML = qh('Notes', 'Do and don\'t') +
     nt(null, 'Under-eyes', [
       ['Yours', 'muted', 'Puffy mornings and brown-purple circles at the inner corners. Not fat bags, so habits and creams help; surgery won\'t.'],
-      ['Night', DO, 'Extra pillow. Go light on salt at dinner (late instant noodles count).'],
+      ['Night', DO, 'The cold caffeine serum again, patted on the bone after the night\'s product, before moisturizer. Extra pillow. Go light on salt at dinner (late instant noodles count).'],
       ['Morning', DO, 'Order: niacinamide, azelaic (not under the eyes), then the cold caffeine serum patted on the bone, then moisturizer and sunscreen. Puffy day (late night, drinks): a cool wet cloth for a few minutes too, sitting up.'],
       ['Skin', DO, 'Sunscreen up to the lower lid. Once the caffeine serum has been fine for 2 weeks: niacinamide there too, a thin layer on the bone, not up to the lashes. Stage 2: vitamin C there too, if it doesn\'t sting.'],
       ['Coffee', DO, 'Big cups before noon, at most one regular cup after. Last full cup about 9 h before bed; a cup of tea is fine at night.'],
