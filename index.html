@@ -885,15 +885,16 @@ const LENS = [{v:1,nm:'Quick'},{v:2,nm:'Regular'},{v:3,nm:'Full'}];   /* picked 
 const OLD_M = {A:'push',B:'pull',C:'legs'};
 const GROUPS = ['push','pull','legs','core'];
 const RANKS = [[0,'Astronaut Candidate'],[6,'Basic Training Graduate'],[16,'Mission Specialist'],[32,'Flight Engineer'],[56,'Pilot'],[90,'Mission Commander']];
-/* daily supplements (Dec 2026 lineup): vitamin C and DHA dropped; D3, fish oil and creatine added; DHC zinc kept */
+/* daily supplements (Dec 2026 lineup): vitamin C and DHA dropped; D3, fish oil and creatine added; DHC zinc kept.
+   14 Dec 2026: Kirkland D3 replaces Nature Made D3 (not in stock); fish oil set to the bottle bought (Super Strength) */
 const VITS = [{k:'d3',nm:'D3',hint:'With a meal'},{k:'fo',nm:'Fish oil',hint:'With a meal'},{k:'cr',nm:'Creatine',hint:'Any time'},{k:'zn',nm:'Zinc',hint:'With food'}];
 const VIT_N = VITS.length;
 const vitBlank = () => Object.fromEntries(VITS.map(v=>[v.k,false]));
 const vitOf = r => r ? (r.vn || 3) : VIT_N;   /* days saved before the 4-item lineup count out of 3 */
 /* each supplement in the skincare format: the actual product, what it's for, when to take it */
 const SUPP = {
-  d3:{nm:'Vitamin D3', br:'Nature Made Vitamin D3 1,000 IU', use:'Bones; covers the sun you miss indoors', when:'1 a day with a meal'},
-  fo:{nm:'Fish oil', br:'Nature Made Fish Oil 1,200 mg', use:'Heart; stands in for the fish you rarely eat', when:'With a meal, as the label says'},
+  d3:{nm:'Vitamin D3', br:'Kirkland Signature Vitamin D3 350 IU', use:'Bones; covers the sun you miss indoors', when:'2 a day with a meal (700 IU) · label: no more than 2 a day'},
+  fo:{nm:'Fish oil', br:'Nature Made Super Strength Fish Oil', use:'Heart; stands in for the fish you rarely eat', when:'2 a day after a meal (EPA 680 mg + DHA 250 mg)'},
   cr:{nm:'Creatine', br:'Nature Made Creatine 5 g', use:'Gym strength and lean mass', when:'5 g a day, any time · if you can\'t find it, any creatine with an NSF Certified for Sport seal'},
   zn:{nm:'Zinc', br:'DHC Zinc 15 mg', use:'Immunity, healing and taste', when:'1 a day with food'},
 };
