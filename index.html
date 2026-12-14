@@ -887,7 +887,7 @@ const GROUPS = ['push','pull','legs','core'];
 const RANKS = [[0,'Astronaut Candidate'],[6,'Basic Training Graduate'],[16,'Mission Specialist'],[32,'Flight Engineer'],[56,'Pilot'],[90,'Mission Commander']];
 /* daily supplements (Dec 2026 lineup): vitamin C and DHA dropped; D3, fish oil and creatine added; DHC zinc kept.
    14 Dec 2026: Kirkland D3 replaces Nature Made D3 (not in stock); fish oil set to the bottle bought (Super Strength) */
-const VITS = [{k:'d3',nm:'D3',hint:'With a meal'},{k:'fo',nm:'Fish oil',hint:'With a meal'},{k:'cr',nm:'Creatine',hint:'Any time'},{k:'zn',nm:'Zinc',hint:'With food'}];
+const VITS = [{k:'d3',nm:'D3',dose:'×2',hint:'With a meal'},{k:'fo',nm:'Fish oil',dose:'×2',hint:'With a meal'},{k:'cr',nm:'Creatine',dose:'5 g',hint:'Any time'},{k:'zn',nm:'Zinc',dose:'×1',hint:'With food'}];   /* dose = how many a day, from each label (14 Dec 2026) */
 const VIT_N = VITS.length;
 const vitBlank = () => Object.fromEntries(VITS.map(v=>[v.k,false]));
 const vitOf = r => r ? (r.vn || 3) : VIT_N;   /* days saved before the 4-item lineup count out of 3 */
@@ -2124,7 +2124,7 @@ function renderSkin(){
   const sug = skSuggest(), c = skChecks();
   $('skToday').innerHTML = `
     <div class="ph"><span class="k">Skin · today</span><span class="aside">${rep ? 'Repair mode' : `Stage ${stn} · ${ST.nm}`}</span></div>
-    <ul class="list day-list">${skRows()}${dayRow('vitall', vitCount()===VIT_N, 'Vitamins', VITS.map(v=>v.nm).join(' · '))}</ul>
+    <ul class="list day-list">${skRows()}${dayRow('vitall', vitCount()===VIT_N, 'Vitamins', VITS.map(v=>`${v.nm} ${v.dose}`).join(' · '))}</ul>
     ${sug ? `<div class="sk-box sug">${sug.t}${sug.act ? `<button class="chip" data-act="${sug.act}"${sug.n ? ` data-n="${sug.n}"` : ''}>${sug.btn}</button>` : ''}</div>` : ''}
     ${nBuy ? `<div class="sk-box buy"><span class="k">To buy<small>tap once bought</small></span>${buyNow.map(x=>`<button class="buy-r" data-act="gotit" data-k="${x.k}">${x.t}${x.d ? `<small>${x.d}</small>` : ''}</button>`).join('')}${fl.length ? `<div class="buy-h">Before you fly</div>${fl.map(f=>`<button class="buy-r" data-act="fly" data-k="${f.id}">${f.n} × ${f.s}</button>`).join('')}` : ''}</div>` : ''}
     ${rep
